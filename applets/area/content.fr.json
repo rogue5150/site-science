@@ -1,0 +1,189 @@
+{
+  "title": "Intégration : aire sous une courbe",
+  "topic": "integration",
+  "scenes": {
+    "area": {
+      "tab": "Intégration : aire sous une courbe",
+      "ariaLabel": "La courbe d’une fonction f, l’aire entre elle et l’axe x de a à b, et n bandes qui l’approchent",
+      "steps": [
+        {
+          "title": "Des rectangles sous la courbe",
+          "text": "<p>L’aire entre la courbe de {func:f} et l’axe x, de a à b, est découpée en <b>n rectangles</b>. Chacun a une <b>largeur</b> {dx:Δx} = (b − a) / n et une <b>hauteur</b> {func:f(x<sub>i</sub>)}, lue sur la courbe en un point x<sub>i</sub>. Les couleurs sont les mêmes sur le dessin et dans les formules.</p><p>La <b>somme de Riemann</b> S<sub>n</sub> = Σ {func:f(x<sub>i</sub>)} · {dx:Δx} (hauteurs fois largeurs, additionnées) est une approximation de l’aire. Sa <b>limite</b> quand n → ∞ (donc {dx:Δx} → 0) est l’<b>intégrale</b> : lim Σ {func:f(x<sub>i</sub>)} · {dx:Δx} = ∫<sub>a</sub><sup>b</sup> {func:f(x)} {dx:dx}. Le ∫ est un S étiré (une somme), {dx:dx} la largeur infiniment fine.</p><p>Appuie sur <b>▶</b> (ou déplace x) : les rectangles s’additionnent un par un de a à b, et la somme sous le dessin grandit jusqu’à S<sub>n</sub>.</p><p>Fais glisser a et b sur l’axe x, ou utilise les curseurs.</p>",
+          "goal": "Réduis la largeur Δx jusqu’à 0,1 ou moins et regarde l’écart S<sub>n</sub> − I diminuer.",
+          "check": {
+            "dx": [
+              0,
+              0.13
+            ]
+          },
+          "success": "Plus les bandes sont fines, plus S<sub>n</sub> est proche de I = 8.",
+          "setup": {
+            "fn": "line",
+            "a": 0,
+            "b": 4,
+            "method": "left",
+            "dx": 1.0
+          }
+        },
+        {
+          "title": "Gauche, droite, milieu, trapèzes",
+          "text": "<p>La <b>méthode</b> (en haut de la boîte Formules) dit où l’on lit f sur chaque bande. Avec f croissante, les rectangles à gauche restent sous la courbe (trop petits), ceux à droite la dépassent (trop grands).</p><p>Le <b>milieu</b> lit f au centre de la bande : ce que le rectangle perd d’un côté, il le regagne de l’autre. Les <b>trapèzes</b> relient f(x<sub>i</sub>) et f(x<sub>i+1</sub>) par une droite.</p>",
+          "goal": "Garde Δx = 1 (6 rectangles) et choisis la méthode qui ramène l’écart entre −0,1 et 0,1.",
+          "check": {
+            "dx": 1,
+            "absErr": [
+              null,
+              0.1
+            ]
+          },
+          "success": "Les rectangles au milieu : avec seulement 6 bandes, l’écart n’est que de −0,06, mieux que les trapèzes (+0,13).",
+          "setup": {
+            "fn": "square",
+            "a": 0,
+            "b": 6,
+            "method": "left",
+            "dx": 1.0
+          }
+        },
+        {
+          "title": "Une aire signée",
+          "text": "<p>Là où f &lt; 0, les bandes sont sous l’axe x : leur aire <b>compte en négatif</b> (signe −). L’intégrale est une aire <b>signée</b> : I = A<sub>+</sub> − A<sub>−</sub>.</p><p>I peut donc être nulle alors qu’il y a beaucoup d’aire sur le dessin.</p>",
+          "goal": "Déplace a et b pour que I = 0 (à 0,05 près) avec de l’aire des deux côtés de l’axe x.",
+          "check": {
+            "absI": [
+              null,
+              0.05
+            ],
+            "signChange": true
+          },
+          "success": "I = 0 ne veut pas dire « pas d’aire » : A<sub>+</sub> et A<sub>−</sub> se compensent exactement.",
+          "setup": {
+            "fn": "cubic",
+            "a": 1,
+            "b": 6,
+            "method": "mid",
+            "dx": 0.1
+          }
+        },
+        {
+          "title": "Une courbe à toi",
+          "text": "<p>La courbe libre passe par 4 points que tu peux monter ou descendre (en x = 0, 2, 4, 6). L’intégrale suit la forme de la courbe.</p>",
+          "goal": "Déplace les 4 points pour que l’intégrale de 0 à 6 vaille I = 10 (à 0,1 près).",
+          "check": {
+            "fn": "free",
+            "a": 0,
+            "b": 6,
+            "I": [
+              9.9,
+              10.1
+            ]
+          },
+          "success": "Monter un point ajoute de l’aire autour de lui ; le descendre sous l’axe en retire.",
+          "setup": {
+            "fn": "free",
+            "a": 0,
+            "b": 6,
+            "method": "trap",
+            "dx": 0.25
+          }
+        }
+      ],
+      "labels": {
+        "function": "Fonction f",
+        "functions": {
+          "line": "Droite",
+          "square": "Parabole",
+          "dome": "Parabole décalée",
+          "cubic": "Cubique",
+          "sine": "Sinus",
+          "cosine": "Cosinus",
+          "exp": "Exponentielle",
+          "ln": "Logarithme ln",
+          "free": "Courbe par 4 points",
+          "typed": "Formule libre"
+        },
+        "freeExpr": "f : la cubique qui passe par les 4 points",
+        "sliders": {
+          "a": "Borne a",
+          "b": "Borne b",
+          "t": "Position x",
+          "dx": "Largeur des rectangles Δx"
+        },
+        "method": "Méthode",
+        "methods": {
+          "left": "Rectangles à gauche",
+          "right": "Rectangles à droite",
+          "mid": "Rectangles au milieu",
+          "trap": "Trapèzes"
+        },
+        "gap": "Écart",
+        "defs": [
+          [
+            "f",
+            "la fonction (sa courbe : {func:f})"
+          ],
+          [
+            "a, b",
+            "les bornes : on mesure l’aire de x = a à x = b"
+          ],
+          [
+            "n",
+            "le nombre de rectangles"
+          ],
+          [
+            "{dx:Δx}",
+            "la <b>largeur</b> de chaque rectangle : Δx = (b − a) / n ; <b>orientée</b> : Δx &lt; 0 va de a à b vers la gauche (alors a &gt; b et ∫<sub>a</sub><sup>b</sup> = −∫<sub>b</sub><sup>a</sup>)"
+          ],
+          [
+            "x",
+            "où en est la somme : les rectangles qui finissent avant x sont additionnés, le jaune est en train de l’être (▶ fait avancer x de a à b)"
+          ],
+          [
+            "x_i",
+            "où l’on lit f sur le rectangle i : à gauche, à droite ou au milieu, selon la méthode"
+          ],
+          [
+            "{func:f(x_i)}",
+            "la <b>hauteur</b> du rectangle i, lue sur la courbe de f"
+          ],
+          [
+            "S_n",
+            "la somme de Riemann : chaque hauteur fois sa largeur, le tout additionné (une approximation)"
+          ],
+          [
+            "lim",
+            "la limite : la valeur vers laquelle tend S<sub>n</sub> quand n → ∞, c’est-à-dire quand Δx → 0"
+          ],
+          [
+            "I",
+            "l’intégrale ∫<sub>a</sub><sup>b</sup> f(x) dx : l’aire exacte, signée"
+          ],
+          [
+            "{dx:dx}",
+            "la largeur Δx devenue infiniment petite"
+          ],
+          [
+            "F",
+            "une primitive de f : F′ = f"
+          ],
+          [
+            "A_{+}, A_{−}",
+            "l’aire au-dessus de l’axe x (compte +) et en dessous (compte −)"
+          ]
+        ],
+        "play": "▶ Lecture",
+        "pause": "⏸ Pause",
+        "strokes": "Hauteurs et largeurs",
+        "strokesCurrent": "En cours",
+        "strokesAll": "Toutes",
+        "typedPlaceholder": "ex. x^2/4 - sin(x)",
+        "methodsShort": {
+          "left": "Gauche",
+          "right": "Droite",
+          "mid": "Milieu",
+          "trap": "Trapèzes"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+/* Styles specific to the projectile applet. Tokens only — no raw colours. */
+.pj-ball { fill: var(--c-object-fill); stroke: var(--c-object); stroke-width: 2px; }
+.pj-ghost { fill: none; stroke: var(--c-object); stroke-width: 1.2px; opacity: 0.55; }
+.pj-path { stroke: var(--text-muted); stroke-width: 2.2px; stroke-linecap: round; }
+.pj-path-2 { stroke-dasharray: 9 5; }
+.pj-faint { opacity: 0.45; }
+.pj-plot { fill: none; stroke: var(--line-soft); stroke-width: 1px; }
+.pj-graph-line { stroke: currentColor; stroke-width: 3px; stroke-linecap: round; }
+.pj .formula { font-size: var(--fs-md); }
+.pj-why { margin: 0 0 var(--space-1); }
+.pj-end { border-top: 1px solid var(--line-soft); padding-top: var(--space-2); margin-top: var(--space-2); }
+/* vectors to show: checkboxes side by side, on one line */
+.pj-checks { display: flex; gap: var(--space-3); align-items: center; flex: none; }
+.pj-check { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
+.pj-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.pj-check .vec, .pj-checks .c-velocity, .pj-checks .c-vx, .pj-checks .c-vy { font-family: var(--font-math); font-style: italic; font-size: var(--fs-md); }
+/* ▶ Play keeps its width whatever its text (rule 17) */
+
+.pj-play { justify-content: space-between; }
+#pj-comp { margin-top: var(--space-1); }
+@media (max-width: 420px) { .pj-checks { gap: var(--space-2); } }
+/* the labels of the drawing: 100 [%] of the text size slider = 1.5 · the house size */
+.pj .stage svg { --text-base: 1.5; }
+/* the controls column is narrow on a desktop too (320–360 px): its switches use the small phone size, so
+   "Parabolic | Horizontal | Vertical" and "▶ Play  Normal | Slow | Very slow" stay inside the card (rule 18) */
+.pj [data-controls] .segmented button { font-size: var(--fs-xs); padding: var(--space-1) var(--space-2); }
+.pj [data-controls] .control-row { font-size: var(--fs-xs); gap: var(--space-2); }
+.pj-play-btn { min-width: 6.2em; padding-left: var(--space-2); padding-right: var(--space-2); }

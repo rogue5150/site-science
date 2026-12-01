@@ -1,0 +1,77 @@
+{
+  "title": "Pourquoi x₁ est une racine",
+  "topic": "polynomials",
+  "scenes": {
+    "roots": {
+      "tab": "Pourquoi x₁ est une racine",
+      "ariaLabel": "Trois graphiques sur le même axe x : la droite y = x − x1, la droite y = x − x2 et la courbe de leur produit p(x)",
+      "labels": {
+        "defs": [
+          [
+            "a, x<sub>1</sub>, x<sub>2</sub>",
+            "des nombres (bleus) : le coefficient a ≠ 0 et les deux racines (x<sub>1</sub> ≤ x<sub>2</sub> : les parenthèses vont dans l’ordre croissant de leurs racines)"
+          ],
+          [
+            "x",
+            "la variable ; le curseur lui donne une valeur à la fois"
+          ],
+          [
+            "x − x<sub>1</sub>, x − x<sub>2</sub>",
+            "les deux facteurs : leur valeur dépend de x"
+          ],
+          [
+            "p(x)",
+            "a fois le produit des deux facteurs"
+          ]
+        ],
+        "signs": "Signes :",
+        "zeroProduct": "Un produit est nul si et seulement si l’un de ses facteurs est nul."
+      },
+      "steps": [
+        {
+          "title": "x − x₁ : à quelle distance x est de x₁",
+          "text": "<p>Le graphique du haut est le premier facteur, y = <i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>1</sub></span> : une droite qui coupe l’axe x en x<sub>1</sub>. La flèche rose sur son axe x, de x<sub>1</sub> à <i class=\"pl-var\">x</i>, vaut <i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>1</sub></span> : l’écart entre <i class=\"pl-var\">x</i> et <span class=\"pl-num\"><i>x</i><sub>1</sub></span>, positif à droite de <span class=\"pl-num\"><i>x</i><sub>1</sub></span>, négatif à sa gauche.</p><p>Déplace <i class=\"pl-var\">x</i> (curseur, ou fais glisser le point sur n’importe quel axe x). Le deuxième graphique fait la même chose pour <i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>2</sub></span>, et celui du bas est p(<i class=\"pl-var\">x</i>) = <span class=\"pl-num\"><i>a</i></span> · (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>1</sub></span>) · (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>2</sub></span>) : <span class=\"pl-num\"><i>a</i></span> fois le produit des deux facteurs.</p>",
+          "goal": "Déplace x jusqu’à ce que x − x<sub>1</sub> = 0.",
+          "check": {
+            "d1": 0
+          },
+          "success": "x − x<sub>1</sub> = 0 exactement quand x = x<sub>1</sub> : là, la droite coupe l’axe x."
+        },
+        {
+          "title": "Zéro fois n’importe quoi donne zéro",
+          "text": "<p>En <i class=\"pl-var\">x</i> = <span class=\"pl-num\"><i>x</i><sub>1</sub></span>, le premier facteur vaut 0, donc p(<span class=\"pl-num\"><i>x</i><sub>1</sub></span>) = <span class=\"pl-num\"><i>a</i></span> · 0 · (<span class=\"pl-num\"><i>x</i><sub>1</sub></span> − <span class=\"pl-num\"><i>x</i><sub>2</sub></span>) = 0, <b>quels que soient les autres nombres</b> : la courbe de p coupe l’axe x en <span class=\"pl-num\"><i>x</i><sub>1</sub></span>. C’est pour cela que <span class=\"pl-num\"><i>x</i><sub>1</sub></span> est une <b>racine</b> : le facteur (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>1</sub></span>) y vaut 0.</p><p>Un produit est nul si et seulement si l’un de ses facteurs est nul : p n’a donc pas d’autres racines que <span class=\"pl-num\"><i>x</i><sub>1</sub></span> et <span class=\"pl-num\"><i>x</i><sub>2</sub></span>.</p>",
+          "goal": "Trouve l’autre valeur de x où p(x) = 0.",
+          "check": {
+            "d2": 0
+          },
+          "success": "En x = x<sub>2</sub>, c’est le second facteur qui vaut 0 : p(x<sub>2</sub>) = 0."
+        },
+        {
+          "title": "Le signe de p",
+          "text": "<p>Les signes des deux facteurs (flèche vers la droite : +, vers la gauche : −) donnent le signe de p (ligne « signes » des formules) : à gauche des deux racines, (−) · (−) = (+) ; entre elles, (+) · (−) = (−) ; à droite, (+) · (+) = (+). Avec <span class=\"pl-num\"><i>a</i></span> &lt; 0, chaque signe de p change.</p>",
+          "goal": "Place x là où p(x) &lt; 0.",
+          "check": {
+            "p": [
+              null,
+              -1e-09
+            ]
+          },
+          "success": "Entre les racines, un facteur est positif et l’autre négatif (avec a &gt; 0) : p(x) &lt; 0."
+        },
+        {
+          "title": "a ne déplace pas les racines",
+          "text": "<p><span class=\"pl-num\"><i>a</i></span> multiplie le produit : il étire la courbe ou la retourne, mais a · 0 vaut toujours 0. Les racines restent en <span class=\"pl-num\"><i>x</i><sub>1</sub></span> et <span class=\"pl-num\"><i>x</i><sub>2</sub></span>.</p>",
+          "goal": "Mets a = −1.",
+          "check": {
+            "a": -1
+          },
+          "success": "La courbe est retournée, les racines n’ont pas bougé."
+        },
+        {
+          "title": "Des racines aux facteurs",
+          "text": "<p>L’inverse est vrai aussi : si p(r) = 0 pour un nombre r, alors (<i class=\"pl-var\">x</i> − r) est un facteur de p. Pour factoriser un polynôme, on cherche donc ses racines : chaque racine r donne un facteur (<i class=\"pl-var\">x</i> − r).</p>"
+        }
+      ]
+    }
+  }
+}

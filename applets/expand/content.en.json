@@ -1,0 +1,77 @@
+{
+  "title": "Factored form = expanded form",
+  "topic": "polynomials",
+  "scenes": {
+    "expand": {
+      "tab": "Factored form = expanded form",
+      "ariaLabel": "The curve of p(x) = a · (x − x1) · (x − x2) with its two roots on the x axis",
+      "labels": {
+        "defs": [
+          [
+            "a, x<sub>1</sub>, x<sub>2</sub>",
+            "numbers chosen once (blue): the coefficient a ≠ 0 and the two roots (x<sub>1</sub> ≤ x<sub>2</sub>: the brackets go in increasing order of their roots)"
+          ],
+          [
+            "x",
+            "the variable: it can take any value"
+          ],
+          [
+            "p(x)",
+            "the value of the polynomial for that x"
+          ],
+          [
+            "b, c",
+            "the numbers of the expanded form, worked out from a, x<sub>1</sub>, x<sub>2</sub>"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The factored form",
+          "show": {},
+          "text": "<p>Under the drawing, two lines: the first with letters, the second with the values of the graph. They start with p(<i class=\"pl-var\">x</i>) = <span class=\"pl-num\"><i>a</i></span> · (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>1</sub></span>) · (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>2</sub></span>). Here <span class=\"pl-num\"><i>a</i></span>, <span class=\"pl-num\"><i>x</i><sub>1</sub></span> and <span class=\"pl-num\"><i>x</i><sub>2</sub></span> are <b>numbers</b> (blue): once chosen, they stay fixed. Only <i class=\"pl-var\">x</i> is the <b>variable</b>: it can take any value.</p><p>Each of the five elements has a <b>circle of its own colour</b>: <span class=\"pl-t pl-t-a\"><span class=\"pl-num\"><i>a</i></span></span>, <span class=\"pl-t pl-t-x\"><i class=\"pl-var\">x</i></span>, <span class=\"pl-t pl-t-m1\"><span class=\"pl-num\">− <i>x</i><sub>1</sub></span></span>, <span class=\"pl-t pl-t-y\"><i class=\"pl-var\">x</i></span> and <span class=\"pl-t pl-t-m2\"><span class=\"pl-num\">− <i>x</i><sub>2</sub></span></span>. Follow them along the line: they show where each element goes.</p><p>Change the sliders (or drag the roots on the x axis); x<sub>1</sub> is always the smaller root.</p>",
+          "goal": "Set x<sub>1</sub> = 1: the bracket (x + 2) becomes (x − 1).",
+          "check": {
+            "x1": 1
+          },
+          "success": "x − x<sub>1</sub> with x<sub>1</sub> = 1 gives x − 1; with x<sub>1</sub> = −2 it was x − (−2) = x + 2."
+        },
+        {
+          "title": "Distribute: 2 · 2 = 4 products",
+          "show": {},
+          "text": "<p>The arrows show the distribution: <b>each term of the first bracket multiplies each term of the second</b>. <span class=\"pl-t pl-t-x\"><i class=\"pl-var\">x</i></span> (arrows above) multiplies <span class=\"pl-t pl-t-y\"><i class=\"pl-var\">x</i></span> and <span class=\"pl-t pl-t-m2\"><span class=\"pl-num\">− <i>x</i><sub>2</sub></span></span>; <span class=\"pl-t pl-t-m1\"><span class=\"pl-num\">− <i>x</i><sub>1</sub></span></span> (arrows under) multiplies them too: four products, inside a · [ … ].</p><p>Each product keeps the circles of its two elements: nothing is lost, nothing is added.</p>"
+        },
+        {
+          "title": "Where each element goes",
+          "show": {},
+          "text": "<p>At the end of the line, the four products are gathered: <i class=\"pl-var\">x</i> · <i class=\"pl-var\">x</i> = <i class=\"pl-var\">x</i><sup>2</sup>; the two products with one <i class=\"pl-var\">x</i> make one term in <i class=\"pl-var\">x</i>; (−<span class=\"pl-num\"><i>x</i><sub>1</sub></span>) · (−<span class=\"pl-num\"><i>x</i><sub>2</sub></span>) = +<span class=\"pl-num\"><i>x</i><sub>1</sub></span> · <span class=\"pl-num\"><i>x</i><sub>2</sub></span> (minus times minus gives plus). Then <span class=\"pl-num\"><i>a</i></span> multiplies every term.</p><p>Each term of a x<sup>2</sup> + b x + c is circled in the colours of <b>all the elements it is made of</b>: a x<sup>2</sup> in those of a and of both x; b x in all five (<span class=\"pl-num\"><i>b</i></span> = −<span class=\"pl-num\"><i>a</i></span> · (<span class=\"pl-num\"><i>x</i><sub>1</sub></span> + <span class=\"pl-num\"><i>x</i><sub>2</sub></span>)); <span class=\"pl-num\"><i>c</i></span> in those of a, x<sub>1</sub> and x<sub>2</sub> (<span class=\"pl-num\"><i>c</i></span> = <span class=\"pl-num\"><i>a</i></span> · <span class=\"pl-num\"><i>x</i><sub>1</sub></span> · <span class=\"pl-num\"><i>x</i><sub>2</sub></span>).</p>"
+        },
+        {
+          "title": "Read b and c",
+          "show": {
+            "coefficients": true
+          },
+          "text": "<p>On the drawing, the expanded form is drawn <b>dashed on top of</b> the factored form: it is the same curve. <span class=\"pl-num\"><i>c</i></span> is where the curve cuts the y axis.</p>",
+          "goal": "Make b = 0.",
+          "check": {
+            "b": 0
+          },
+          "success": "b = 0 when x<sub>2</sub> = −x<sub>1</sub>: the roots are symmetric about 0, and so is the curve."
+        },
+        {
+          "title": "The same number for every x",
+          "show": {
+            "coefficients": true,
+            "evaluate": true
+          },
+          "text": "<p>Two expressions are equal when they give the <b>same number for every value of <i class=\"pl-var\">x</i></b>. Choose a value of <i class=\"pl-var\">x</i> (slider or the dot): on the curve, p(<i class=\"pl-var\">x</i>) is the same, whichever form computes it. The second line is the identity with the values of the graph: it holds for every <i class=\"pl-var\">x</i>.</p>",
+          "goal": "Set x = 0.",
+          "check": {
+            "x": 0
+          },
+          "success": "p(0) = a · (0 − x<sub>1</sub>) · (0 − x<sub>2</sub>) = a · x<sub>1</sub> · x<sub>2</sub> = c: c is the value of p at x = 0."
+        }
+      ]
+    }
+  }
+}

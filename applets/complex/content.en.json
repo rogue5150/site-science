@@ -1,0 +1,81 @@
+{
+  "title": "No real root: complex roots",
+  "topic": "polynomials",
+  "scenes": {
+    "complex": {
+      "tab": "No real root: complex roots",
+      "ariaLabel": "The curve of p(x) = a · [(x − α)² + β²] and, under it, the complex plane with its two roots",
+      "labels": {
+        "defs": [
+          [
+            "a, α, β",
+            "numbers (blue): a ≠ 0, β ≥ 0"
+          ],
+          [
+            "x",
+            "the variable"
+          ],
+          [
+            "i",
+            "the number with i² = −1"
+          ],
+          [
+            "z<sub>1</sub>, z<sub>2</sub>",
+            "the two complex roots α ± i · β"
+          ],
+          [
+            "Δ",
+            "b² − 4 · a · c of the expanded form"
+          ]
+        ],
+        "sliders": {
+          "alpha": "Real part α",
+          "beta": "Imaginary part β"
+        },
+        "noReal": "no real root",
+        "double": "a double root α"
+      },
+      "steps": [
+        {
+          "title": "No real root",
+          "setup": {
+            "a": 1,
+            "alpha": 1,
+            "beta": 1.5
+          },
+          "text": "<p>p(<i class=\"pl-var\">x</i>) = <span class=\"pl-num\"><i>a</i></span> · [(<i class=\"pl-var\">x</i> − <span class=\"pl-num\">α</span>)² + <span class=\"pl-num\">β</span>²]. With <span class=\"pl-num\">β</span> &gt; 0, the bracket is a square plus a positive number: it is never 0. The curve never meets the x axis: no real root, and Δ = −4 · <span class=\"pl-num\"><i>a</i></span>² · <span class=\"pl-num\">β</span>² &lt; 0.</p><p>The lowest (or highest) point of the curve is at (<span class=\"pl-num\">α</span> ; <span class=\"pl-num\"><i>a</i></span> · <span class=\"pl-num\">β</span>²).</p>",
+          "goal": "Make Δ = 0.",
+          "check": {
+            "beta": 0
+          },
+          "success": "β = 0: p(x) = a · (x − α)², a double root α. The curve touches the axis."
+        },
+        {
+          "title": "With i, a sum of squares becomes a difference",
+          "setup": {
+            "beta": 1.5
+          },
+          "text": "<p>The number <span class=\"pl-num\"><i>i</i></span> is defined by <span class=\"pl-num\"><i>i</i></span>² = −1 (it is a number: blue). So <span class=\"pl-num\">β</span>² = −(<span class=\"pl-num\"><i>i</i></span> · <span class=\"pl-num\">β</span>)², and (<i class=\"pl-var\">x</i> − <span class=\"pl-num\">α</span>)² + <span class=\"pl-num\">β</span>² = (<i class=\"pl-var\">x</i> − <span class=\"pl-num\">α</span>)² − (<span class=\"pl-num\"><i>i</i></span> · <span class=\"pl-num\">β</span>)²: a difference of two squares, u² − v² = (u − v) · (u + v).</p><p>p(<i class=\"pl-var\">x</i>) = <span class=\"pl-num\"><i>a</i></span> · (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>z</i><sub>1</sub></span>) · (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>z</i><sub>2</sub></span>) with <span class=\"pl-num\"><i>z</i><sub>1</sub></span> = <span class=\"pl-num\">α</span> + <span class=\"pl-num\"><i>i</i></span> · <span class=\"pl-num\">β</span> and <span class=\"pl-num\"><i>z</i><sub>2</sub></span> = <span class=\"pl-num\">α</span> − <span class=\"pl-num\"><i>i</i></span> · <span class=\"pl-num\">β</span>: two complex roots (rings pink and blue, like x<sub>1</sub> and x<sub>2</sub> in part 1).</p>"
+        },
+        {
+          "title": "The roots in the complex plane",
+          "setup": {
+            "beta": 1.5
+          },
+          "text": "<p>Under the curve, the complex plane: its real axis (Re) is lined up with the x axis. <span class=\"pl-num\"><i>z</i><sub>1</sub></span> and <span class=\"pl-num\"><i>z</i><sub>2</sub></span> are mirror images of each other about the real axis (conjugates). They sit right under the vertex (Re = <span class=\"pl-num\">α</span>), at the distance <span class=\"pl-num\">β</span> from the axis.</p><p>Drag <span class=\"pl-num\"><i>z</i><sub>1</sub></span> or <span class=\"pl-num\"><i>z</i><sub>2</sub></span>. When <span class=\"pl-num\">β</span> gets smaller, the vertex comes down to the axis and the two roots meet on the real axis.</p>",
+          "goal": "Put z<sub>1</sub> at 2 + 1 · i.",
+          "check": {
+            "alpha": 2,
+            "beta": 1
+          },
+          "success": "z₁ = 2 + i, z₂ = 2 − i: p(x) = a · [(x − 2)² + 1]."
+        },
+        {
+          "title": "Over ℝ: a factor of degree 2 that stays",
+          "setup": {},
+          "text": "<p>Over the real numbers, <i class=\"pl-var\">x</i>² + p · <i class=\"pl-var\">x</i> + q with Δ &lt; 0 cannot be split: it is an <b>irreducible</b> factor. Every polynomial with real coefficients is a product of its first coefficient, factors (<i class=\"pl-var\">x</i> − r) and such irreducible factors of degree 2 (each one hides a pair of conjugate complex roots).</p><p>Parts 3 and 4 found some: x³ + x² + x + 1 = (x + 1) · (x² + 1), and x² + 1 = (x − i) · (x + i).</p>"
+        }
+      ]
+    }
+  }
+}

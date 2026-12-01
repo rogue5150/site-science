@@ -1,0 +1,189 @@
+{
+  "title": "Integration: area under a curve",
+  "topic": "integration",
+  "scenes": {
+    "area": {
+      "tab": "Integration: area under a curve",
+      "ariaLabel": "The curve of a function f, the area between it and the x axis from a to b, and n strips that approach it",
+      "steps": [
+        {
+          "title": "Rectangles under the curve",
+          "text": "<p>The area between the curve of {func:f} and the x axis, from a to b, is cut into <b>n rectangles</b>. Each one has a <b>width</b> {dx:Δx} = (b − a) / n and a <b>height</b> {func:f(x<sub>i</sub>)}, read on the curve at one point x<sub>i</sub>. The colours are the same on the drawing and in the formulas.</p><p>The <b>Riemann sum</b> S<sub>n</sub> = Σ {func:f(x<sub>i</sub>)} · {dx:Δx} (heights times widths, added up) is an approximation of the area. Its <b>limit</b> when n → ∞ (so {dx:Δx} → 0) is the <b>integral</b>: lim Σ {func:f(x<sub>i</sub>)} · {dx:Δx} = ∫<sub>a</sub><sup>b</sup> {func:f(x)} {dx:dx}. The ∫ is a stretched S (a sum), {dx:dx} is the infinitely thin width.</p><p>Press <b>▶</b> (or move x): the rectangles are added one by one from a to b, and the sum under the drawing grows up to S<sub>n</sub>.</p><p>Drag a and b on the x axis, or use the sliders.</p>",
+          "goal": "Reduce the width Δx to 0.1 or less and watch the gap S<sub>n</sub> − I shrink.",
+          "check": {
+            "dx": [
+              0,
+              0.13
+            ]
+          },
+          "success": "The thinner the strips, the closer S<sub>n</sub> gets to I = 8.",
+          "setup": {
+            "fn": "line",
+            "a": 0,
+            "b": 4,
+            "method": "left",
+            "dx": 1.0
+          }
+        },
+        {
+          "title": "Left, right, midpoint, trapezoids",
+          "text": "<p>The <b>method</b> (top of the Formulas box) says where f is read on each strip. With an increasing f, left rectangles stay under the curve (too small), right ones go over it (too big).</p><p>The <b>midpoint</b> reads f in the middle of the strip: what the rectangle loses on one side, it gains back on the other. <b>Trapezoids</b> join f(x<sub>i</sub>) and f(x<sub>i+1</sub>) with a straight line.</p>",
+          "goal": "Keep Δx = 1 (6 rectangles) and choose the method that brings the gap between −0.1 and 0.1.",
+          "check": {
+            "dx": 1,
+            "absErr": [
+              null,
+              0.1
+            ]
+          },
+          "success": "Midpoint rectangles: with only 6 strips the gap is only −0.06, better than the trapezoids (+0.13).",
+          "setup": {
+            "fn": "square",
+            "a": 0,
+            "b": 6,
+            "method": "left",
+            "dx": 1.0
+          }
+        },
+        {
+          "title": "A signed area",
+          "text": "<p>Where f &lt; 0, the strips are under the x axis: their area <b>counts negative</b> (sign −). The integral is a <b>signed</b> area: I = A<sub>+</sub> − A<sub>−</sub>.</p><p>So I can be zero while there is plenty of area on the drawing.</p>",
+          "goal": "Move a and b so that I = 0 (within 0.05) with area on both sides of the x axis.",
+          "check": {
+            "absI": [
+              null,
+              0.05
+            ],
+            "signChange": true
+          },
+          "success": "I = 0 does not mean “no area”: A<sub>+</sub> and A<sub>−</sub> cancel exactly.",
+          "setup": {
+            "fn": "cubic",
+            "a": 1,
+            "b": 6,
+            "method": "mid",
+            "dx": 0.1
+          }
+        },
+        {
+          "title": "A curve of your own",
+          "text": "<p>The free curve passes through 4 points that you can drag up and down (at x = 0, 2, 4, 6). The integral follows the shape of the curve.</p>",
+          "goal": "Drag the 4 points so that the integral from 0 to 6 is I = 10 (within 0.1).",
+          "check": {
+            "fn": "free",
+            "a": 0,
+            "b": 6,
+            "I": [
+              9.9,
+              10.1
+            ]
+          },
+          "success": "Raising a point adds area around it; lowering it below the axis takes some away.",
+          "setup": {
+            "fn": "free",
+            "a": 0,
+            "b": 6,
+            "method": "trap",
+            "dx": 0.25
+          }
+        }
+      ],
+      "labels": {
+        "function": "Function f",
+        "functions": {
+          "line": "Line",
+          "square": "Parabola",
+          "dome": "Shifted parabola",
+          "cubic": "Cubic",
+          "sine": "Sine",
+          "cosine": "Cosine",
+          "exp": "Exponential",
+          "ln": "Natural log ln",
+          "free": "4-point curve",
+          "typed": "Typed formula"
+        },
+        "freeExpr": "f: the cubic through the 4 points",
+        "sliders": {
+          "a": "Bound a",
+          "b": "Bound b",
+          "t": "Position x",
+          "dx": "Rectangle width Δx"
+        },
+        "method": "Method",
+        "methods": {
+          "left": "Left rectangles",
+          "right": "Right rectangles",
+          "mid": "Midpoint rectangles",
+          "trap": "Trapezoids"
+        },
+        "gap": "Gap",
+        "defs": [
+          [
+            "f",
+            "the function (its curve: {func:f})"
+          ],
+          [
+            "a, b",
+            "the bounds: the area is measured from x = a to x = b"
+          ],
+          [
+            "n",
+            "the number of rectangles"
+          ],
+          [
+            "{dx:Δx}",
+            "the <b>width</b> of each rectangle: Δx = (b − a) / n ; <b>oriented</b>: Δx &lt; 0 goes from a to b towards the left (then a &gt; b and ∫<sub>a</sub><sup>b</sup> = −∫<sub>b</sub><sup>a</sup>)"
+          ],
+          [
+            "x",
+            "where the sum has got to: the rectangles that end before x are added, the yellow one is being added (▶ moves x from a to b)"
+          ],
+          [
+            "x_i",
+            "where f is read on rectangle i: its left end, its right end or its middle, according to the method"
+          ],
+          [
+            "{func:f(x_i)}",
+            "the <b>height</b> of rectangle i, read on the curve of f"
+          ],
+          [
+            "S_n",
+            "the Riemann sum: each height times its width, all added up (an approximation)"
+          ],
+          [
+            "lim",
+            "the limit: the value S<sub>n</sub> tends to when n → ∞, that is when Δx → 0"
+          ],
+          [
+            "I",
+            "the integral ∫<sub>a</sub><sup>b</sup> f(x) dx: the exact, signed area"
+          ],
+          [
+            "{dx:dx}",
+            "the width Δx once it is infinitely small"
+          ],
+          [
+            "F",
+            "a primitive (antiderivative) of f: F′ = f"
+          ],
+          [
+            "A_{+}, A_{−}",
+            "the area above the x axis (counts +) and below it (counts −)"
+          ]
+        ],
+        "play": "▶ Play",
+        "pause": "⏸ Pause",
+        "strokes": "Heights and widths",
+        "strokesCurrent": "Current",
+        "strokesAll": "All",
+        "typedPlaceholder": "e.g. x^2/4 - sin(x)",
+        "methodsShort": {
+          "left": "Left",
+          "right": "Right",
+          "mid": "Middle",
+          "trap": "Trapezoids"
+        }
+      }
+    }
+  }
+}

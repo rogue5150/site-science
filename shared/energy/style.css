@@ -1,0 +1,31 @@
+/* Styles specific to the energy applet. Tokens only — no raw colours. */
+.en .stage svg { --text-base: 1.5; }
+.en-track { stroke: var(--c-object); stroke-width: 4px; stroke-linejoin: round; }
+.en-ground-fill { fill: var(--c-object-fill); opacity: 0.55; }
+.en-motor { fill: var(--c-force); fill-opacity: 0.35; }
+.en-rough { fill: var(--c-bending); fill-opacity: 0.45; }
+.en-spring { stroke: var(--c-spring); stroke-width: 2.5px; stroke-linejoin: round; }
+.en-spring-plate { stroke: var(--c-spring); stroke-width: 4px; stroke-linecap: round; }
+.en-string { stroke: var(--c-object); stroke-width: 2px; }
+.en-tube { fill: var(--c-object-fill); opacity: 0.45; stroke: var(--c-object); stroke-width: 1px; }
+.en-ghost { fill: none; stroke: var(--c-object); stroke-width: 1.6px; stroke-dasharray: 5 4; }
+.en-handle { cursor: grab; }
+.en-bar { fill: currentColor; fill-opacity: 0.85; }
+.en-total { fill: none; stroke: var(--c-total); stroke-width: 1.6px; stroke-dasharray: 6 4; }
+/* names written inside a bar: the colour of the background, so they read on any bar colour (dark and light) */
+.label.en-in { color: var(--bg-stage); }
+.label.en-in { stroke: none; }
+.en-in-arrow { color: var(--bg-stage); }
+.en-box { border: 1.5px dashed var(--c-total); border-radius: 5px; padding: 0 3px; }
+.en .formula { font-size: var(--fs-md); }
+.en-terms { border-top: 1px solid var(--line-soft); margin-top: var(--space-2); padding-top: var(--space-2); font-size: var(--fs-sm) !important; }
+.pj-checks { display: flex; gap: var(--space-3); align-items: center; flex: none; }
+.pj-check { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
+.pj-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.pj-checks .c-velocity { font-family: var(--font-math); font-style: italic; font-size: var(--fs-md); }
+.pj-faint { opacity: 0.45; }
+.pj-play { justify-content: space-between; }
+.pj [data-controls] .segmented button { font-size: var(--fs-xs); padding: var(--space-1) var(--space-2); }
+.pj [data-controls] .control-row { font-size: var(--fs-xs); gap: var(--space-2); }
+.pj-play-btn { min-width: 6.2em; padding-left: var(--space-2); padding-right: var(--space-2); }
+@media (max-width: 420px) { .pj-checks { gap: var(--space-2); } }

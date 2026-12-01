@@ -1,0 +1,155 @@
+{
+  "title": "La bascule",
+  "topic": "moments",
+  "scenes": {
+    "seesaw": {
+      "tab": "La bascule",
+      "ariaLabel": "Une balançoire à bascule sur laquelle on peut déposer des poids.",
+      "labels": {
+        "controlsHint": "Fais glisser les blocs sur la bascule, ou en dehors pour les reprendre. Au clavier : Tab jusqu'à un bloc, puis ← →.",
+        "reset": "Recommencer cette étape",
+        "balanced": "Équilibre",
+        "tips": "Penche dans le",
+        "empty": "Rien sur la bascule pour l'instant.",
+        "trayHint": "Fais glisser les blocs sur la bascule",
+        "unknownsList": "ΣM"
+      },
+      "steps": [
+        {
+          "title": "Équilibre la bascule",
+          "text": "<p>Chaque bloc appuie vers le bas avec son poids {force:W}, en newtons [N]. Un poids à gauche fait tourner la bascule autour du pivot {pivot:O} dans le {ccw:sens trigonométrique ↺ (+)}, un poids à droite dans le {cw:sens anti-trigonométrique ↻ (−)}.</p><p>Chaque moment vaut {moment:M} = {force:W} · {distance:d}, où {distance:d} est la distance au pivot. Les nombres sur la poutre sont des distances en mètres [m].</p>",
+          "goal": "Place le bloc W₂ = 600 [N] sur la bascule pour qu'elle soit en équilibre.",
+          "success": "M₁ = 400 · 1,5 = 600 [N·m] et M₂ = 600 · 1 = 600 [N·m]. Le bloc le plus lourd se place plus près.",
+          "check": {
+            "absNet": [
+              null,
+              0.001
+            ],
+            "trayLeft": [
+              0,
+              0
+            ]
+          },
+          "setup": {
+            "fixed": [
+              {
+                "w": 400,
+                "x": -1.5
+              }
+            ],
+            "tray": [
+              600
+            ]
+          }
+        },
+        {
+          "title": "Le théorème des moments",
+          "text": "<p>Un objet est en équilibre quand la somme des {ccw:moments dans le sens trigonométrique (+) M↺} est égale à la somme des {cw:moments dans le sens anti-trigonométrique (−) M↻}. C'est le <b>théorème des moments</b>.</p><p>Il y a souvent plusieurs façons d'y arriver.</p>",
+          "goal": "Équilibre le bloc W₁ = 300 [N] avec un ou deux des blocs du bas.",
+          "success": "Toute disposition convient, tant que les moments de chaque côté sont égaux.",
+          "check": {
+            "absNet": [
+              null,
+              0.001
+            ],
+            "placed": [
+              1,
+              null
+            ]
+          },
+          "setup": {
+            "fixed": [
+              {
+                "w": 300,
+                "x": -2
+              }
+            ],
+            "tray": [
+              200,
+              400
+            ]
+          }
+        },
+        {
+          "title": "Additionne les moments",
+          "text": "<p>Avec plusieurs poids du même côté, on additionne leurs moments.</p><p>Les couleurs sont maintenant <b>par paire</b> : chaque poids a la même couleur que sa distance et son moment, pour voir quels nombres vont ensemble : {g1:M₁ = W₁ · d₁}, {g2:M₂ = W₂ · d₂}, {g3:M₃ = W₃ · d₃}. Choisis <b>Par type</b> dans le bloc <b>Présentation</b> pour comparer.</p>",
+          "goal": "Équilibre W₁ et W₂ à gauche avec le bloc W₃ = 250 [N].",
+          "success": "M↺ = M₁ + M₂ = 200 · 2 + 100 · 1 = 500 [N·m], et M↻ = M₃ = 250 · 2 = 500 [N·m].",
+          "check": {
+            "absNet": [
+              null,
+              0.001
+            ],
+            "trayLeft": [
+              0,
+              0
+            ]
+          },
+          "setup": {
+            "fixed": [
+              {
+                "w": 200,
+                "x": -2
+              },
+              {
+                "w": 100,
+                "x": -1
+              }
+            ],
+            "tray": [
+              250
+            ]
+          },
+          "colors": "group"
+        },
+        {
+          "title": "Défi : des deux côtés à la fois",
+          "text": "<p>Il y a déjà des blocs des deux côtés. Calcule de quel côté elle penche, et de combien, avant de bouger quoi que ce soit.</p><p>Cette fois, on utilise des <b>signes</b> : le sens trigonométrique ↺ est positif (+) (voir les axes). Chaque moment reçoit un signe selon son sens : + s'il tourne ↺, − s'il tourne ↻. La somme {moment:Σvec(M)} est l'inconnue : elle est dessinée en pointillés dans le sens supposé ↺, et son signe indique de quel côté la bascule penche vraiment. Équilibre veut dire {moment:ΣM} = 0 [N·m].</p>",
+          "goal": "Équilibre la bascule avec le bloc W₃ = 400 [N].",
+          "success": "ΣM = M₁ + M₂ + M₃ = 500 + (−300) + (−200) = 0 [N·m]. Équilibre !",
+          "check": {
+            "absNet": [
+              null,
+              0.001
+            ],
+            "trayLeft": [
+              0,
+              0
+            ]
+          },
+          "setup": {
+            "fixed": [
+              {
+                "w": 200,
+                "x": -2.5
+              },
+              {
+                "w": 600,
+                "x": 0.5
+              }
+            ],
+            "tray": [
+              400
+            ]
+          },
+          "colors": "group",
+          "signs": "axes"
+        },
+        {
+          "title": "Jeu libre",
+          "text": "<p>Essaie d'équilibrer le plus de blocs possible. Arrives-tu à l'équilibre avec tous les blocs sur la bascule ?</p><p>Essaie aussi un bloc juste au-dessus du pivot. Pourquoi cela ne change-t-il rien ?</p>",
+          "goal": "Jeu libre : arrives-tu à équilibrer les cinq blocs, de W₁ à W₅ ?",
+          "setup": {
+            "tray": [
+              100,
+              200,
+              300,
+              400,
+              500
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

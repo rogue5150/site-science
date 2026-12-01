@@ -1,0 +1,153 @@
+{
+  "title": "Primitives: area and derivatives",
+  "topic": "integration",
+  "scenes": {
+    "accumulate": {
+      "tab": "Primitives: area and derivatives",
+      "ariaLabel": "Above, the area under f from a to x and a thin strip from x to x + Δx; below, the curve of this area A(x) and its tangent",
+      "steps": [
+        {
+          "title": "The area grows",
+          "text": "<p>Fix the start a and let the end x move. The area from a to x is a <b>function of x</b>: A(x) = ∫<sub>a</sub><sup>x</sup> f(t) dt. The lower drawing shows its curve.</p><p>t is only the name of the variable inside the integral, so that it is not mixed up with the bound x.</p>",
+          "goal": "Drag x (the amber handle on the axis) up to 6 or more, and watch the curve of A(x) being drawn below.",
+          "check": {
+            "x": [
+              6,
+              null
+            ]
+          },
+          "success": "A(x) is the area from a to x: it grows as long as f &gt; 0.",
+          "setup": {
+            "fn": "line",
+            "a": 0,
+            "x": 0.5,
+            "dx": 0.5
+          }
+        },
+        {
+          "title": "The thin strip ΔA",
+          "text": "<p>Moving x by a small step {dx:Δx} adds a thin strip to the area: {piece-text:ΔA} = A(x + Δx) − A(x).</p><p>This strip is almost a rectangle of <b>height</b> {func:f(x)} and <b>width</b> {dx:Δx}: <b>{piece-text:ΔA} ≈ {func:f(x)} · {dx:Δx}</b>. Divide by Δx: ΔA / Δx ≈ f(x), and the smaller Δx, the better. In the limit, <b>{func:f(x)} = {piece-text:dA} / {dx:dx}</b>: f is the derivative of A, so A is a primitive of f.</p><p>The <b>magnifier</b> enlarges A around x so that Δx always looks the same size: the smaller Δx, the more it zooms in, and the more the curve of A looks like a straight line, its tangent.</p>",
+          "goal": "Reduce Δx to 0.05 or less and compare ΔA / Δx with f(x).",
+          "check": {
+            "dx": [
+              null,
+              0.05
+            ]
+          },
+          "success": "When Δx → 0 the strip becomes a rectangle: ΔA / Δx → f(x). The slope of A at x is f(x): A′ = f.",
+          "setup": {
+            "fn": "square",
+            "a": 0,
+            "x": 4,
+            "dx": 1
+          }
+        },
+        {
+          "title": "The slope of A is f",
+          "text": "<p>The dashed line below is the <b>tangent</b> to A at x, with slope f(x) (drawn in the colour of f). Where f is large, A rises steeply; where f = 0, the tangent is horizontal.</p>",
+          "goal": "Put x where A(x) is highest (a peak of the lower curve). What is f(x) there?",
+          "check": {
+            "x": [
+              2.9,
+              3.1
+            ]
+          },
+          "success": "At the peak of A the tangent is horizontal: f(x) = 0. A peak of A is where f crosses zero.",
+          "setup": {
+            "fn": "cubic",
+            "a": 0,
+            "x": 2,
+            "dx": 0.1
+          }
+        },
+        {
+          "title": "Where f < 0, A decreases",
+          "text": "<p>Under the x axis, the strips count negative: when x moves on, the area A(x) <b>decreases</b>. Its slope is f(x) &lt; 0.</p>",
+          "goal": "Find a place where A(x) decreases quickly (f(x) ≤ −1).",
+          "check": {
+            "fx": [
+              null,
+              -1
+            ]
+          },
+          "success": "An area under the axis counts negative: A goes down while f &lt; 0. A is an antiderivative of f.",
+          "setup": {
+            "fn": "sine",
+            "a": 0,
+            "x": 1,
+            "dx": 0.2
+          }
+        }
+      ],
+      "labels": {
+        "function": "Function f",
+        "functions": {
+          "line": "Line",
+          "square": "Parabola",
+          "dome": "Shifted parabola",
+          "cubic": "Cubic",
+          "sine": "Sine",
+          "cosine": "Cosine",
+          "exp": "Exponential",
+          "ln": "Natural log ln",
+          "free": "4-point curve",
+          "typed": "Typed formula"
+        },
+        "freeExpr": "f: the cubic through the 4 points",
+        "sliders": {
+          "a": "Start a",
+          "x": "Position x",
+          "dx": "Step Δx"
+        },
+        "slopeTag": "slope = {v}",
+        "defs": [
+          [
+            "f",
+            "the function (its curve: {func:f})"
+          ],
+          [
+            "a",
+            "where the area starts: A(a) = 0"
+          ],
+          [
+            "x",
+            "where the area stops: it moves (amber handle)"
+          ],
+          [
+            "A(x)",
+            "the signed area from a to x: A(x) = ∫<sub>a</sub><sup>x</sup> f(t) dt, the primitive of f that is 0 at a (t: the variable of integration)"
+          ],
+          [
+            "{dx:Δx}",
+            "a small step in x: the <b>width</b> of the strip"
+          ],
+          [
+            "{func:f(x)}",
+            "the <b>height</b> of the strip at x"
+          ],
+          [
+            "{piece-text:ΔA}",
+            "the area of the strip from x to x + Δx: ΔA = A(x + Δx) − A(x) ≈ f(x) · Δx"
+          ],
+          [
+            "lim",
+            "the limit when Δx → 0"
+          ],
+          [
+            "{piece-text:dA} / {dx:dx}",
+            "the derivative of A: ΔA / Δx when Δx → 0, the slope of the curve of A"
+          ],
+          [
+            "A′(x)",
+            "another way to write dA / dx"
+          ]
+        ],
+        "loupe": "magnifier: {k} times bigger",
+        "primitive": "A′ = f: A is a primitive of f",
+        "play": "▶ Play",
+        "pause": "⏸ Pause",
+        "typedPlaceholder": "e.g. x^2/4 - sin(x)"
+      }
+    }
+  }
+}

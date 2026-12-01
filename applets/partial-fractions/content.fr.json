@@ -1,0 +1,331 @@
+{
+  "title": "Fractions simples, pas à pas",
+  "topic": "polynomials",
+  "scenes": {
+    "partial-fractions": {
+      "tab": "Fractions simples, pas à pas",
+      "ariaLabel": "La méthode des fractions simples : un calcul animé et son logigramme",
+      "labels": {
+        "nodes": {
+          "proper": {
+            "title": "deg N(x) < deg D(x) ?",
+            "text": "Une fraction ne se décompose en fractions simples que si son numérateur est de degré plus petit que son dénominateur (fraction <b>propre</b>).",
+            "question": "Le degré de N(x) est-il plus petit que le degré de D(x) ?",
+            "choices": {
+              "yes": "Oui",
+              "no": "Non"
+            },
+            "wrong": {
+              "yes": "Regarde à nouveau : compare les plus hautes puissances de x dans N(x) et dans D(x).",
+              "no": "Regarde à nouveau : compare les plus hautes puissances de x dans N(x) et dans D(x)."
+            },
+            "then": {
+              "yes": "Donc F(x) est propre : on peut la décomposer en fractions simples directement. (Si elle n'était pas propre, on diviserait d'abord $N(x)$ par $D(x)$.)",
+              "no": "Donc F(x) n'est pas propre : on divise d'abord N(x) par D(x) ; ensuite seul le reste $R(x)/D(x)$ se décompose en fractions simples. (Si elle était propre, on pourrait la décomposer en fractions simples directement.)"
+            },
+            "edges": {
+              "yes": "oui",
+              "no": "non"
+            }
+          },
+          "divide": {
+            "title": "Diviser N(x) par D(x)",
+            "text": "N(x) a un degré trop élevé : on le divise par D(x).<br>$N(x) = D(x) · Q(x) + R(x)$ avec $deg R(x) < deg D(x)$.<br>Donc $N(x)/D(x) = Q(x) + R(x)/D(x)$, et $R(x)/D(x)$ est propre.",
+            "board": {
+              "askQ": "Quel est le quotient $Q(x)$ de la division de $N(x)$ par $D(x)$ ?"
+            },
+            "quiz": {
+              "q": {
+                "then": {
+                  "*": "Oui : $D(x) · Q(x)$ a le terme dominant de $N(x)$, et ce qui reste, $R(x)$, est de degré plus petit que $D(x)$."
+                },
+                "wrong": {
+                  "*": "Non : multiplie $D(x)$ par ce quotient : le terme dominant doit être celui de $N(x)$, et le reste de degré plus petit que $D(x)$."
+                }
+              }
+            }
+          },
+          "factor": {
+            "title": "Factoriser D(x)",
+            "text": "On écrit le dénominateur comme un produit de facteurs (ses racines : Δ, ou une racine évidente ; voir la leçon [[page:factorisation|Factorisation des polynômes]]). Les parenthèses vont dans l’ordre croissant de leurs racines.",
+            "board": {
+              "askRoots": "Quelles valeurs de $x$ annulent $D(x)$ ? (on factorise via : un produit remarquable, ou en trouvant une racine évidente, ou Δ)",
+              "askProduct": "Combien de fois chaque racine revient-elle ? Quel produit est $D(x)$ ? (on divise $D(x)$ par la parenthèse d'une racine tant que c'est possible : le schéma de Horner)",
+              "noRoot": "{1} ne se factorise pas : il n'a pas de racine réelle, son Δ est négatif (racines complexes) :"
+            },
+            "quiz": {
+              "roots": {
+                "then": {
+                  "*": "Oui : remplace $x$ par chaque valeur dans $D(x)$ : on trouve 0."
+                },
+                "wrong": {
+                  "*": "Non : remplace $x$ par ces valeurs dans $D(x)$ : on ne trouve pas 0 pour les deux."
+                }
+              },
+              "product": {
+                "then": {
+                  "*": "Oui : développe-le : il redonne $D(x)$."
+                },
+                "wrong": {
+                  "*": "Non : développe-le : il ne redonne pas $D(x)$."
+                }
+              }
+            }
+          },
+          "kind": {
+            "title": "Quels facteurs ?",
+            "text": "La nature des facteurs décide de la forme des fractions simples.",
+            "question": "Quels facteurs D(x) a-t-il ?",
+            "choices": {
+              "distinct": "Seulement des racines simples",
+              "repeated": "Une racine multiple",
+              "quadratic": "Un facteur de degré 2 sans racine",
+              "both": "Une racine multiple et un facteur de degré 2"
+            },
+            "wrong": {
+              "*": "Regarde à nouveau D(x) factorisé : une parenthèse est-elle élevée à une puissance ? Y a-t-il une parenthèse de degré 2 qu'on ne peut pas factoriser ?"
+            },
+            "then": {
+              "distinct": "Donc chaque facteur a sa propre fraction : $…/(x − x₁) + …/(x − x₂)$.",
+              "repeated": "Donc le facteur multiple a une fraction par puissance : $…/(x − x₁) + …/(x − x₁)² + …/(x − x₁)³$.",
+              "quadratic": "Donc le facteur de degré 2 a sa propre fraction, avec un numérateur de degré 1 : $(… x + …)/(x² + p x + q)$.",
+              "both": "Donc le facteur multiple a une fraction par puissance, et le facteur de degré 2 une fraction avec un numérateur de degré 1."
+            },
+            "edges": {
+              "distinct": "simples",
+              "repeated": "multiple",
+              "quadratic": "degré 2",
+              "both": "les deux"
+            }
+          },
+          "formRep": {
+            "title": "Une fraction par puissance",
+            "text": "Une fraction par facteur ; un facteur à la puissance n donne n fractions, une par puissance de 1 à n."
+          },
+          "form": {
+            "title": "Une fraction par facteur",
+            "text": "Une fraction par facteur.",
+            "board": {
+              "num": "forme",
+              "ask": "De quel degré doit être la <span class=\"mh-word {1}\">forme</span> proposée pour le numérateur ?",
+              "general": "Il faut maintenant écrire la forme la plus générale que peuvent prendre les numérateurs : elle a exactement un degré de moins que l'<b>intérieur</b> de la parenthèse du dénominateur correspondant.",
+              "askMany": "Combien de fractions donne {1} ?"
+            },
+            "quiz": {
+              "deg": {
+                "choices": {
+                  "deg0": "deg 0 → $A$",
+                  "deg1": "deg 1 → $A x + B$",
+                  "deg2": "deg 2 → $A x² + B x + C$"
+                },
+                "then": {
+                  "deg0": "Oui : l'intérieur de la parenthèse du dénominateur est de degré 1 ; la forme proposée pour le numérateur a exactement un degré de moins : 1 − 1 = 0, un nombre, $A$."
+                },
+                "wrong": {
+                  "deg1": "Non : la forme proposée pour le numérateur a exactement un degré de moins que l'intérieur de la parenthèse du dénominateur, qui est de degré 1 : 1 − 1 = 0.",
+                  "deg2": "Non : la forme proposée pour le numérateur a exactement un degré de moins que l'intérieur de la parenthèse du dénominateur, qui est de degré 1 : 1 − 1 = 0."
+                }
+              },
+              "many": {
+                "then": {
+                  "*": "Oui : une fraction par puissance de la parenthèse, de 1 jusqu'à sa puissance."
+                },
+                "wrong": {
+                  "*": "Non : une fraction par puissance de la parenthèse, de 1 jusqu'à sa puissance."
+                }
+              },
+              "degG": {
+                "then": {
+                  "*": "Oui : la forme du numérateur a exactement un degré de moins que l'intérieur de la parenthèse."
+                },
+                "wrong": {
+                  "*": "Non : la forme du numérateur a exactement un degré de moins que l'intérieur de la parenthèse (regarde sa plus haute puissance de $x$)."
+                }
+              }
+            }
+          },
+          "formQuad": {
+            "title": "Facteur de degré 2",
+            "text": "Une fraction par facteur ; sur un facteur de degré 2, le numérateur est de degré 1."
+          },
+          "multiply": {
+            "title": "Même dénominateur",
+            "text": "On réduit le membre de droite au même dénominateur : chaque fraction est multipliée, en haut et en bas, par le facteur qui lui manque (surligné, dans la couleur de ce facteur).<br>Puis on multiplie les deux membres par D(x) :<br>les dénominateurs disparaissent, il reste une identité vraie pour tout x.",
+            "board": {
+              "askFirst": "Par quoi multiplier {1}, en haut et en bas, pour obtenir le dénominateur commun ?",
+              "askRid": "Les deux membres ont maintenant le même dénominateur : que peut-on faire ?"
+            },
+            "quiz": {
+              "lack": {
+                "then": {
+                  "*": "Oui : par le facteur qui lui manque."
+                },
+                "wrong": {
+                  "*": "Non : on multiplie seulement par le facteur qui manque à son dénominateur."
+                }
+              },
+              "rid": {
+                "choices": {
+                  "mul": "Multiplier les deux membres par $D(x)$",
+                  "add": "Additionner les deux membres",
+                  "div": "Diviser les deux membres par $D(x)$"
+                },
+                "then": {
+                  "mul": "Oui : les dénominateurs disparaissent ; ce qui reste est vrai pour tout $x$."
+                },
+                "wrong": {
+                  "*": "Non : cela ne fait pas disparaître les dénominateurs."
+                }
+              }
+            }
+          },
+          "values": {
+            "title": "Trouver les constantes",
+            "text": "L'identité est vraie pour tout $x$ : on choisit des valeurs de $x$, ou on compare les coefficients des puissances de $x$ (la façon : le menu « Méthode pour trouver les constantes »).",
+            "board": {
+              "always": "Cette égalité est vraie pour <b>tout</b> $x$, donc aussi pour toute valeur de $x$ que l'on pourrait choisir.",
+              "zero": "Donc on peut choisir des valeurs de $x$ qui vont annuler une parenthèse : son terme disparaît.",
+              "choose": "On <b>choisit</b>",
+              "so": "Donc les constantes doivent vérifier :",
+              "zero0": "Ce <span class=\"mh-zero\">0</span> est voulu : le terme en ${1}$ disparaît, il ne reste qu'une inconnue, ${2}$.",
+              "which": "Quelle valeur de $x$ annule la parenthèse {1} ?",
+              "valuesIntro": "On peut donc choisir des valeurs de $x$ : d'abord les racines (une parenthèse vaut 0 : des termes disparaissent), puis d'autres valeurs simples, une équation pour chaque constante encore inconnue.",
+              "coefsIntro": "Deux polynômes sont égaux pour tout $x$ seulement s'ils ont les mêmes coefficients : on compare les coefficients de chaque puissance de $x$.",
+              "otherWays": "(On pourrait aussi choisir d'autres valeurs de $x$, même complexes, ou seulement comparer les coefficients : toutes les façons donnent les mêmes constantes. La façon : le menu « Méthode pour trouver les constantes ».)",
+              "zeroMany": "Ces <span class=\"mh-zero\">0</span> sont ce qu'on voulait : les termes en ${1}$ disparaissent, il ne reste qu'une inconnue, ${2}$.",
+              "whichValue": "Quelle valeur de $x$ est la plus simple maintenant ?",
+              "more": "Les racines ont donné ${1}$. Aucune autre valeur réelle de $x$ n'annule une parenthèse, donc aucun autre choix ne fait disparaître de termes : <b>c'est pour cela</b> qu'on choisit maintenant d'autres valeurs de $x$, aussi simples que possible, et qu'on résout ensemble les équations qu'elles donnent.",
+              "rest": "Les racines ont donné {1}. Aucune autre valeur réelle de $x$ n'annule une parenthèse, donc aucun autre choix de $x$ ne fait disparaître de termes : <b>c'est pour cela</b> qu'on continue par l'identification des coefficients. On développe le membre de droite et on regroupe les puissances de $x$.",
+              "expand": "On développe le membre de droite et on regroupe les puissances de $x$ :",
+              "expandEach": "On développe chaque produit ([[page:factorisation|forme factorisée = forme développée]]) :",
+              "group": "On regroupe les termes de même puissance de $x$ (même couleur) :",
+              "full": "On écrit le membre de gauche avec toutes les puissances de $x$, même celles dont le coefficient est 0 :",
+              "identify": "Deux polynômes sont égaux pour tout $x$ seulement si chaque puissance de $x$ a le même coefficient des deux côtés : une équation par puissance.",
+              "knownLate": "On aurait pu remplacer {1} dès qu'on les a trouvées. On le fait maintenant, dans tout le système, puis on simplifie chaque équation :",
+              "solved": "Après [[page:systems|avoir résolu ce système]], on obtient :",
+              "together": "Ces équations forment ensemble un système :",
+              "complexRoot": "Aucune autre valeur réelle de $x$ n'annule une parenthèse. Mais une valeur complexe le fait ([[page:factorisation|racines complexes]]) : quelle valeur de $x$ annule {1} ?",
+              "reIm": "Deux nombres complexes sont égaux quand leurs parties réelles sont égales et leurs parties imaginaires sont égales : deux équations.",
+              "moreAfter": "Pour les constantes encore inconnues, on choisit d'autres valeurs de $x$, aussi simples que possible.",
+              "complexNote": "(On pourrait aussi choisir la valeur complexe {2}, qui annule {1} : elle donne deux équations, les parties réelles et les parties imaginaires. On continue plutôt par l'identification des coefficients.)"
+            },
+            "quiz": {
+              "root": {
+                "then": {
+                  "*": "Oui : avec cette valeur, la parenthèse vaut 0 : son terme disparaît."
+                },
+                "wrong": {
+                  "*": "Non : remplace $x$ par cette valeur dans la parenthèse : elle ne vaut pas 0."
+                }
+              },
+              "value": {
+                "then": {
+                  "*": "Oui : une petite valeur qui n'est pas une racine déjà utilisée : de petits nombres, et une nouvelle équation."
+                },
+                "wrong": {
+                  "*": "C'est possible, mais pas le plus simple : une racine déjà utilisée ne donne pas de nouvelle équation, une grande valeur donne de grands nombres."
+                }
+              }
+            }
+          },
+          "result": {
+            "title": "Le résultat",
+            "text": "La fraction, écrite comme une somme de fractions simples.",
+            "board": {
+              "form": "La forme qu'on a écrite, avec ses constantes ; puis on remplace par leurs valeurs :"
+            }
+          },
+          "formMix": {
+            "title": "Puissances et degré 2",
+            "text": "Une fraction par puissance d'un facteur multiple ; sur un facteur de degré 2, un numérateur de degré 1."
+          }
+        },
+        "defs": [
+          [
+            "N(x), D(x)",
+            "le numérateur et le dénominateur, des polynômes"
+          ],
+          [
+            "deg",
+            "le degré : la plus haute puissance de x"
+          ],
+          [
+            "Q(x), R(x)",
+            "le quotient et le reste de la division de N(x) par D(x)"
+          ],
+          [
+            "A, B, C, E",
+            "les nombres inconnus des fractions simples (pas de D : D(x) est le dénominateur)"
+          ]
+        ],
+        "examples": {
+          "e1": "1",
+          "e2": "2",
+          "e3": "3",
+          "e4": "4"
+        },
+        "flowAria": "Le logigramme de la méthode",
+        "ways": {
+          "label": "Méthode pour trouver les constantes",
+          "roots": "Racines, puis coefficients",
+          "values": "Valeurs de x",
+          "coefs": "Coefficients seuls"
+        }
+      },
+      "steps": [
+        {
+          "title": "Une fraction propre",
+          "setup": {
+            "example": "e1"
+          },
+          "text": "<p>Suis la méthode avec <b>Suivant</b> (ou <b>Lecture</b>) : chaque étape est animée, les morceaux de la formule rejoignent leur nouvelle place. Réponds aux questions (ou appuie sur Suivant : il montre la réponse et ce qu’elle veut dire ; Suivant à nouveau continue) : elles choisissent le chemin. Le logigramme montre où tu es et le chemin parcouru ; Précédent revient en arrière.</p><p>La vitesse des animations se règle avec le curseur sous les boutons.</p>",
+          "goal": "Arrive au résultat avec l’exemple 1.",
+          "check": {
+            "done": true,
+            "example": "e1"
+          },
+          "success": "$(5 x − 1)/(x² − x − 2) = 2/(x + 1) + 3/(x − 2)$."
+        },
+        {
+          "title": "Degré trop élevé : d’abord diviser",
+          "setup": {
+            "example": "e2"
+          },
+          "text": "<p>Exemple 2 : le numérateur a un degré plus élevé que le dénominateur. La méthode te fait d’abord passer par la division polynomiale.</p>",
+          "goal": "Arrive au résultat avec l’exemple 2.",
+          "check": {
+            "done": true,
+            "example": "e2"
+          },
+          "success": "$x + 2/(x + 1) + 3/(x − 2)$ : le quotient $x$, puis les mêmes fractions simples."
+        },
+        {
+          "title": "Une racine multiple",
+          "setup": {
+            "example": "e3"
+          },
+          "text": "<p>Exemple 3 : $D(x) = (x + 1) · (x − 1)³$. La racine 1 revient trois fois : une fraction pour chaque puissance de $(x − 1)$.</p><p>Le menu <b>Méthode pour trouver les constantes</b> (au-dessus de l'organigramme) choisit comment on trouve les constantes : racines puis coefficients, valeurs de $x$, ou coefficients seuls. Toutes donnent le même résultat.</p>",
+          "goal": "Arrive au résultat avec l’exemple 3.",
+          "check": {
+            "done": true,
+            "example": "e3"
+          },
+          "success": "$(7 x − 1)/((x + 1) · (x − 1)³) = 1/(x + 1) − 1/(x − 1) + 2/(x − 1)² + 3/(x − 1)³$."
+        },
+        {
+          "title": "Un facteur de degré 2 sans racine",
+          "setup": {
+            "example": "e4"
+          },
+          "text": "<p>Exemple 4 : $D(x) = (x − 1)² · (x² + 1)$. $x² + 1$ n'a pas de racine réelle (Δ < 0) : il garde sa propre fraction, avec un numérateur de degré 1, $C x + E$.</p>",
+          "goal": "Arrive au résultat avec l’exemple 4.",
+          "check": {
+            "done": true,
+            "example": "e4"
+          },
+          "success": "$1/(x − 1) + 2/(x − 1)² + (−x + 3)/(x² + 1)$."
+        }
+      ]
+    }
+  }
+}

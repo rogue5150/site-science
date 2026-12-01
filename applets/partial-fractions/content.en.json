@@ -1,0 +1,331 @@
+{
+  "title": "Partial fractions, step by step",
+  "topic": "polynomials",
+  "scenes": {
+    "partial-fractions": {
+      "tab": "Partial fractions, step by step",
+      "ariaLabel": "The method of partial fractions: an animated calculation and its flowchart",
+      "labels": {
+        "nodes": {
+          "proper": {
+            "title": "deg N(x) < deg D(x) ?",
+            "text": "A fraction can be split into partial fractions only if its numerator has a smaller degree than its denominator (a <b>proper</b> fraction).",
+            "question": "Is the degree of N(x) smaller than the degree of D(x)?",
+            "choices": {
+              "yes": "Yes",
+              "no": "No"
+            },
+            "wrong": {
+              "yes": "Look again: compare the highest powers of x in N(x) and in D(x).",
+              "no": "Look again: compare the highest powers of x in N(x) and in D(x)."
+            },
+            "then": {
+              "yes": "So F(x) is proper: it can be split into partial fractions right away. (If it were not proper, we would first divide $N(x)$ by $D(x)$.)",
+              "no": "So F(x) is not proper: first divide N(x) by D(x); then only the remainder $R(x)/D(x)$ is split into partial fractions. (If it were proper, we could split it into partial fractions right away.)"
+            },
+            "edges": {
+              "yes": "yes",
+              "no": "no"
+            }
+          },
+          "divide": {
+            "title": "Divide N(x) by D(x)",
+            "text": "N(x) has too high a degree: divide it by D(x).<br>$N(x) = D(x) · Q(x) + R(x)$ with $deg R(x) < deg D(x)$.<br>So $N(x)/D(x) = Q(x) + R(x)/D(x)$, and $R(x)/D(x)$ is proper.",
+            "board": {
+              "askQ": "What is the quotient $Q(x)$ of the division of $N(x)$ by $D(x)$?"
+            },
+            "quiz": {
+              "q": {
+                "then": {
+                  "*": "Yes: $D(x) · Q(x)$ has the leading term of $N(x)$, and what is left, $R(x)$, has a smaller degree than $D(x)$."
+                },
+                "wrong": {
+                  "*": "No: multiply $D(x)$ by it: the leading term must be that of $N(x)$, and the rest of a smaller degree than $D(x)$."
+                }
+              }
+            }
+          },
+          "factor": {
+            "title": "Factorise D(x)",
+            "text": "Write the denominator as a product of factors (its roots: Δ, or a root you see; see the lesson [[page:factorisation|Factorisation of polynomials]]). The brackets go in increasing order of their roots.",
+            "board": {
+              "askRoots": "Which values of $x$ make $D(x)$ zero? (we factorise with: a special product, or by finding an obvious root, or Δ)",
+              "askProduct": "How many times does each root come back? Which product is $D(x)$? (divide $D(x)$ by the bracket of a root as long as it goes: Horner's scheme)",
+              "noRoot": "{1} cannot be factorised: it has no real root, its Δ is negative (complex roots):"
+            },
+            "quiz": {
+              "roots": {
+                "then": {
+                  "*": "Yes: put each value in $D(x)$: it gives 0."
+                },
+                "wrong": {
+                  "*": "No: put these values in $D(x)$: it is not 0 for both."
+                }
+              },
+              "product": {
+                "then": {
+                  "*": "Yes: expand it: it gives $D(x)$ again."
+                },
+                "wrong": {
+                  "*": "No: expand it: it does not give $D(x)$."
+                }
+              }
+            }
+          },
+          "kind": {
+            "title": "Which factors?",
+            "text": "The kind of factors decides the form of the partial fractions.",
+            "question": "What factors does D(x) have?",
+            "choices": {
+              "distinct": "Only simple roots",
+              "repeated": "A repeated root",
+              "quadratic": "A degree-2 factor without root",
+              "both": "A repeated root and a degree-2 factor"
+            },
+            "wrong": {
+              "*": "Look again at the factored D(x): is a bracket raised to a power? Is there a bracket of degree 2 that cannot be factorised?"
+            },
+            "then": {
+              "distinct": "So each factor gets its own fraction: $…/(x − x₁) + …/(x − x₂)$.",
+              "repeated": "So the repeated factor gets one fraction per power: $…/(x − x₁) + …/(x − x₁)² + …/(x − x₁)³$.",
+              "quadratic": "So the factor of degree 2 gets its own fraction, with a numerator of degree 1: $(… x + …)/(x² + p x + q)$.",
+              "both": "So the repeated factor gets one fraction per power, and the factor of degree 2 one fraction with a numerator of degree 1."
+            },
+            "edges": {
+              "distinct": "simple",
+              "repeated": "repeated",
+              "quadratic": "degree 2",
+              "both": "both"
+            }
+          },
+          "formRep": {
+            "title": "One fraction per power",
+            "text": "One fraction per factor; a factor to the power n gives n fractions, one per power from 1 to n."
+          },
+          "form": {
+            "title": "One fraction per factor",
+            "text": "One fraction per factor.",
+            "board": {
+              "num": "guess",
+              "ask": "What degree must the <span class=\"mh-word {1}\">guess</span> for the numerator have?",
+              "general": "We now need to write the most general form the numerators can take: it has exactly one degree less than the <b>inside</b> of the bracket at the corresponding denominator.",
+              "askMany": "How many fractions does {1} give?"
+            },
+            "quiz": {
+              "deg": {
+                "choices": {
+                  "deg0": "deg 0 → $A$",
+                  "deg1": "deg 1 → $A x + B$",
+                  "deg2": "deg 2 → $A x² + B x + C$"
+                },
+                "then": {
+                  "deg0": "Yes: the inside of the denominator's bracket has degree 1; the guess for the numerator has exactly one degree less: 1 − 1 = 0, a number, $A$."
+                },
+                "wrong": {
+                  "deg1": "No: the guess for the numerator has exactly one degree less than the inside of the denominator's bracket, which has degree 1: 1 − 1 = 0.",
+                  "deg2": "No: the guess for the numerator has exactly one degree less than the inside of the denominator's bracket, which has degree 1: 1 − 1 = 0."
+                }
+              },
+              "many": {
+                "then": {
+                  "*": "Yes: one fraction per power of the bracket, from 1 up to its power."
+                },
+                "wrong": {
+                  "*": "No: one fraction per power of the bracket, from 1 up to its power."
+                }
+              },
+              "degG": {
+                "then": {
+                  "*": "Yes: the guess for the numerator has exactly one degree less than the inside of the bracket."
+                },
+                "wrong": {
+                  "*": "No: the guess has exactly one degree less than the inside of the bracket (look at its highest power of $x$)."
+                }
+              }
+            }
+          },
+          "formQuad": {
+            "title": "Degree-2 factor",
+            "text": "One fraction per factor; over a factor of degree 2, the numerator has degree 1."
+          },
+          "multiply": {
+            "title": "Same denominator",
+            "text": "Put the right side on the same denominator: each fraction is multiplied, top and bottom, by the factor it lacks (highlighted, in the colour of that factor).<br>Then multiply both sides by D(x):<br>the denominators go, an identity true for every x is left.",
+            "board": {
+              "askFirst": "By what must {1} be multiplied, top and bottom, to get the common denominator?",
+              "askRid": "Both sides now have the same denominator: what can we do?"
+            },
+            "quiz": {
+              "lack": {
+                "then": {
+                  "*": "Yes: by the factor it lacks."
+                },
+                "wrong": {
+                  "*": "No: multiply only by the factor that its denominator lacks."
+                }
+              },
+              "rid": {
+                "choices": {
+                  "mul": "Multiply both sides by $D(x)$",
+                  "add": "Add the two sides",
+                  "div": "Divide both sides by $D(x)$"
+                },
+                "then": {
+                  "mul": "Yes: the denominators disappear; what is left is true for every $x$."
+                },
+                "wrong": {
+                  "*": "No: that does not remove the denominators."
+                }
+              }
+            }
+          },
+          "values": {
+            "title": "Find the constants",
+            "text": "The identity holds for every $x$: choose values of $x$, or compare the coefficients of the powers of $x$ (the way: the menu “Method to find the constants”).",
+            "board": {
+              "always": "This equality is true for <b>every</b> $x$, so also for any value of $x$ we could choose.",
+              "zero": "So we can choose values of $x$ that will make a bracket 0: its term disappears.",
+              "choose": "We <b>choose</b>",
+              "so": "So the constants must satisfy:",
+              "zero0": "This <span class=\"mh-zero\">0</span> is what we wanted: the term in ${1}$ disappears, only one unknown is left, ${2}$.",
+              "which": "Which value of $x$ makes the bracket {1} zero?",
+              "valuesIntro": "So we can choose values of $x$: first the roots (a bracket is 0: terms disappear), then other simple values, one equation for each constant still unknown.",
+              "coefsIntro": "Two polynomials are equal for every $x$ only if they have the same coefficients: compare the coefficients of each power of $x$.",
+              "otherWays": "(We could also choose other values of $x$, even complex ones, or only compare the coefficients: every way gives the same constants. The way: the menu “Method to find the constants”.)",
+              "zeroMany": "These <span class=\"mh-zero\">0</span> are what we wanted: the terms in ${1}$ disappear, only one unknown is left, ${2}$.",
+              "whichValue": "Which value of $x$ is the simplest now?",
+              "more": "The roots gave ${1}$. No other real value of $x$ makes a bracket zero, so no other choice can make terms disappear: <b>that is why</b> we now choose other values of $x$, as simple as possible, and solve the equations they give together.",
+              "rest": "The roots gave {1}. No other real value of $x$ makes a bracket zero, so no other choice of $x$ can make terms disappear: <b>that is why</b> we continue by identifying the coefficients. Expand the right side and group the powers of $x$.",
+              "expand": "Expand the right side and group the powers of $x$:",
+              "expandEach": "Expand each product ([[page:factorisation|factored form = expanded form]]):",
+              "group": "Group the terms of the same power of $x$ (same colour):",
+              "full": "Write the left side with every power of $x$, even those whose coefficient is 0:",
+              "identify": "Two polynomials are equal for every $x$ only if each power of $x$ has the same coefficient on both sides: one equation per power.",
+              "knownLate": "We could have put in {1} as soon as we found them. We do it now, in the whole system, then we simplify each equation:",
+              "solved": "After [[page:systems|solving this system]], we get:",
+              "together": "These equations together form a system:",
+              "complexRoot": "No other real value of $x$ makes a bracket zero. But a complex one does ([[page:factorisation|complex roots]]): which value of $x$ makes {1} zero?",
+              "reIm": "Two complex numbers are equal when their real parts are equal and their imaginary parts are equal: two equations.",
+              "moreAfter": "For the constants still unknown, choose other values of $x$, as simple as possible.",
+              "complexNote": "(We could also choose the complex value {2}, which makes {1} zero: it gives two equations, the real parts and the imaginary parts. We continue with the identification of coefficients instead.)"
+            },
+            "quiz": {
+              "root": {
+                "then": {
+                  "*": "Yes: with this value the bracket is 0: its term disappears."
+                },
+                "wrong": {
+                  "*": "No: put this value in place of $x$ in the bracket: it is not 0."
+                }
+              },
+              "value": {
+                "then": {
+                  "*": "Yes: a small value that is not a root already used: small numbers, and a new equation."
+                },
+                "wrong": {
+                  "*": "It works, but it is not the simplest: a root already used gives no new equation, a big value gives big numbers."
+                }
+              }
+            }
+          },
+          "result": {
+            "title": "The result",
+            "text": "The fraction, written as a sum of partial fractions.",
+            "board": {
+              "form": "The form we wrote, with its constants; then we put in their values:"
+            }
+          },
+          "formMix": {
+            "title": "Powers and degree 2",
+            "text": "One fraction per power of a repeated factor; over a factor of degree 2, a numerator of degree 1."
+          }
+        },
+        "defs": [
+          [
+            "N(x), D(x)",
+            "the numerator and the denominator, polynomials"
+          ],
+          [
+            "deg",
+            "the degree: the highest power of x"
+          ],
+          [
+            "Q(x), R(x)",
+            "the quotient and the remainder of the division of N(x) by D(x)"
+          ],
+          [
+            "A, B, C, E",
+            "the unknown numbers of the partial fractions (no D: D(x) is the denominator)"
+          ]
+        ],
+        "examples": {
+          "e1": "1",
+          "e2": "2",
+          "e3": "3",
+          "e4": "4"
+        },
+        "flowAria": "The flowchart of the method",
+        "ways": {
+          "label": "Method to find the constants",
+          "roots": "Roots, then coefficients",
+          "values": "Values of x",
+          "coefs": "Coefficients only"
+        }
+      },
+      "steps": [
+        {
+          "title": "A proper fraction",
+          "setup": {
+            "example": "e1"
+          },
+          "text": "<p>Follow the method with <b>Next</b> (or <b>Play</b>): each step is animated, the pieces of the formula travel to their new place. Answer the questions (or press Next: it shows the answer and what it means; Next again goes on): they choose the way. The flowchart shows where you are and the way you took; Back goes back.</p><p>The speed of the animations is the slider under the buttons.</p>",
+          "goal": "Reach the result with example 1.",
+          "check": {
+            "done": true,
+            "example": "e1"
+          },
+          "success": "$(5 x − 1)/(x² − x − 2) = 2/(x + 1) + 3/(x − 2)$."
+        },
+        {
+          "title": "Degree too high: divide first",
+          "setup": {
+            "example": "e2"
+          },
+          "text": "<p>Example 2: the numerator has a higher degree than the denominator. The method sends you through the polynomial division first.</p>",
+          "goal": "Reach the result with example 2.",
+          "check": {
+            "done": true,
+            "example": "e2"
+          },
+          "success": "$x + 2/(x + 1) + 3/(x − 2)$: the quotient $x$, then the same partial fractions."
+        },
+        {
+          "title": "A repeated root",
+          "setup": {
+            "example": "e3"
+          },
+          "text": "<p>Example 3: $D(x) = (x + 1) · (x − 1)³$. The root 1 comes back three times: one fraction for each power of $(x − 1)$.</p><p>The menu <b>Method to find the constants</b> (above the flowchart) chooses how the constants are found: roots then coefficients, values of $x$, or coefficients only. They all give the same result.</p>",
+          "goal": "Reach the result with example 3.",
+          "check": {
+            "done": true,
+            "example": "e3"
+          },
+          "success": "$(7 x − 1)/((x + 1) · (x − 1)³) = 1/(x + 1) − 1/(x − 1) + 2/(x − 1)² + 3/(x − 1)³$."
+        },
+        {
+          "title": "A factor of degree 2 without root",
+          "setup": {
+            "example": "e4"
+          },
+          "text": "<p>Example 4: $D(x) = (x − 1)² · (x² + 1)$. $x² + 1$ has no real root (Δ < 0): it keeps its own fraction, with a numerator of degree 1, $C x + E$.</p>",
+          "goal": "Reach the result with example 4.",
+          "check": {
+            "done": true,
+            "example": "e4"
+          },
+          "success": "$1/(x − 1) + 2/(x − 1)² + (−x + 3)/(x² + 1)$."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,141 @@
+/* Styles of the polynomials topic (scenes expand, roots). Tokens only — no raw colours (rule 25). */
+/* numbers (a, x₁, x₂, b, c and their values) orange, the variable x green: a student sees that x₁ is a number, x is not */
+.pl-num { color: var(--c-num); }
+.pl-var { color: var(--c-var); font-style: italic; }
+.pl-num-fill { fill: var(--c-num); }
+.pl-var-fill { fill: var(--c-var); font-style: italic; }
+/* the rings: each element of the factored form keeps its own ring through the whole calculation; told apart by their
+   line too, not by colour alone (rule 20): a solid, x dotted, x₁ solid, x₂ dashed */
+.pl-ring { display: inline-block; border: 2px solid currentColor; border-radius: 0.8em; padding: 0 0.22em; margin: 1px 0; line-height: 1.25; }
+.pl-ring > .pl-ring { margin: 0; }
+.pl-ring-a { border-color: var(--c-ring-a); border-radius: 0.3em; }
+.pl-ring-x { border-color: var(--c-var); border-style: dotted; }
+.pl-ring-1 { border-color: var(--c-ring-1); }
+.pl-ring-2 { border-color: var(--c-ring-2); border-style: dashed; }
+.plot-eq.pl-rows { text-align: left; padding-bottom: var(--space-2); }
+.pl-rows .formula-row { margin: 6px 0; }
+.pl-val-row { color: var(--text-muted); }
+.pl-val-row::before { content: "→ "; }
+.pl-eval { font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--text-muted); }
+.pl-key { margin: 0 0 var(--space-2); font-size: var(--fs-sm); }
+/* the drawing: the curve of p neutral (not a number, not the variable), its thickness follows "Line thickness" */
+.pl-curve { stroke: var(--c-poly); stroke-width: calc(var(--stroke-main) * 1.5 * var(--arrow-k, 1)); fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.pl-dashed { stroke-dasharray: 10 8; }
+.pl-over { stroke: var(--c-num); stroke-width: calc(var(--stroke-main) * 1.1 * var(--arrow-k, 1)); }
+.pl-sample.pl-dashed { stroke: var(--c-num); }
+.pl-root-1 { color: var(--c-ring-1); }
+.pl-root-2 { color: var(--c-ring-2); }
+.pl-root-2 .handle { stroke-dasharray: 3 2; }
+.label.pl-root-label text { font-weight: 600; }
+.pl-c-dot { fill: var(--c-num); stroke: var(--bg-stage); stroke-width: 2px; }
+.pl-x-dot { fill: var(--c-var); stroke: var(--bg-stage); stroke-width: 2px; }
+.pl-x-handle { color: var(--c-var); }
+.pl-guide { stroke: var(--c-guide); stroke-width: 1.5px; stroke-dasharray: 4 4; }
+/* "Text size" (common display section): everything written in the drawing follows --text-k */
+.pl-svg .label { font-size: calc(var(--fs-svg-label) * var(--label-scale, 1) * var(--svg-text-k, 1) * var(--text-k, 1)); }
+.pl-svg .label.plot-axis-name { font-size: calc(var(--fs-svg-label) * 0.9 * var(--label-scale, 1) * var(--svg-text-k, 1) * var(--text-k, 1)); }
+.pl-svg .plot-tick { font-size: calc(13px * var(--label-scale, 1) * var(--svg-text-k, 1) * var(--text-k, 1)); }
+.pl-svg .label.pl-legend { font-size: calc(var(--fs-svg-label) * 0.85 * var(--label-scale, 1) * var(--svg-text-k, 1) * var(--text-k, 1)); }
+/* roots scene: the two factors (lines of slope 1) in the colours of their rings, their heights at x as thick bars */
+.pl-factor-1 { stroke: var(--c-ring-1); }
+.pl-factor-2 { stroke: var(--c-ring-2); stroke-dasharray: 10 6; }
+.pl-bar { stroke-width: calc(7px * var(--arrow-k, 1)); stroke-linecap: butt; }
+.pl-bar-p { stroke: var(--c-poly); }
+.pl-root-dot { fill: currentColor; stroke: var(--bg-stage); stroke-width: 2px; }
+.label.pl-zero text { font-weight: 700; }
+.pl-cont { padding-left: 2.2em; }   /* the second row of the four products, under the first */
+.pl-dist .arrow-shaft { stroke-width: calc(5px * var(--arrow-k, 1)); }   /* x − xₖ on the x axis, thicker than the axis */
+.pl-rule { margin: var(--space-2) 0 0; font-size: var(--fs-sm); color: var(--text-muted); }
+/* Horner's table: coefficients, products r · qₖ (in the ring of r), sums (q, then R boxed) */
+.pl-horner { border-collapse: collapse; margin: var(--space-1) auto var(--space-2); }
+.pl-horner td { padding: 2px 0.5em; text-align: center; }
+.pl-horner .pl-h-r { border-right: 2px solid var(--text-muted); }
+.pl-horner .pl-h-sum td { border-top: 2px solid var(--text-muted); }
+.pl-R { display: inline-block; border: 2px solid var(--text); padding: 0 0.25em; font-weight: 700; }
+.pl-cell { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.pl-cell small { font-size: 0.62em; opacity: 0.85; }
+.pl-shifted { stroke: var(--c-ring-1); stroke-dasharray: 8 6; stroke-width: calc(var(--stroke-main) * 0.9 * var(--arrow-k, 1)); }
+.pl-bar-R { stroke: var(--c-num); }
+.pl-new { margin: 0 0 var(--space-3); }
+/* the candidates of the rational root test: buttons; tried and rejected: crossed and greyed */
+.pl-chips-title { font-size: var(--fs-sm); margin: 0 0 var(--space-2); }
+.pl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--space-3); }
+.pl-chip { font: inherit; font-family: var(--font-math); color: var(--c-num); background: var(--bg-raised); border: 2px solid var(--c-ring-1); border-radius: 0.8em; padding: 2px 10px; min-width: 2.6em; cursor: pointer; }
+.pl-chip:disabled { cursor: default; opacity: 0.45; }
+.pl-chip.is-not { text-decoration: line-through; border-color: var(--line); }
+.pl-cand { stroke: var(--c-ring-1); stroke-width: 2px; }
+.pl-cross { fill: var(--text-muted); font: 700 calc(16px * var(--label-scale, 1)) var(--font-ui); }
+.pl-chips { align-items: flex-start; align-content: flex-start; }
+/* a row that is a sentence (not a formula) may wrap; formulas never do (rule 18b) */
+.plot-eq .formula-row:has(> .pl-eval:only-child) { white-space: normal; }
+.pl-beta { stroke: var(--c-num); stroke-width: calc(5px * var(--arrow-k, 1)); }
+/* scene expand: each of the five elements UNDERLINED in its colour (owner, 2026-11-26: rings were hard to see), all solid;
+   a term made of several elements: one line per element, stacked under it with a small gap between the lines */
+.pl-t { display: inline-block; border-bottom: 2.5px solid currentColor; padding-bottom: 3px; line-height: 1.15; }
+.pl-t-a { border-bottom-color: var(--c-track-a); }
+.pl-t-x { border-bottom-color: var(--c-track-x); }
+.pl-t-m1 { border-bottom-color: var(--c-track-m1); }
+.pl-t-y { border-bottom-color: var(--c-track-y); }
+.pl-t-m2 { border-bottom-color: var(--c-track-m2); }
+/* the two lines (letters, values): one line each, squeezed sideways when too wide; room above and under for the arrows */
+.plot-eq.pl-lines { text-align: left; padding: var(--space-2) var(--space-2) var(--space-2); }
+.pl-line { overflow: hidden; }
+.pl-line-in { position: relative; display: inline-block; white-space: nowrap; padding: 1.3em 0 0.4em; transform-origin: left top; }
+/* each block: row 1 factored = the four products; row 2 = gathered = a distributed (a phone, under 600 px: one row each);
+   row 3 = a, b, c; every "=" in the second column, aligned; room under row 1 for its arrows (owner, 2026-11-26) */
+.pl-line-text { display: inline-grid; grid-template-columns: auto auto auto auto auto; column-gap: 0.3em; row-gap: 0.7em; align-items: center; }
+/* every screen (owner, 2026-11-27/28): p(x) | = | factored | = | one step per row; each "=" in its column */
+.pl-line-text > .pl-eq2c { grid-column: 2; }
+.pl-line-text > .pl-eq4 { grid-column: 4; }
+/* the factored row carries the arrows: room above and under it */
+.pl-line-text > .pl-fact { margin-bottom: 0.4em; }
+.pl-line-text > .pl-eq2c ~ .pl-fact { margin-top: 0.9em; }
+.pl-arrows { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.pl-arrow { fill: none; stroke-width: 1.6px; }
+.pl-ta-x { stroke: var(--c-track-x); fill: var(--c-track-x); }
+.pl-ta-m1 { stroke: var(--c-track-m1); fill: var(--c-track-m1); }
+.pl-arrow.pl-ta-x, .pl-arrow.pl-ta-m1 { fill: none; }
+/* the roots on the drawing: the colours of −x₁ and −x₂ in the two lines */
+.pl-track .pl-root-1 { color: var(--c-track-m1); }
+.pl-track .pl-root-2 { color: var(--c-track-m2); }
+/* a phone: tighter spaces and thinner rings, so the squeeze stays small */
+@media (max-width: 600px) {
+  .pl-line { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .pl-line-in { word-spacing: -0.18em; }
+}
+/* scene roots (owner, 2026-11-27): x₁ and its value red, x₂ and its value pink */
+.pl-x1 { color: var(--c-ring-1); }
+.pl-x2 { color: var(--c-ring-2); }
+.pl-x1-fill { fill: var(--c-ring-1); }
+.pl-x2-fill { fill: var(--c-ring-2); }
+/* a factor ADDED in a step (methods: the common denominator): its colour, highlighted, so the eye sees where it comes from */
+.pl-t-m1.is-added { background: color-mix(in srgb, var(--c-track-m1) 28%, transparent); }
+.pl-t-m2.is-added { background: color-mix(in srgb, var(--c-track-m2) 28%, transparent); }
+/* the degree of a polynomial (its leading term), where degrees are compared (methods) */
+/* the degree: a highlight (owner, 2026-11-30: an underline was not clear), on the exponent only (pl-sup) or a degree's value */
+.pl-deg { background: color-mix(in srgb, var(--accent) 38%, transparent); border-radius: 0.2em; padding: 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+.pl-sup { font-size: 0.68em; vertical-align: 0.6em; line-height: 1; font-style: normal; }
+.mh-faint-t { color: color-mix(in srgb, currentColor 50%, transparent); }
+
+
+/* the guess for a numerator, in the colour of its denominator's factor (owner, 2026-11-30) */
+.mh-word.mh-word-m1, .mh-guess.mh-word-m1 { background: color-mix(in srgb, var(--c-track-m1) 28%, transparent); }
+.mh-word.mh-word-m2, .mh-guess.mh-word-m2 { background: color-mix(in srgb, var(--c-track-m2) 30%, transparent); }
+
+/* partial fractions, comparing the coefficients: every power of x keeps ONE colour (underline) from the expanded identity to its
+   equation of the system (owner, 2026-11-30): x³ blue, x² green, x cyan, the constant term orange */
+.pl-p { display: inline-block; border-bottom: 2.5px solid transparent; padding-bottom: 3px; line-height: 1.15; }
+.pl-p-3 { border-bottom-color: var(--c-track-a); }
+.pl-p-2 { border-bottom-color: var(--c-track-x); }
+.pl-p-1 { border-bottom-color: var(--c-track-y); }
+.pl-p-0 { border-bottom-color: var(--c-bending); }
+
+/* the division N(x) = D(x) · Q(x) + R(x): each part one colour, from F(x) = N / D to F(x) = Q + R / D (owner, 2026-12-01).
+   UNDERLINED, never a background: the degrees are highlighted (background) inside them (owner: a colour that covers a whole
+   part must not be one that marks something inside it). The same colours on N(x), D(x), Q(x), R(x) in the step's texts. */
+.mh-part-N, .mp-stage[data-node="divide"] .mh-fn-N { border-bottom: 2.5px solid var(--c-track-x); }
+.mh-part-D, .mp-stage[data-node="divide"] .mh-fn-D { border-bottom: 2.5px solid var(--c-track-y); }
+.mh-part-Q, .mp-stage[data-node="divide"] .mh-fn-Q { border-bottom: 2.5px solid var(--c-normal); }
+.mh-part-R, .mp-stage[data-node="divide"] .mh-fn-R { border-bottom: 2.5px solid var(--c-bending); }
+.mp-stage[data-node="divide"] .mh-fn { display: inline-block; line-height: 1.15; padding-bottom: 1px; }

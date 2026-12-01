@@ -1,0 +1,346 @@
+{
+  "title": "La poutre : N, V, M",
+  "topic": "efforts",
+  "scenes": {
+    "beam": {
+      "tab": "La poutre : N, V, M",
+      "ariaLabel": "Une poutre sur appuis, coupée en S, avec la partie étudiée et la partie retirée.",
+      "labels": {
+        "support": "Appuis",
+        "supportSimple": "Rotule + appui",
+        "supportCantilever": "Encastrement",
+        "side": "Partie étudiée",
+        "sideLeft": "Gauche",
+        "sideRight": "Droite",
+        "sliders": {
+          "x": "Coupure",
+          "xA": "Rotule",
+          "xB": "Appui simple",
+          "L": "Longueur",
+          "xF": "Encastrement"
+        },
+        "unknownsList": "N, V, M",
+        "diagrams": "Diagrammes",
+        "diagramsOff": "Masqués",
+        "studied": "partie étudiée",
+        "removed": "partie retirée (imaginée)",
+        "partLeft": "gauche",
+        "partRight": "droite",
+        "action": "vec(N), vec(V), vec(M) : action de la partie {removed} (retirée) sur la partie {studied} (étudiée)",
+        "reactionsRow": "Réactions (équilibre de toute la poutre)",
+        "studyLeft": "Équilibre de la partie <b>gauche</b> (du bout gauche à S) : seules les charges appliquées sur cette partie comptent, plus {normal:N}, {shear:V}, {bending:M} sur la face coupée.",
+        "studyRight": "Équilibre de la partie <b>droite</b> (de S au bout) : seules les charges appliquées sur cette partie comptent, plus {normal:N}, {shear:V}, {bending:M} sur la face coupée.",
+        "conventionNote": "Signes des termes lus sur le dessin (x →, y ↑, ↺ +). {normal:N}, {shear:V}, {bending:M} sont supposés dans leur sens positif (pointillés) : un résultat négatif veut dire qu'ils agissent en sens contraire.",
+        "traction": "Ici N > 0 : la poutre est tendue (traction).",
+        "compression": "Ici N < 0 : la poutre est comprimée (compression).",
+        "defs": {
+          "S": [
+            "S",
+            "la section coupée (le point de la poutre où l'on coupe)"
+          ],
+          "O": [
+            "A, B, C…",
+            "les points remarquables, nommés de gauche à droite : début de la poutre, appuis, forces, couples, début, milieu et fin des charges réparties, fin de la poutre ; toutes les positions sont mesurées depuis le bout gauche de la poutre"
+          ],
+          "x": [
+            "x",
+            "la position de la coupure"
+          ],
+          "L": [
+            "L",
+            "la longueur de la poutre (réglable, 8 [m] au départ)"
+          ],
+          "xAB": [
+            "x_A, x_C…",
+            "la position d'un appui (l'indice est le nom de son point)"
+          ],
+          "F": [
+            "F_D, x_D, φ_D",
+            "une force ponctuelle, nommée d'après le point où elle agit (ici D), la position de ce point, son angle aigu avec la poutre (dans les réglages : F_1…F_4 / F_D)"
+          ],
+          "Fxy": [
+            "F_Dx, F_Dy",
+            "les normes des composantes de vec(F_D) le long de la poutre et perpendiculairement"
+          ],
+          "C": [
+            "C_C, x_C",
+            "un couple ponctuel, nommé d'après son point (ici C) (norme, ↺ ou ↻), et sa position"
+          ],
+          "q": [
+            "q_BD, x_B, x_D",
+            "une charge répartie uniforme [N/m], nommée d'après ses deux extrémités (ici de B à D)"
+          ],
+          "Q": [
+            "Q_C, |BD|, e_C",
+            "la résultante de q_BD : Q_C = q_BD · |BD| (|BD| = longueur de B à D), appliquée en son milieu C ; si la coupure S tombe dans la charge, seule la portion sur la partie étudiée compte : Q_BS = q_BD · |BS| ; e = distance de S à la résultante"
+          ],
+          "R": [
+            "F_Ax, F_Ay, F_E, M_A",
+            "les réactions des appuis, nommées comme des forces d'après le point de l'appui : la rotule (ou l'encastrement) en A donne les composantes F_Ax et F_Ay, l'appui simple en E la force verticale F_E, l'encastrement aussi le moment M_A ; calculées avec l'équilibre de toute la poutre et dessinées dans leur sens réel"
+          ],
+          "N": [
+            "N",
+            "l'effort normal : le long de la poutre ; N > 0 = traction (il tire sur la face coupée)"
+          ],
+          "V": [
+            "V",
+            "l'effort tranchant : perpendiculaire à la poutre ; V > 0 = vers le bas sur la partie gauche, vers le haut sur la partie droite"
+          ],
+          "M": [
+            "M",
+            "le moment fléchissant ; M > 0 = la poutre se courbe en « sourire » (↺ sur la partie gauche, ↻ sur la partie droite)"
+          ]
+        },
+        "params": {
+          "F": [
+            "Force",
+            "Position",
+            "Inclinaison"
+          ],
+          "C": [
+            "Couple",
+            "Position",
+            ""
+          ],
+          "q": [
+            "Intensité",
+            "Début",
+            "Fin"
+          ]
+        },
+        "size": "Taille de N, V, M",
+        "sizeFixed": "Fixe",
+        "sizeValue": "Selon la valeur",
+        "moveUp": "Monter",
+        "moveDown": "Descendre",
+        "plotHeight": "Hauteur du diagramme",
+        "labelGroups": {
+          "loads": "Charges",
+          "reactions": "Réactions",
+          "cut": "N, V, M"
+        },
+        "groups": {
+          "supports": "Poutre et appuis",
+          "cut": "Coupure",
+          "loads": "Charges"
+        },
+        "grid": "Grille d'échelle",
+        "gridLabels": {
+          "x": "Graduation",
+          "N": "Graduation",
+          "V": "Graduation",
+          "M": "Graduation"
+        },
+        "cutShow": "Coupure",
+        "cutOn": "Affichée",
+        "cutOff": "Masquée",
+        "orientation": "Sens",
+        "dirNames": {
+          "F": [
+            "dans le sens de l'inclinaison",
+            "sens opposé"
+          ],
+          "C": [
+            "sens trigonométrique (+)",
+            "sens anti-trigonométrique (−)"
+          ],
+          "q": [
+            "vers le bas",
+            "vers le haut"
+          ]
+        },
+        "gridH": "Échelle verticale",
+        "gridV": "Échelle horizontale",
+        "curves": "Courbes",
+        "resultant": "Résultante",
+        "addLoad": {
+          "F": "Force",
+          "C": "Couple",
+          "q": "Répartie"
+        },
+        "removeLoad": "Retirer cette charge",
+        "noLoads": "Aucune charge sur la poutre : ajoutez-en une.",
+        "plotValues": "Valeurs",
+        "plotJumps": "Sauts (F, C)",
+        "scaleLabel": "Échelle max",
+        "scaleFixed": "Échelle fixe (sinon automatique)",
+        "axisX": "Axe x",
+        "plotHeightShort": "Hauteur",
+        "autoFit": "Auto",
+        "autoFitTitle": "Tout voir : hauteur, échelle et graduation des diagrammes choisies automatiquement"
+      },
+      "steps": [
+        {
+          "title": "Couper la poutre",
+          "text": "<p>Pour savoir ce qui se passe <b>à l'intérieur</b> de la poutre, on imagine qu'on la coupe en une section {guide:S}, à la distance x du bout gauche de la poutre.</p><p>On garde une partie : la <b>partie étudiée</b>. L'autre partie, la <b>partie retirée</b>, agissait sur elle à travers la section. On la remplace par son action sur la face coupée : deux forces et un moment, les <b>efforts internes</b> {normal:vec(N)}, {shear:vec(V)} et {bending:vec(M)}.</p><p>La partie étudiée est en équilibre : ces trois inconnues se calculent avec ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0 et ΣM<sub>S</sub> = 0.</p>",
+          "goal": "Déplace la coupure jusqu'à x = 6 [m].",
+          "check": {
+            "x": [
+              5.9,
+              6.1
+            ]
+          },
+          "success": "Les efforts internes changent avec x : chaque section de la poutre a les siens.",
+          "setup": {
+            "x": 2
+          }
+        },
+        {
+          "title": "Par la gauche ou par la droite",
+          "text": "<p>On peut étudier la partie gauche <b>ou</b> la partie droite : les deux sont en équilibre.</p><p>Sur la face coupée, la partie droite agit sur la gauche, et la gauche agit sur la droite : ce sont des actions réciproques, opposées. C'est pourquoi les flèches de N, V et M sont dessinées en sens contraires sur les deux faces.</p>",
+          "goal": "Étudie la partie droite au lieu de la gauche.",
+          "check": {
+            "side": "right"
+          },
+          "success": "Même N, même V, même M : la convention de signes est faite pour que les deux côtés donnent le même résultat.",
+          "setup": {
+            "x": 2
+          }
+        },
+        {
+          "title": "Les conventions positives",
+          "text": "<p>Le signe de N, V et M ne dépend pas d'axes, mais de ce qu'ils font à la poutre :</p><ul><li>{normal:N} > 0 : <b>traction</b>, N tire sur la face coupée ;</li><li>{shear:V} > 0 : vers le bas sur la face de la partie gauche, vers le haut sur la face de la partie droite ;</li><li>{bending:M} > 0 : la poutre se courbe en « sourire » (fibres du bas tendues) : ↺ sur la partie gauche, ↻ sur la partie droite.</li></ul><p>Sur le dessin, les inconnues sont en pointillés, dans leur sens positif. Le signe du résultat dit si c'est le bon sens. Le choix « Sens réel » montre leur vrai sens.</p>",
+          "goal": "Place la coupure là où |M| est maximal.",
+          "check": {
+            "atMaxM": true
+          },
+          "success": "Pour une seule force sur deux appuis, le moment fléchissant est maximal sous la force.",
+          "setup": {
+            "x": 2
+          }
+        },
+        {
+          "title": "L'effort tranchant change de signe",
+          "text": "<p>Regarde le diagramme de {shear:V} : il est constant entre les forces et saute au droit de chaque force.</p><p>Quand la coupure passe la force, la force change de côté : elle n'agit plus sur la partie gauche.</p>",
+          "goal": "Place la coupure à droite de la force : V devient négatif.",
+          "check": {
+            "V": [
+              null,
+              -1
+            ]
+          },
+          "success": "À droite de la force, V est l'opposé de la réaction de l'appui de droite : le saut vaut exactement F_By.",
+          "setup": {
+            "x": 2
+          }
+        },
+        {
+          "title": "L'encastrement",
+          "text": "<p>Un <b>encastrement</b> empêche le déplacement <b>et</b> la rotation : il a trois réactions, {reaction:F_Ax}, {reaction:F_Ay} et un moment {reaction:M_A}.</p><p>La poutre est en porte-à-faux : elle se courbe vers le bas, en « grimace », donc M < 0.</p>",
+          "goal": "Trouve où |M| est maximal.",
+          "check": {
+            "atMaxM": true,
+            "support": "cantilever"
+          },
+          "success": "À l'encastrement : c'est là que la poutre risque le plus de casser.",
+          "setup": {
+            "support": "cantilever",
+            "x": 4,
+            "items": {
+              "F1": {
+                "a": 6
+              }
+            }
+          }
+        },
+        {
+          "title": "L'effort normal",
+          "text": "<p>Une force inclinée a une composante <b>le long</b> de la poutre, {force:F_Bx} : elle étire ou comprime la poutre. C'est l'effort normal {normal:N}.</p><p>Remarque : entre A et la force, N vient de la réaction {reaction:F_Ax} ; au-delà de la force, plus rien ne tire : N = 0.</p>",
+          "goal": "Rends N nul en changeant l'inclinaison de la force (sans déplacer la coupure).",
+          "check": {
+            "absN": [
+              null,
+              1
+            ]
+          },
+          "success": "Force perpendiculaire à la poutre : pas d'effort normal.",
+          "setup": {
+            "x": 2,
+            "items": {
+              "F1": {
+                "phi": 60
+              }
+            }
+          }
+        },
+        {
+          "title": "Un couple ponctuel",
+          "text": "<p>Un <b>couple</b> {force:vec(C_B)} fait tourner la poutre sans la pousser : il n'a pas de composante de force.</p><p>Dans l'équilibre de la partie, il n'apparaît que dans ΣM<sub>S</sub> = 0, et seulement s'il agit sur la partie étudiée.</p>",
+          "goal": "Fais passer la coupure au-delà du couple (x > 4 [m]) et regarde le diagramme de M.",
+          "check": {
+            "x": [
+              4.1,
+              null
+            ]
+          },
+          "success": "M saute de C_B au droit du couple, alors que V ne change pas : un couple ne pousse pas la poutre.",
+          "setup": {
+            "x": 2,
+            "sel": "C1",
+            "items": {
+              "F1": {
+                "on": false
+              },
+              "C1": {
+                "on": true,
+                "C": 1000,
+                "b": 4
+              }
+            }
+          }
+        },
+        {
+          "title": "Une charge répartie",
+          "text": "<p>Une <b>charge répartie uniforme</b> {force:q_AC} [N/m] agit sur une longueur, ici de A à C. Toute la charge équivaut à sa résultante {force:Q_B} = q_AC · |AC|, au milieu B (case « Résultante »).</p><p>Pour la partie étudiée, seule la portion sur cette partie compte, ici de A à la coupure S : on la remplace par sa résultante {force:Q_AS} = q_AC · |AS|, au milieu de AS.</p><p>Alors V varie linéairement et M est une parabole.</p>",
+          "goal": "Trouve où |M| est maximal.",
+          "check": {
+            "atMaxM": true
+          },
+          "success": "Au milieu : M = q · L² / 8, et là V = 0. M est maximal là où V change de signe.",
+          "setup": {
+            "x": 2,
+            "sel": "q1",
+            "items": {
+              "F1": {
+                "on": false
+              },
+              "q1": {
+                "on": true,
+                "q": 1000,
+                "c": 0,
+                "d": 8
+              }
+            }
+          }
+        },
+        {
+          "title": "Déplacer les appuis",
+          "text": "<p>Les appuis ne sont pas toujours aux extrémités. Au-delà d'un appui, la poutre est en porte-à-faux : la charge qui s'y trouve la fait plier vers le bas au-dessus de l'appui.</p>",
+          "goal": "Déplace l'appui simple jusqu'à 6 [m].",
+          "check": {
+            "xB": [
+              5.9,
+              6.1
+            ]
+          },
+          "success": "Au-dessus de cet appui, M < 0 : la poutre « grimace » sur l'appui et « sourit » entre les appuis.",
+          "setup": {
+            "x": 6,
+            "sel": "q1",
+            "items": {
+              "F1": {
+                "on": false
+              },
+              "q1": {
+                "on": true,
+                "q": 1000,
+                "c": 0,
+                "d": 8
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

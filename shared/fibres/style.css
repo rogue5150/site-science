@@ -1,0 +1,52 @@
+/* Styles specific to the fibres applet. Tokens only — no raw colours. */
+.fb-face { fill: var(--c-object-fill); opacity: 0.55; stroke: none; }
+.fb-face-near { opacity: 0.7; }
+.fb-slice { stroke: var(--c-object); stroke-width: 1.4px; fill: none; }
+.fb-neutral-layer { fill: var(--c-pivot); fill-opacity: 0.12; stroke: var(--c-pivot); stroke-opacity: 0.5; stroke-dasharray: 5 4; stroke-width: 1px; }
+.fb-profile-body { fill: var(--c-object-fill); opacity: 0.6; stroke: var(--c-object); stroke-width: 1.5px; }
+.fb-section-line { stroke: var(--c-pivot); stroke-width: 2px; }
+.fb-section { fill: var(--c-object-fill); stroke: none; }
+.fb-section-edge { stroke: var(--c-object); stroke-width: 1.5px; }
+.fb-strain { fill: var(--c-guide); fill-opacity: 0.25; stroke: var(--c-guide); stroke-width: 1px; }
+.observations ul { margin: 0; padding-left: 1.2em; }
+.observations li { margin: 0.35em 0; }
+#fb-zero { margin-top: var(--space-2); }
+/* big + / − next to the loads */
+.fb-sign { fill: currentColor; font: 700 calc(26px * var(--label-scale, 1)) var(--font-ui); paint-order: stroke; stroke: var(--bg-stage); stroke-width: 4px; }
+/* the views take the whole width; controls and observations go underneath, side by side on wide screens */
+.fb-wide .applet-body { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 861px) { .is-full .fb-wide .applet-body { grid-template-columns: minmax(0, 1fr) 360px; } }
+.fb-wide .side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+@media (max-width: 860px) { .fb-wide .side { grid-template-columns: minmax(0, 1fr); } }
+.fb-3d-check { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-2) 0; font-size: var(--fs-sm); }
+/* the moments in 3D: the plane they turn in, lightly coloured */
+.fb-moment-plane { fill: currentColor; fill-opacity: 0.16; stroke: currentColor; stroke-opacity: 0.45; stroke-width: 1px; }
+/* the load sliders, in groups that fold */
+.fb-group { border-top: 1px solid var(--line-soft); padding: var(--space-2) 0; }
+.fb-group > summary { cursor: pointer; font-weight: 600; font-size: var(--fs-sm); margin-bottom: var(--space-2); }
+/* "neutral fibre" / "neutral axis": 30 % smaller than the other small labels */
+.label.fb-smaller { font-size: calc(var(--fs-svg-label) * 0.56 * var(--label-scale, 1)); font-weight: 500; }
+
+/* stresses: hollow resultants T, C (a summary of the small σ arrows), the σ arrows faded under them */
+.fb-resultant { fill: var(--bg-stage); stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.fb-faded { opacity: 0.35; }
+.fb-sigma-ring { fill: var(--bg-stage); stroke: currentColor; stroke-width: 1.4; }
+.fb-sigma-cross { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.arrow.fb-stress .arrow-shaft { stroke-width: calc(2.6px * var(--arrow-k, 1)); }
+.fb-hint { fill: var(--text-muted); font: 400 calc(13px * var(--label-scale, 1)) var(--font-ui); pointer-events: none; }
+/* stresses → N, V, M: the pieces of the face (added ones tinted, the last one added highlighted) */
+.ig-added { fill: var(--c-pivot); opacity: 0.12; }
+.ig-current { fill: var(--c-piece); opacity: 0.55; }
+.ig-mbar { fill: var(--c-bending); opacity: 0.35; }
+.ig-play { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.fb-turn { stroke-width: calc(var(--stroke-main) * var(--arrow-k, 1)); }
+.ig-cell { fill: transparent; stroke: var(--c-object); stroke-width: 0.6px; stroke-opacity: 0.45; }
+.ig-cell.ig-added { fill: var(--c-pivot); fill-opacity: 0.12; opacity: 1; }
+.ig-cell.ig-current { fill: var(--c-piece); fill-opacity: 0.6; opacity: 1; }
+.ig-big { font: 700 calc(30px * var(--label-scale, 1)) var(--font-ui); fill: currentColor; }
+.ig-approx { font: 500 calc(16px * var(--label-scale, 1)) var(--font-ui); fill: var(--text); }
+.ig-res { fill: var(--bg-stage); fill-opacity: 0.85; stroke: currentColor; stroke-width: calc(2px * var(--arrow-k, 1)); stroke-linejoin: round; }
+.ig-big .ig-dA { fill: var(--c-piece); stroke: var(--c-piece-edge); stroke-width: 1.4px; paint-order: stroke; }
+.ig-big .ig-y { fill: color-mix(in oklch, var(--c-guide) 65%, var(--text)); }   /* the grey of the axes, a bit darker to read */
+.ig-big .ig-stress { fill: currentColor; }
+.ig-legend { fill: currentColor; font: 600 calc(13px * var(--label-scale, 1)) var(--font-ui); }

@@ -1,0 +1,71 @@
+/* Styles specific to the integration applet. Tokens only — no raw colours. */
+.c-func { color: var(--c-func); }
+.c-area { color: var(--c-area); }
+/* signed area: above the x axis (+) amber, below (−) violet; a + / − is written in each part too (rule 20) */
+.in-area-pos { fill: var(--c-area); fill-opacity: 0.22; stroke: none; }
+.in-area-neg { fill: var(--c-area-neg); fill-opacity: 0.26; stroke: none; }
+.in-exact.in-area-pos, .in-exact.in-area-neg { fill-opacity: 0.12; }
+.in-strip { fill-opacity: 0.38; stroke: currentColor; stroke-width: 1px; stroke-opacity: 0.8; }
+.in-strip.in-area-pos { color: var(--c-area); }
+.in-strip.in-area-neg { color: var(--c-area-neg); fill-opacity: 0.42; }
+/* the curves: their thickness follows "Line thickness" (display box) */
+.in-curve { stroke: currentColor; stroke-width: calc(var(--stroke-main) * 1.5 * var(--arrow-k, 1)); stroke-linejoin: round; stroke-linecap: round; }
+.in-ghost { opacity: 0.3; }
+.in-tangent { stroke-width: calc(3px * var(--arrow-k, 1)); }
+.in-rect { fill: none; stroke: currentColor; stroke-width: 1.5px; stroke-dasharray: 5 4; }
+/* the strip ΔA being added: the yellow of the piece (like ΔA in the fibres applet) */
+.in-piece { fill: var(--c-piece); fill-opacity: 0.75; stroke: var(--c-piece-edge); stroke-width: 1px; }
+.in-piece-line { stroke: var(--c-piece); stroke-width: calc(6px * var(--arrow-k, 1)); }
+.label.in-piece-text, span.in-piece-text { color: var(--c-piece-text); }
+.in-sign { font: 700 calc(34px * var(--label-scale, 1)) var(--font-ui); paint-order: stroke; stroke: var(--bg-stage); stroke-width: 2px; }
+.in-sign-pos { fill: var(--c-area); }
+.in-sign-neg { fill: var(--c-area-neg); }
+/* the expression of f under the chooser: on its own line, never cut (rule 18b) */
+.in-expr { font-family: var(--font-math); font-size: var(--fs-md); margin: calc(-1 * var(--space-2)) 0 var(--space-3); white-space: nowrap; }
+/* the magnifier on A(x): an opaque card over the plot, and the small dotted frame of where it looks */
+.in-loupe { fill: var(--bg-stage); stroke: var(--c-guide); stroke-width: 1.5px; }
+.in-loupe-mark { fill: none; stroke: var(--c-guide); stroke-width: 1px; stroke-dasharray: 2 3; }
+/* heights f(x_i) in the colour of f, widths Δx in the colour of Δx (drawing and formulas alike) */
+.c-dx { color: var(--c-dx); }
+.in-height { stroke: var(--c-func); stroke-width: calc(6px * var(--arrow-k, 1)); stroke-linecap: butt; }
+.in-width { stroke: var(--c-dx); stroke-width: calc(6px * var(--arrow-k, 1)); stroke-linecap: butt; }
+.in-rect-h { stroke: var(--c-func); stroke-width: calc(6px * var(--arrow-k, 1)); }
+.in-rect-w { stroke: var(--c-dx); stroke-width: calc(6px * var(--arrow-k, 1)); }
+/* lim with n → ∞ and Δx → 0 stacked under it */
+.in-lim { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 0.15em; }
+.in-lim-sub { font-size: 0.68em; white-space: nowrap; }
+.formula-row:has(.in-lim) { margin: 6px 0; }
+.c-piece-text { color: var(--c-piece-text); }
+/* the big formula under the drawing (inside its card): readable on a phone, fixed number of lines */
+.in-play-row { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+/* the sum sweeping along [a, b]: the rectangle being added in the yellow of the piece, those still to come as outlines */
+.in-strip-now { fill: var(--c-piece); fill-opacity: 0.7; stroke: var(--c-piece-edge); }
+.in-strip-todo { fill: none; stroke: var(--c-guide); stroke-width: 1px; stroke-dasharray: 3 3; }
+/* the formulas box follows "Formula size" too */
+/* Σ with its bounds: n above, i = 1 under */
+.in-sum { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin: 0 0.1em; }
+.in-sum-sig { font-size: 1.35em; line-height: 0.95; }
+.in-sum-lim { font-size: 0.6em; white-space: nowrap; }
+.formula-row:has(.in-sum) { margin: 6px 0; }
+/* "Text size" (common display section): everything written in the drawing follows --text-k */
+.in-svg .label { font-size: calc(var(--fs-svg-label) * var(--label-scale, 1) * var(--svg-text-k, 1) * var(--text-k, 1)); }
+.in-svg .label.small { font-size: calc(var(--fs-svg-label) * 0.8 * var(--label-scale, 1) * var(--svg-text-k, 1) * var(--text-k, 1)); }
+.in-svg .label.plot-axis-name { font-size: calc(var(--fs-svg-label) * 0.9 * var(--label-scale, 1) * var(--svg-text-k, 1) * var(--text-k, 1)); }
+.in-svg .plot-tick { font-size: calc(13px * var(--label-scale, 1) * var(--svg-text-k, 1) * var(--text-k, 1)); }
+.in-svg .in-sign { font-size: calc(34px * var(--label-scale, 1) * var(--svg-text-k, 1) * var(--text-k, 1)); }
+/* a label drawn over a coloured fill: no halo around its letters */
+.label.in-nohalo { stroke: none; }
+.arrow.in-dx-arrow .arrow-shaft { stroke-width: calc(2px * var(--arrow-k, 1)); }
+/* between two curves: g in its own colour; the height of a strip (top − bottom) in the text colour; the names of the pieces */
+.c-func2 { color: var(--c-func2); }
+.in-height-bt { stroke: var(--text); stroke-width: calc(6px * var(--arrow-k, 1)); }
+.label.in-height-text { color: var(--text); }
+.label.in-piece-name { color: var(--text); }
+/* the typed formula f(x) = …: on its own line, the same height as the expression it replaces (nothing moves) */
+.in-expr, .in-typed { min-height: 38px; box-sizing: border-box; }
+.in-typed { display: flex; align-items: center; gap: var(--space-2); margin: calc(-1 * var(--space-2)) 0 var(--space-3); font-family: var(--font-math); font-size: var(--fs-md); }
+.in-typed[hidden], .in-expr[hidden] { display: none; }
+.in-typed-input { flex: 1; min-width: 0; font: inherit; color: var(--text); background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 4px 8px; }
+.in-typed-input.is-bad { border-color: var(--c-tension); outline: 1px solid var(--c-tension); }
+/* method / calculation buttons in the controls: compact, so the label and every button fit on one line in a 320 px column */
+.in-choice .segmented button { padding: var(--space-1) var(--space-2); font-size: var(--fs-xs); }   /* room to spare, also with wider fonts */

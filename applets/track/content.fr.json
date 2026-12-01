@@ -1,0 +1,165 @@
+{
+  "title": "La piste",
+  "topic": "energy",
+  "scenes": {
+    "track": {
+      "tab": "La piste",
+      "ariaLabel": "Un chariot sur une piste : une rampe, une zone moteur, une zone rugueuse et un ressort.",
+      "labels": {
+        "sliders": {
+          "m": "Masse m",
+          "hTop": "Hauteur de départ h₀",
+          "v0": "Vitesse de départ v₀",
+          "F": "Moteur F",
+          "mu": "Frottement μ",
+          "k": "Raideur du ressort k",
+          "yRef": "Niveau zéro y₀"
+        },
+        "ground": "sol",
+        "motorZone": "zone moteur",
+        "roughZone": "zone rugueuse",
+        "defs": [
+          [
+            "h_0 ; v_0",
+            "hauteur et vitesse du chariot au départ (t = 0)"
+          ],
+          [
+            "μ",
+            "coefficient de frottement de la zone rugueuse [ø] : f = μ · m · g"
+          ],
+          [
+            "d_{mot}",
+            "distance parcourue dans la zone moteur entre A et B"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "title": "L'énergie se transforme",
+          "text": "<p>Le chariot part du haut de la rampe. {pivot:A} et {pivot:B} sont deux instants de son mouvement : le chariot en pointillés est en {pivot:A}, le plein en {pivot:B}.</p><p>La <b>cascade</b> sous le dessin montre l'équation : à gauche l'énergie en A, à droite l'énergie en B. Sans moteur ni frottement, les deux cadres verts ont <b>la même hauteur</b> : l'énergie ne fait que changer de forme.</p>",
+          "goal": "Fais avancer B (▶ Lecture ou curseur) jusqu'en bas de la rampe : U_G devient K.",
+          "success": "En bas, la hauteur a baissé : {weight:U_G} est devenue {velocity:K}. Le total {total:E} n'a pas changé.",
+          "check": {
+            "hB": [
+              null,
+              0.51
+            ],
+            "kShareB": [
+              0.7,
+              null
+            ]
+          },
+          "setup": {}
+        },
+        {
+          "title": "Le ressort",
+          "text": "<p>Le chariot arrive sur le ressort et le comprime : il ralentit, puis s'arrête un instant. Son énergie cinétique {velocity:K} se transforme en énergie de déformation {spring:U_D} = ½ · k · x².</p><p>Le ressort la rend ensuite : le chariot repart en arrière.</p>",
+          "goal": "Amène B au moment où le ressort est le plus comprimé : K devient U_D.",
+          "success": "Le chariot est arrêté (K = 0) : toute son énergie de mouvement est dans le ressort.",
+          "check": {
+            "udShareB": [
+              0.75,
+              null
+            ]
+          },
+          "setup": {
+            "tB": 2
+          }
+        },
+        {
+          "title": "A et B n'importe où",
+          "text": "<p>A n'est pas forcément le départ : place {pivot:A} et {pivot:B} où tu veux, avec les curseurs « Instant A » et « Instant B » ou en faisant glisser les chariots sur le dessin.</p><p>Quels que soient A et B, l'équation est vraie.</p>",
+          "goal": "Place A en bas de la rampe (pas au départ), puis B où tu veux.",
+          "success": "E_A = E_B : sans moteur ni frottement, l'énergie totale est la même à tout instant.",
+          "check": {
+            "hA": [
+              null,
+              0.51
+            ],
+            "tA": [
+              0.5,
+              null
+            ]
+          },
+          "setup": {
+            "tB": 3
+          }
+        },
+        {
+          "title": "Le frottement",
+          "text": "<p>Dans la zone rugueuse, une force de frottement {bending:vec(F_frott)} s'oppose au mouvement. Son travail est <b>négatif</b> : W = −f · d, avec f = μ · m · g et d la distance parcourue dans la zone.</p><p>Dans la cascade, c'est le bloc {bending:orange} qui descend : une <b>perte d'énergie</b> (transformée en chaleur).</p>",
+          "goal": "Place A avant la zone rugueuse et B après : regarde le bloc orange.",
+          "success": "E_B = E_A + W_frott : le frottement a retiré de l'énergie au chariot.",
+          "check": {
+            "WfAB": [
+              null,
+              -5
+            ]
+          },
+          "setup": {
+            "params": {
+              "mu": 0.3
+            },
+            "tB": 1.5
+          }
+        },
+        {
+          "title": "Le moteur",
+          "text": "<p>Dans la zone moteur, une force {force:vec(F_mot)} pousse le chariot dans le sens du mouvement. Son travail est <b>positif</b> : W = F · d.</p><p>Dans la cascade, c'est le bloc {force:vert} qui monte : un <b>gain d'énergie</b>.</p>",
+          "goal": "Place A avant la zone moteur et B après : regarde le bloc vert.",
+          "success": "E_B = E_A + W_mot : le moteur a donné de l'énergie au chariot.",
+          "check": {
+            "WmAB": [
+              30,
+              null
+            ]
+          },
+          "setup": {
+            "params": {
+              "F": 60
+            },
+            "tB": 1.5
+          }
+        },
+        {
+          "title": "Exercice",
+          "text": "<p>Le chariot part de h₀ = 1,5 [m] sans vitesse. La zone rugueuse mesure 2,5 [m].</p><p>Toute l'énergie gagnée en descendant (m · g · (h₀ − 0,5)) doit être retirée par le frottement (μ · m · g · d) avant le ressort.</p>",
+          "goal": "Règle μ pour que le chariot s'arrête dans la zone rugueuse sans jamais toucher le ressort.",
+          "success": "μ · d ≥ h₀ − 0,5 : avec d = 2,5 [m], il faut μ ≥ 0,4. La masse ne compte pas !",
+          "check": {
+            "maxC": [
+              null,
+              0
+            ]
+          },
+          "setup": {
+            "params": {
+              "hTop": 1.5,
+              "mu": 0.1
+            },
+            "tB": "end"
+          }
+        },
+        {
+          "title": "Le niveau zéro",
+          "text": "<p>Le niveau h = 0 de l'énergie potentielle est un <b>choix</b> : on peut le mettre où l'on veut (curseur « Niveau zéro y₀ »). Sous ce niveau, h est négative et {weight:U_G} aussi : sa barre passe sous le 0 de la cascade.</p><p>Les valeurs de {weight:U_G} changent, mais pas leurs <b>différences</b> : U_GB − U_GA reste la même, et l'équation reste vraie.</p>",
+          "goal": "Monte le niveau zéro à y₀ = 2 [m] ou plus, et amène B en bas de la rampe : U_GB devient négative.",
+          "success": "U_G < 0 sous le niveau zéro, mais E_B − E_A n'a pas changé : seul compte ce qui change entre A et B.",
+          "check": {
+            "yRef": [
+              2,
+              null
+            ],
+            "hB": [
+              null,
+              -0.01
+            ]
+          },
+          "setup": {
+            "tB": 2
+          }
+        }
+      ]
+    }
+  }
+}

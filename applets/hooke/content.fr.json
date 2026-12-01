@@ -1,0 +1,284 @@
+{
+  "title": "Effort normal : loi de Hooke",
+  "topic": "efforts",
+  "scenes": {
+    "hooke": {
+      "tab": "Effort normal : loi de Hooke",
+      "ariaLabel": "Une barre dans une machine de traction et sa courbe contrainte–déformation.",
+      "labels": {
+        "material": "Matériau",
+        "materials": {
+          "steel": "Acier",
+          "alu": "Alu",
+          "iron": "Fonte",
+          "model": "Type"
+        },
+        "materialNames": {
+          "steel": "Acier S235",
+          "alu": "Alliage d'aluminium",
+          "iron": "Fonte grise",
+          "model": "Matériau type (fictif, comme le schéma du cours)"
+        },
+        "sliders": {
+          "dL": "Allongement",
+          "d": "Diamètre"
+        },
+        "release": "Relâcher",
+        "newBar": "Nouvelle barre",
+        "scale": "Échelle ε",
+        "scaleDetail": "Début",
+        "scaleSchema": "Schéma",
+        "scaleFull": "Réelle",
+        "notLinear": "axe non linéaire",
+        "qualities": "Qualificatifs du matériau",
+        "zone": "Zone",
+        "zones": {
+          "elastic": "élastique (proportionnalité)",
+          "nonlinear": "non proportionnelle",
+          "yield": "écoulement (palier)",
+          "hardening": "écrouissage",
+          "necking": "striction",
+          "broken": "rupture",
+          "unloaded": "décharge : nouvelle droite élastique"
+        },
+        "zoneNames": {
+          "elastic": "zone élastique",
+          "plastic": "zone plastique",
+          "proportional": "proportionnalité",
+          "yield": "écoulement",
+          "hardening": "écrouissage",
+          "necking": "striction"
+        },
+        "qualityNames": {
+          "stiff": "rigide",
+          "flexible": "flexible",
+          "hard": "dur",
+          "soft": "mou",
+          "strong": "résistant",
+          "weak": "faible",
+          "ductile": "ductile",
+          "brittle": "fragile"
+        },
+        "realName": "σ_{réelle}",
+        "notHookeRow": "σ ≠ E · ε : la loi de Hooke ne s'applique plus.",
+        "unloadedRow": "Droite de pente E, parallèle à la zone élastique.",
+        "brokenRow": "Rupture : la barre est cassée, N = 0.",
+        "realHint": "en striction : σ réelle = N / A, avec A < A_0",
+        "permanentHint": ": relâche la charge pour la mesurer",
+        "defs": {
+          "L0": [
+            "L_0",
+            "la longueur initiale entre les deux repères (200 [mm])"
+          ],
+          "dL": [
+            "ΔL",
+            "l'allongement entre les repères"
+          ],
+          "eps": [
+            "ε",
+            "la déformation : ε = ΔL / L_0, sans unité [ø], souvent en [%]"
+          ],
+          "d": [
+            "d",
+            "le diamètre initial de la barre"
+          ],
+          "A0": [
+            "A_0",
+            "l'aire initiale de la section : A_0 = π · d² / 4"
+          ],
+          "N": [
+            "N",
+            "l'effort normal dans la barre (la force de la machine)"
+          ],
+          "sigma": [
+            "σ",
+            "la contrainte normale : σ = N / A_0 ; 1 [N/mm²] = 1 [MPa]"
+          ],
+          "E": [
+            "E",
+            "le module d'Young : la pente de la zone élastique (tg α = E)"
+          ],
+          "sp": [
+            "σ_p",
+            "la limite de proportionnalité (ou σ_H, limite de Hooke) : au-delà, la courbe s'incurve"
+          ],
+          "se": [
+            "σ_e",
+            "la limite élastique (EN : yield strength σ_y) ; sans palier : σ_{0,2}"
+          ],
+          "s02": [
+            "σ_{0,2}",
+            "la limite d'élasticité conventionnelle : déchargé, il reste ε_pp = 0,2 [%]"
+          ],
+          "su": [
+            "σ_u",
+            "la limite ultime : la contrainte maximale, avant la striction (EN : ultimate tensile strength)"
+          ],
+          "sr0": [
+            "σ_r0",
+            "la limite nominale à la rupture : N_r / A_0 ; (fictivement) plus petite que σ_u"
+          ],
+          "sr": [
+            "σ_r",
+            "la limite réelle à la rupture : N_r / A_r, la section réelle qui a diminué (EN : fracture strength σ_f)"
+          ],
+          "A": [
+            "A",
+            "la section réelle à l'endroit de la striction (A_r à la rupture)"
+          ],
+          "eu": [
+            "ε_e ; ε_u ; ε_r",
+            "la déformation à σ_e, à σ_u et à la rupture"
+          ],
+          "epp": [
+            "ε_pp",
+            "la déformation plastique permanente qui reste quand on relâche la charge"
+          ]
+        },
+        "exaggerated": "allongement dessiné exagéré (pas à l'échelle)",
+        "plays": {
+          "elastic": "▶ Élastique",
+          "plastic": "▶ Plastique",
+          "break": "▶ Rupture"
+        }
+      },
+      "steps": [
+        {
+          "title": "La déformation ε",
+          "text": "<p>On tire sur une barre : elle s'allonge. Pour comparer des barres de longueurs différentes, on utilise l'allongement <b>relatif</b> :</p><p class=\"math\">ε = ΔL / L<sub>0</sub></p><p>ε n'a pas d'unité [ø]. On l'écrit souvent en pour cent.</p>",
+          "goal": "Allonge la barre jusqu'à ε = 0,1 [%].",
+          "success": "ΔL = 0,2 [mm] seulement : en réalité invisible à l'œil (ici, l'allongement est dessiné exagéré), mais bien mesurable.",
+          "setup": {
+            "eps": 0,
+            "scale": "detail"
+          },
+          "check": {
+            "epsPct": [
+              0.095,
+              0.105
+            ]
+          }
+        },
+        {
+          "title": "La contrainte σ = N / A₀",
+          "text": "<p>Dans toute la barre, l'effort normal est le même : N. Mais une barre plus épaisse a plus de matière pour le supporter.</p><p>La <b>contrainte</b> σ répartit N sur l'aire <b>initiale</b> A<sub>0</sub> de la section :</p><p class=\"math\">σ = N / A<sub>0</sub></p><p>Avec N en [N] et A<sub>0</sub> en [mm²], σ est en [N/mm²], c'est-à-dire en [MPa].</p>",
+          "goal": "Passe au diamètre d = 20 [mm], sans changer l'allongement.",
+          "success": "A₀ est 4 fois plus grande, N aussi, mais σ ne change pas : σ dépend de ε et du matériau, pas de la taille de la barre.",
+          "setup": {
+            "eps": 0.001,
+            "scale": "detail"
+          },
+          "check": {
+            "d": [
+              0.0199,
+              0.0201
+            ]
+          }
+        },
+        {
+          "title": "La loi de Hooke",
+          "text": "<p>Au début, σ est proportionnelle à ε : c'est la <b>zone de proportionnalité</b>, décrite par la loi de Hooke :</p><p class=\"math\">σ = E · ε</p><p>E, le module d'Young, est la pente de la droite. Dans cette zone, si on relâche, la barre reprend exactement sa longueur.</p>",
+          "goal": "Atteins σ = 200 [MPa] en restant dans la zone élastique.",
+          "success": "σ = E · ε : avec E = 210 000 [MPa], il suffit de ε ≈ 0,1 [%].",
+          "setup": {
+            "eps": 0,
+            "scale": "detail"
+          },
+          "check": {
+            "sigmaMPa": [
+              195,
+              205
+            ],
+            "zone": "elastic"
+          }
+        },
+        {
+          "title": "La limite élastique σ_e et le palier",
+          "text": "<p>À σ = σ<sub>e</sub>, l'acier « coule » : il s'allonge sans que la force augmente. C'est la <b>zone d'écoulement</b> (le palier), le début de la <b>zone plastique</b>.</p><p>Appuie sur ▶ Plastique et regarde le point avancer sur la courbe et la barre s'allonger. L'axe ε du schéma n'est pas linéaire : la zone élastique y est agrandie.</p>",
+          "goal": "Atteins le palier d'écoulement.",
+          "success": "Sur le palier, σ reste égale à σ_e alors que ε augmente.",
+          "setup": {
+            "eps": 0.0005,
+            "scale": "schema"
+          },
+          "check": {
+            "zone": "yield"
+          }
+        },
+        {
+          "title": "La déformation plastique permanente ε_pp",
+          "text": "<p>Que se passe-t-il si on relâche la charge après avoir dépassé σ<sub>e</sub> ?</p><p>Le point redescend sur une <b>nouvelle droite élastique</b>, parallèle à la première (pente E) : la partie élastique revient, mais pas tout. Il reste une <b>déformation plastique permanente</b> ε<sub>pp</sub>.</p><p>▶ Élastique : on tire sans dépasser la limite élastique, puis on relâche : la barre reprend sa longueur. ▶ Plastique : on dépasse σ<sub>e</sub>, puis on relâche : il reste ε<sub>pp</sub>. ▶ Rupture : on tire jusqu'à la rupture.</p><p>Tire à nouveau : le point remonte sur la même droite, puis repart sur la courbe. La barre ne se déforme plus de façon permanente avant ce point : l'écrouissage l'a durcie.</p>",
+          "goal": "Allonge au-delà de 2 [%], puis relâche la charge.",
+          "success": "La décharge suit une droite parallèle à la zone élastique (pente E) : la barre garde ε_pp.",
+          "setup": {
+            "eps": 0.004,
+            "scale": "schema"
+          },
+          "check": {
+            "zone": "unloaded",
+            "sigmaMPa": [
+              0,
+              1
+            ],
+            "permanentPct": [
+              1.7,
+              null
+            ]
+          }
+        },
+        {
+          "title": "Écrouissage, striction, rupture",
+          "text": "<p>Après le palier, il faut à nouveau augmenter la force : c'est l'<b>écrouissage</b>, jusqu'à la limite ultime σ<sub>u</sub>.</p><p>Ensuite, la barre s'amincit localement : c'est la <b>striction</b>. La force diminue, jusqu'à la <b>rupture</b>.</p><p>σ<sub>r0</sub> = N<sub>r</sub> / A<sub>0</sub> est calculée avec la section initiale : elle est (fictivement) plus petite que σ<sub>u</sub>. Avec la section réelle A<sub>r</sub>, qui a diminué, la contrainte réelle σ<sub>r</sub> = N<sub>r</sub> / A<sub>r</sub> est plus grande (courbe en tirets).</p>",
+          "goal": "Tire jusqu'à la rupture.",
+          "success": "La rupture a lieu dans la zone de striction : σ_r0 < σ_u < σ_r.",
+          "setup": {
+            "eps": 0.02,
+            "scale": "schema"
+          },
+          "check": {
+            "zone": "broken"
+          }
+        },
+        {
+          "title": "Sans palier : σ_p et σ_0,2",
+          "text": "<p>Un alliage d'aluminium n'a pas de palier : il est difficile de voir où finit la zone élastique.</p><p>La courbe est une droite jusqu'à la <b>limite de proportionnalité</b> σ<sub>p</sub>, puis elle s'incurve ; le matériau reste encore élastique juste après.</p><p>On définit donc une <b>limite d'élasticité conventionnelle</b> σ<sub>0,2</sub> : la contrainte qui laisse ε<sub>pp</sub> = 0,2 [%] après la décharge. On la lit à l'intersection de la courbe et de la droite de pente E qui part de ε = 0,2 [%].</p>",
+          "goal": "Charge l'aluminium jusqu'à σ_0,2, puis relâche : il reste ε_pp ≈ 0,2 [%].",
+          "success": "ε_pp = 0,2 [%] : c'est la définition de σ_0,2.",
+          "setup": {
+            "mat": "alu",
+            "eps": 0,
+            "scale": "detail"
+          },
+          "check": {
+            "mat": "alu",
+            "zone": "unloaded",
+            "sigmaMPa": [
+              0,
+              1
+            ],
+            "permanentPct": [
+              0.17,
+              0.23
+            ]
+          }
+        },
+        {
+          "title": "Qualifier un matériau",
+          "text": "<p>La forme de la courbe décrit le matériau :</p><ul><li>la pente E : <b>rigide</b> (grande) ou <b>flexible</b> (petite) ;</li><li>σ<sub>e</sub> : <b>dur</b> (grande) ou <b>mou</b> (petite) ;</li><li>σ<sub>u</sub> : <b>résistant</b> (grande) ou <b>faible</b> (petite) ;</li><li>ε<sub>r</sub> : <b>ductile</b> (grande, il s'allonge beaucoup avant de casser) ou <b>fragile</b> (petite).</li></ul><p>Compare l'acier, l'aluminium et la fonte.</p>",
+          "goal": "Tire la fonte jusqu'à la rupture.",
+          "success": "La fonte casse à ε_r ≈ 0,6 [%], presque sans déformation permanente : elle est fragile. L'acier (ε_r ≈ 26 [%]) est ductile.",
+          "setup": {
+            "mat": "steel",
+            "eps": 0,
+            "scale": "schema",
+            "qualities": true
+          },
+          "check": {
+            "mat": "iron",
+            "zone": "broken"
+          }
+        }
+      ]
+    }
+  }
+}

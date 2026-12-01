@@ -1,0 +1,20 @@
+{
+  "subtitle": "Forme factorisée, forme développée et racines",
+  "ui": {
+    "formulas": "Formules"
+  },
+  "common": {
+    "sliders": {
+      "a": "Coefficient a",
+      "x1": "Racine x<sub>1</sub>",
+      "x2": "Racine x<sub>2</sub>",
+      "x": "Valeur de la variable x",
+      "r": "Valeur essayée r"
+    },
+    "keyNumbers": "nombres (fixes)",
+    "keyVariable": "variable (x)",
+    "polynomial": "Polynôme p(x)",
+    "random": "Polynôme au hasard",
+    "newRandom": "Nouveau polynôme au hasard"
+  }
+}

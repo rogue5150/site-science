@@ -1,0 +1,20 @@
+{
+  "subtitle": "Why door handles are far from the hinges, and how a child can lift an adult on a seesaw.",
+  "ui": {
+    "formulas": "Formulas",
+    "clockwise": "Clockwise (−)",
+    "anticlockwise": "Counterclockwise (+)",
+    "colors": "Colours",
+    "colorsRole": "By type",
+    "colorsGroup": "By pair",
+    "assumedNote": "Sign relative to the assumed positive orientation:",
+    "unknowns": "Unknowns:",
+    "method": "Method",
+    "crossSymbol": "×",
+    "angles": "Angles",
+    "anglesAbsolute": "Signed (±)",
+    "anglesAcute": "Acute",
+    "inspectionNote": "Signs read on the drawing: + if the part turns counterclockwise ↺, − otherwise.",
+    "angleUnit": "Angle unit"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "title": "The launcher",
+  "topic": "energy",
+  "scenes": {
+    "launcher": {
+      "tab": "The launcher",
+      "ariaLabel": "A ball thrown upward by a compressed spring.",
+      "labels": {
+        "sliders": {
+          "m": "Mass m",
+          "k": "Spring stiffness k",
+          "x0": "Compression x₀",
+          "f": "Air friction f",
+          "yRef": "Zero level y₀"
+        },
+        "ground": "ground",
+        "defs": [
+          [
+            "x_0",
+            "compression of the spring at the start"
+          ],
+          [
+            "f",
+            "air friction force, always against the motion"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The spring launches the ball",
+          "text": "<p>The spring is compressed by {distance:x₀} and holds the ball. When released, it stretches: its energy {spring:U_D} becomes the energy of motion {velocity:K} of the ball (and a little {weight:U_G}, as it is already rising).</p>",
+          "goal": "Bring B to the moment the ball leaves the spring.",
+          "success": "x_B = 0: U_D = 0, the spring's energy has gone into the ball.",
+          "check": {
+            "cB": [
+              null,
+              0
+            ],
+            "tB": [
+              0.01,
+              null
+            ],
+            "kShareB": [
+              0.4,
+              null
+            ]
+          },
+          "setup": {}
+        },
+        {
+          "title": "Up to the top",
+          "text": "<p>The ball rises, slows down and stops for an instant at the top: all its energy is then {weight:U_G} = m · g · h.</p>",
+          "goal": "Bring B to the highest point.",
+          "success": "At the top, v = 0: K = 0, the spring's energy has become height.",
+          "check": {
+            "absVB": [
+              null,
+              0.1
+            ],
+            "hB": [
+              0.6,
+              null
+            ]
+          },
+          "setup": {}
+        },
+        {
+          "title": "Exercise",
+          "text": "<p>½ · k · x₀² + m · g · h_A = m · g · h_max (no friction). With m = 0.5 [kg] and k = 300 [N/m], which compression is needed?</p>",
+          "goal": "Set the compression x₀ so that the ball rises to 2 [m] (within 0.1 [m]).",
+          "success": "Well done: the spring's energy ½ · k · x₀² grows like x₀²: doubling x₀ gives 4 times more energy.",
+          "check": {
+            "hMax": [
+              1.9,
+              2.1
+            ],
+            "f": 0
+          },
+          "setup": {}
+        }
+      ]
+    }
+  }
+}

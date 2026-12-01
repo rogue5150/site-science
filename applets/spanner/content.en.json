@@ -1,0 +1,216 @@
+{
+  "title": "The spanner",
+  "topic": "moments",
+  "scenes": {
+    "spanner": {
+      "tab": "The spanner",
+      "ariaLabel": "A spanner on a nut, with a force arrow you can drag.",
+      "labels": {
+        "force": "Force",
+        "handDistance": "Hand distance from the nut",
+        "angle": "Angle to the handle",
+        "noTurn": "No turning",
+        "alpha": "Handle angle",
+        "unknownsList": "M",
+        "methods": {
+          "direct": "1 · Direct: F · d",
+          "cartesian": "2 · Cartesian",
+          "polar": "3 · Polar",
+          "vector": "4 · Vector product"
+        },
+        "polarNote": "F_r acts along OA, through O: lever arm d_r = 0, no moment. Only F_θ turns, with lever arm r.",
+        "vectorNote": "|M_O| is the area of the parallelogram built on vec(OA) and vec(F). ⊙ = out of the page (+), ⊗ = into the page (−).",
+        "defs": {
+          "P": [
+            "O",
+            "the pivot: centre of the nut, the point about which the moment is calculated"
+          ],
+          "A": [
+            "A",
+            "the point where the force is applied (the hand)"
+          ],
+          "F": [
+            "vec(F), F",
+            "the force applied at A; F is its magnitude (always positive)"
+          ],
+          "M": [
+            "vec(M_O), M",
+            "the moment of vec(F) about O: a vector perpendicular to the page (⊙ out of it, ⊗ into it). M is its value: its z component (+ counterclockwise, − clockwise), or its magnitude when values are shown positive."
+          ],
+          "r": [
+            "r",
+            "the distance OA, from O to the point of application A (solid segment on the drawing)"
+          ],
+          "theta": [
+            "θ",
+            "the angle at A between the line OA (the line OA, i.e. the segment r, continued beyond A by a dotted line) and the force vec(F). Signed: measured from the extension of OA to vec(F), + counterclockwise. Acute: the angle between the two lines, from 0 to 90 [°]."
+          ],
+          "alpha": [
+            "α",
+            "the angle of the handle (line OA) from the x axis"
+          ],
+          "phi": [
+            "φ",
+            "the angle of the force vec(F) from the x axis (dotted horizontal through A). Signed: + counterclockwise. Acute: between the line of action and the horizontal, from 0 to 90 [°]."
+          ],
+          "d": [
+            "d",
+            "the lever arm: the perpendicular distance from O to the line of action of vec(F) (dashed)"
+          ],
+          "Fxy": [
+            "vec(F_x), vec(F_y)",
+            "the components of vec(F) along the x and y axes; F_x, F_y are their values"
+          ],
+          "dxy": [
+            "d_x, d_y",
+            "the lever arms of vec(F_x) and vec(F_y): perpendicular distances from O to their lines of action"
+          ],
+          "xyA": [
+            "x_A, y_A",
+            "the coordinates of A, with O as origin"
+          ],
+          "Frt": [
+            "vec(F_r), vec(F_θ)",
+            "the radial component of vec(F) (along OA) and its angular component (perpendicular to OA); F_r, F_θ are their values"
+          ],
+          "vecPA": [
+            "vec(OA)",
+            "the position vector from O to A"
+          ],
+          "equiv": [
+            ":",
+            "on the drawing, vec(F) : 40 [N] reads “vec(F) has the value 40 [N]”: a vector is not a number, so it is never written “= 40 [N]”. In the formulas, F = 40 [N] (without arrow) is a number: the magnitude."
+          ]
+        }
+      },
+      "steps": [
+        {
+          "title": "Push the spanner",
+          "text": "<p>A spanner turns a nut around its centre, the pivot {pivot:O}. Your push is the force {force:F}, the red arrow.</p><p>Drag the <b>tip of the arrow</b> to push harder or softer, or use the sliders. Drag the {distance:blue dot} to move your hand: {distance:r} is its distance from the nut.</p><p>The curved arrow around the nut shows how strongly the nut is being turned. Physicists call this turning effect the <b>moment</b> of the force, {moment:vec(M)}.</p>",
+          "goal": "Play around. What makes the moment M bigger?",
+          "setup": {
+            "r": 0.45,
+            "F": 40,
+            "angle": 90
+          }
+        },
+        {
+          "title": "Where you push matters",
+          "text": "<p>Same push, different place. Keep the force at {force:F = 40 [N]} and slide your hand towards the nut.</p><p>Closer to the nut, the turning effect gets weaker. Halve the distance {distance:r} and you halve the moment {moment:vec(M)}. That's why spanners have long handles, and why door handles are as far as possible from the hinges.</p>",
+          "goal": "Keep the force at F = 40 [N] and make the moment exactly M = 8 [N·m].",
+          "success": "Here θ = 90 [°], so the lever arm d = r: M = F · d = 40 · 0.2 = 8 [N·m]. The moment grows with the distance.",
+          "check": {
+            "F": [
+              40,
+              40
+            ],
+            "M": [
+              7.99,
+              8.01
+            ]
+          },
+          "setup": {
+            "r": 0.45,
+            "F": 40,
+            "angle": 90
+          }
+        },
+        {
+          "title": "The orientation matters too",
+          "text": "<p>Now tilt your push by dragging the arrow tip around. The dashed arrows split the force {force:F} into two parts (the <b>polar</b> decomposition):</p><p>• {force:F_θ}, the <b>angular</b> part, perpendicular to the handle, turns the nut;<br>• {force:F_r}, the <b>radial</b> part, along the handle, points straight through O. It does no turning at all.</p>",
+          "goal": "Push with at least F = 30 [N] but make the moment M = 0 [N·m].",
+          "success": "Pushing straight along the handle turns nothing, however hard you push: F_θ = 0 [N].",
+          "check": {
+            "F": [
+              30,
+              null
+            ],
+            "absM": [
+              null,
+              0.01
+            ]
+          },
+          "setup": {
+            "r": 0.4,
+            "F": 50,
+            "angle": 60
+          },
+          "method": "polar"
+        },
+        {
+          "title": "The rule: force · perpendicular distance",
+          "text": "<p>The {force:dashed line} is the <b>line of action</b>: the line along which the force {force:F} acts.</p><p>The {distance:blue line} is the shortest distance from the pivot {pivot:O} to that line. It always meets it at a right angle, so we call it the <b>perpendicular distance</b> {distance:d}.</p><p>The rule is short:</p><p class=\"formula\">{moment:M} = {force:F} · {distance:d}</p><p>Moments are measured in <b>newton-metres</b> [N·m].</p><p>If you know trigonometry: {distance:d} = {distance:r} · sin θ, with the acute angle θ, as shown in the formulas box.</p>",
+          "goal": "Make a moment of M = 12 [N·m] with the push <i>not</i> at a right angle to the handle.",
+          "success": "Whatever the angle, M = F · d. For example F = 60 [N] at θ = 30 [°] with r = 0.4 [m]: d = 0.2 [m], so M = 60 · 0.2 = 12 [N·m].",
+          "check": {
+            "M": [
+              11.9,
+              12.1
+            ],
+            "absFpar": [
+              1,
+              null
+            ]
+          },
+          "setup": {
+            "r": 0.5,
+            "F": 40,
+            "angle": 120
+          },
+          "method": "direct"
+        },
+        {
+          "title": "Four ways to calculate M",
+          "text": "<p>There are four classic ways to calculate the same moment. Choose one in the <b>Method</b> menu at the top of the <b>formulas</b> box; the drawing shows its construction.</p><p>1. <b>Direct</b>: {moment:M} = {force:F} · {distance:d}, where {distance:d} is the lever arm, perpendicular to the line of action.<br>2. <b>Cartesian</b>: split {force:F} into {force:F_x} and {force:F_y}, and A into its coordinates {distance:x_A} and {distance:y_A}: {moment:M} = {distance:x_A} · {force:F_y} − {distance:y_A} · {force:F_x}.<br>3. <b>Polar</b>: split {force:F} along OA ({force:F_r}, no moment) and perpendicular to it ({force:F_θ}): {moment:M} = {distance:r} · {force:F_θ}.<br>4. <b>Vector product</b>: {moment:vec(M_O)} = vec(OA) ∧ vec(F), whose z component gives the same numbers as the Cartesian method.</p><p>The handle is now tilted by an angle α from the x axis, so that the Cartesian method is not trivial. The methods with axes always give a signed result: positive means counterclockwise (+). The <b>Angles</b> menu chooses between <b>signed</b> angles (measured from a reference line, + counterclockwise, − clockwise) and <b>acute</b> angles (between 0 and 90 [°], easier to read on the drawing).</p>",
+          "goal": "Try the four methods in the menu: do they all give the same M?",
+          "setup": {
+            "r": 0.45,
+            "F": 80,
+            "angle": 100,
+            "alpha": 30
+          },
+          "method": "cartesian"
+        },
+        {
+          "title": "Counterclockwise (+) or clockwise (−)?",
+          "text": "<p>A moment also has a orientation: {ccw:counterclockwise ↺ (+)} (the orientation in which angles increase in maths) or {cw:clockwise ↻ (−)}. Most nuts and screws <b>loosen counterclockwise (+)</b> and tighten clockwise (−).</p><p>Physicists often handle orientations with <b>signs</b>. Look at the axes in the corner: counterclockwise ↺ is <b>chosen</b> as positive.</p><p>• The <b>data</b> ({force:F}, {distance:r}, {angle:θ}) are drawn in their real orientation, with positive values.<br>• The <b>unknown</b> {moment:vec(M)} is drawn dashed in the <b>assumed</b> orientation ↺ (+). The result is positive if M really turns that way, negative if it turns the other way.</p><p>Then switch <b>Unknown</b> to <b>Real orientation</b> to see the true arrow, with a positive value. With <b>Angles: Signed (±)</b>, θ itself becomes signed and the trigonometry gives the sign; with <b>Acute</b>, you read the sign on the drawing.</p>",
+          "goal": "Tighten the nut: make M = −15 [N·m], i.e. a moment of 15 [N·m] clockwise (−).",
+          "success": "Same rule, opposite orientation.",
+          "check": {
+            "M": [
+              -15.01,
+              -14.99
+            ]
+          },
+          "setup": {
+            "r": 0.45,
+            "F": 40,
+            "angle": 90
+          },
+          "signs": "axes",
+          "method": "direct"
+        },
+        {
+          "title": "Challenge: the rusty nut",
+          "text": "<p>This nut is rusted solid. It needs a <b>moment of at least M = 30 [N·m] counterclockwise (+)</b> to come loose.</p><p>You're tired: you can push with <b>F = 75 [N] at most</b>.</p>",
+          "goal": "Loosen the rusty nut: M ≥ 30 [N·m] counterclockwise (+), with F ≤ 75 [N].",
+          "success": "Loosened! You needed d ≥ M ÷ F = 30 ÷ 75 = 0.4 [m]: push near the end, close to a right angle.",
+          "successAnimation": "turn",
+          "check": {
+            "M": [
+              30,
+              null
+            ]
+          },
+          "setup": {
+            "r": 0.15,
+            "F": 60,
+            "angle": 45,
+            "maxF": 75
+          },
+          "method": "direct"
+        }
+      ]
+    }
+  }
+}

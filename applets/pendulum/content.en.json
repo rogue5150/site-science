@@ -1,0 +1,102 @@
+{
+  "title": "The pendulum",
+  "topic": "energy",
+  "scenes": {
+    "pendulum": {
+      "tab": "The pendulum",
+      "ariaLabel": "A pendulum: a mass at the end of a string.",
+      "labels": {
+        "sliders": {
+          "m": "Mass m",
+          "L": "String length L",
+          "theta0": "Starting angle θ₀",
+          "f": "Air friction f",
+          "yRef": "Zero level y₀"
+        },
+        "ground": "lowest point",
+        "defs": [
+          [
+            "L ; θ_0",
+            "length of the string ; starting angle, measured from the vertical"
+          ],
+          [
+            "f",
+            "air friction force, always against the motion"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "title": "The pendulum",
+          "text": "<p>The mass is released with no speed from the angle {angle:θ₀}. The height h is measured from the lowest point (h = 0).</p><p>On the way down, the mass loses height and gains speed: {weight:U_G} becomes {velocity:K}. No spring: U_D = 0.</p>",
+          "goal": "Move B to the lowest point: U_G becomes K.",
+          "success": "At the bottom, h = 0: all the energy is kinetic, v is the largest.",
+          "check": {
+            "hB": [
+              null,
+              0.01
+            ]
+          },
+          "setup": {}
+        },
+        {
+          "title": "On the other side",
+          "text": "<p>With no friction, the total energy does not change: the mass rises on the other side to exactly the same height.</p>",
+          "goal": "Bring B to the highest point on the other side.",
+          "success": "h_B = h_A: the speed is zero, {velocity:K} has become {weight:U_G} again.",
+          "check": {
+            "absVB": [
+              null,
+              0.15
+            ],
+            "tB": [
+              0.5,
+              null
+            ],
+            "f": 0
+          },
+          "setup": {}
+        },
+        {
+          "title": "With air friction",
+          "text": "<p>The air slows the mass down: a force {bending:vec(F_frott)} always against the motion. Its work is negative: W = −f · d, where d is the length of the arc travelled.</p>",
+          "goal": "Bring B to the highest point on the other side: the mass rises less high.",
+          "success": "The height lost is the energy taken by friction: m · g · (h_A − h_B) = f · d.",
+          "check": {
+            "absVB": [
+              null,
+              0.15
+            ],
+            "tB": [
+              0.5,
+              null
+            ],
+            "WfAB": [
+              null,
+              -0.1
+            ]
+          },
+          "setup": {
+            "params": {
+              "f": 0.3
+            }
+          }
+        },
+        {
+          "title": "Exercise",
+          "text": "<p>The mass is released horizontally (θ₀ = 90 [°]): h_A = L. At the lowest point, ½ · m · v_B² = m · g · L, so v_B = √(2 · g · L).</p>",
+          "goal": "Set θ₀ = 90 [°], bring B to the lowest point and compare v_B with √(2 · g · L).",
+          "success": "v_B = √(2 · g · L): the speed does not depend on the mass.",
+          "check": {
+            "theta0": 90,
+            "hB": [
+              null,
+              0.01
+            ]
+          },
+          "setup": {}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,115 @@
+/* Styles specific to the internal-forces applet. Tokens only — no raw colours. */
+.ghost { opacity: 0.32; }
+.faint { opacity: 0.6; }
+.plot-fill { fill: currentColor; fill-opacity: 0.14; stroke: none; }
+.zone { stroke: none; }
+.zone-0 { fill: var(--bg-raised); opacity: 0.55; }
+.zone-1 { fill: var(--bg-raised); opacity: 0.25; }
+/* load editor: the numbers of the loads that act are underlined (no width change) */
+.segmented button.has-load { text-decoration: underline; text-underline-offset: 3px; }
+/* the side panel is narrow: tighter switch buttons so each setting stays on one line */
+.segmented button { padding-inline: var(--space-2); }
+/* the diagrams block of the display choices: across both columns, one row per diagram */
+.bm-plots { grid-column: 1 / -1; border-top: 1px solid var(--line-soft); padding-top: var(--space-2); }
+.bm-plots-title { font-size: var(--fs-sm); font-weight: 600; margin-bottom: var(--space-2); }
+@media (min-width: 861px) { .bm-plots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--space-5); } .bm-plots-title { grid-column: 1 / -1; } }
+.bm-order { display: inline-flex; gap: var(--space-1); }
+.bm-order .btn { padding: 0 var(--space-2); min-height: 0; line-height: 1.6; }
+/* labels: one switch per group (loads, reactions, internal forces), across both columns */
+.bm-labels { grid-column: 1 / -1; border-top: 1px solid var(--line-soft); padding-top: var(--space-2); }
+@media (min-width: 861px) { .bm-labels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--space-5); } .bm-labels .bm-plots-title { grid-column: 1 / -1; } }
+.bm-labels .bm-plots-title { font-size: var(--fs-sm); font-weight: 600; margin-bottom: var(--space-2); }
+/* the control groups that fold: beam and supports, cut, loads */
+.bm-group { border-top: 1px solid var(--line-soft); padding: var(--space-2) 0; }
+.bm-group:first-child { border-top: 0; padding-top: 0; }
+.bm-group > summary { cursor: pointer; font-weight: 600; font-size: var(--fs-sm); margin-bottom: var(--space-2); }
+/* scale grid */
+.bm-grid-line { stroke: var(--c-guide); stroke-opacity: 0.3; stroke-width: 1px; }
+@media (min-width: 861px) {
+}
+/* direction icons of the load being edited */
+.bm-dir button { min-width: 3.4em; justify-content: center; }
+.bm-dir svg { display: block; }
+
+/* N, V, M sliders (diagram heights, grid steps) in the colours of their diagrams */
+.bm-plots input[type="range"] { --c: var(--accent); }
+.bm-col[data-col="N"] input[type="range"] { --c: var(--c-normal); }
+.bm-col[data-col="V"] input[type="range"] { --c: var(--c-shear); }
+.bm-col[data-col="M"] input[type="range"] { --c: var(--c-bending); }
+/* drawn by hand (not accent-color): browsers darken the track of light accent colours (M was black on desktop) */
+.bm-plots input[type="range"] {
+  -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; margin: 10px 0;
+  background: linear-gradient(to right, var(--c) var(--p, 50%), var(--line) var(--p, 50%));
+}
+.bm-plots input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--c); border: 2px solid var(--bg-panel); box-shadow: 0 0 0 1px var(--line);
+}
+.bm-plots input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--c); border: 2px solid var(--bg-panel); }
+.bm-plots input[type="range"]::-moz-range-track { background: transparent; }
+
+/* every row of these blocks has the same height, so the sliders line up across the columns */
+.bm-plots .control { grid-template-rows: 34px auto; align-items: center; align-content: start; }
+.bm-plots .control-name span { white-space: nowrap; }
+.bm-grid-sub { font-size: var(--fs-sm); color: var(--text-muted); margin: var(--space-1) 0 var(--space-2); }
+
+/* desktop: in the display box each setting's buttons sit right after its own label (not pushed towards the
+   next column's label), and the columns are separated by a thin line */
+@media (min-width: 861px) {
+  .bm-labels .control-row { justify-content: flex-start; gap: var(--space-3); }
+  .display-scene > .control-row .control-label, .bm-labels .control-row .control-label { min-width: 7.5em; }
+  .bm-labels .control-row + .control-row { border-left: 1px solid var(--line-soft); padding-left: var(--space-5); }
+}
+.bm-curves { font-weight: 400; margin-left: var(--space-4); font-size: var(--fs-sm); display: inline-flex; align-items: center; gap: var(--space-1); }
+.bm-curves input { accent-color: var(--accent); }
+/* resultant of a distributed load: a summary, not one more force (brace + hollow arrow) */
+.bm-brace { fill: none; stroke: var(--c-force); stroke-width: 1.2; stroke-linejoin: round; }
+.bm-resultant { fill: var(--bg-stage); stroke: var(--c-force); stroke-width: 1.6; stroke-linejoin: round; }
+/* loads: a list of the loads acting on the beam; the open one shows its editor under it */
+.bm-list { display: flex; flex-direction: column; gap: 6px; }
+.bm-item { display: flex; align-items: stretch; border-radius: 10px; background: var(--bg-raised); }
+.bm-item.is-open { border-radius: 10px 10px 0 0; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.bm-pick {
+  /* three fixed columns (name, icon, values) so forces, couples and distributed loads line up */
+  flex: 1; min-width: 0; display: grid; grid-template-columns: 2.1em 18px 1fr; column-gap: 5px; align-items: center;
+  font: inherit; font-size: var(--fs-sm); color: var(--text-muted); text-align: left;
+  background: none; border: 0; padding: 8px 0 8px 8px; cursor: pointer;
+}
+.bm-name { font-weight: 600; white-space: nowrap; }
+.bm-icon { display: inline-flex; justify-content: center; color: var(--text); }
+.bm-icon svg { width: 17px; height: 17px; }
+.bm-turn { font-size: 1.1em; }
+/* always ONE line (a line that wraps makes the list jump while a slider moves); a test checks the longest values */
+.bm-val { white-space: nowrap; }
+.bm-del { font: inherit; font-size: 1.2em; color: var(--text-muted); background: none; border: 0; padding: 0 7px; cursor: pointer; }
+.bm-editor {
+  margin-top: -6px; padding: var(--space-2) var(--space-3);
+  border-radius: 0 0 10px 10px; box-shadow: inset 0 0 0 1.5px var(--accent); background: var(--bg-raised);
+}
+.bm-add { display: flex; gap: 6px; margin-top: var(--space-2); }
+.bm-add button {
+  flex: 1; font: inherit; font-size: var(--fs-sm); padding: 7px 0; cursor: pointer;
+  color: var(--text-muted); background: none; border: 1.5px dashed var(--line); border-radius: 10px;
+}
+.bm-add button:disabled { opacity: 0.35; cursor: default; }
+.bm-empty { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); }
+/* the resultant's formula is long: on its own line under "Resultant", never wrapped */
+.bm-Q output { grid-column: 1 / -1; justify-self: end; white-space: nowrap; margin-top: 2px; }
+/* the options of the diagrams on their own row (one line on a phone too) */
+.bm-plot-opts { grid-column: 1 / -1; display: flex; gap: var(--space-4); flex-wrap: nowrap; margin: 0 0 var(--space-2); }
+.bm-plot-opts .bm-curves { margin-left: 0; white-space: nowrap; }
+/* a fixed scale left automatic: its value is shown greyed (it does not apply) */
+.bm-plots .bm-auto output, .bm-plots .bm-auto input[type="range"] { opacity: 0.45; }
+/* Diagrams block: one column per diagram (show + order, height, graduation, max scale), first the x axis */
+.bm-cols { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr; gap: var(--space-2) var(--space-5); }
+.bm-col { display: flex; flex-direction: column; }
+.bm-col-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  font-size: var(--fs-sm); font-weight: 600; min-height: 28px; margin-bottom: var(--space-1); }
+.bm-col-head .control-name { font-weight: 600; }
+@media (min-width: 861px) { .bm-cols { grid-template-columns: minmax(0, 0.8fr) repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .bm-col + .bm-col { border-top: 1px solid var(--line-soft); padding-top: var(--space-2); } }
+.bm-col [data-h] .control-name { padding-left: calc(18px + var(--space-2)); }   /* aligned with the labels that have a checkbox */
+/* tensile test: the curve not yet travelled, faint; the ▶ scenarios and the release / new bar buttons on two rows */
+.hk-faint { opacity: 0.32; }
+.hk-buttons { gap: var(--space-2); justify-content: flex-start; flex-wrap: nowrap; }
+.hk-buttons .btn { padding-left: var(--space-2); padding-right: var(--space-2); white-space: nowrap; }

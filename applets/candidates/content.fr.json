@@ -1,0 +1,102 @@
+{
+  "title": "Chercher les racines : les racines rationnelles",
+  "topic": "polynomials",
+  "scenes": {
+    "candidates": {
+      "tab": "Chercher les racines : les racines rationnelles",
+      "ariaLabel": "La courbe d’un polynôme p, ses racines candidates sur l’axe x et les racines trouvées",
+      "labels": {
+        "defs": [
+          [
+            "p(x)",
+            "un polynôme à coefficients entiers (des nombres, bleus) ; a<sub>n</sub> le premier, a<sub>0</sub> le dernier"
+          ],
+          [
+            "r",
+            "un candidat : un nombre ± <span class=\"mh-frac\"><span class=\"mh-num\">diviseur de a<sub>0</sub></span><span class=\"mh-den\">diviseur de a<sub>n</sub></span></span>"
+          ],
+          [
+            "q(x)",
+            "ce qui reste à factoriser une fois les racines mises en facteur"
+          ],
+          [
+            "Δ",
+            "b² − 4 · a · c pour ce qui reste de degré 2"
+          ]
+        ],
+        "candidatesTitle": "Candidats r : touche-en un pour l’essayer",
+        "again": "Recommencer",
+        "divisorOf": "diviseur de",
+        "isRoot": "{r} est une racine",
+        "notRoot": "{r} n’est pas une racine",
+        "noRealRoot": "Il reste un degré 2 avec Δ = {D} &lt; 0 : pas de racine réelle, p est factorisé autant que possible.",
+        "deltaRoots": "Il reste un degré 2, Δ = {D} ≥ 0 : ses racines sont aussi des candidats (ou utilise Δ)."
+      },
+      "steps": [
+        {
+          "title": "Quels nombres peuvent être racines ?",
+          "setup": {
+            "id": "half"
+          },
+          "text": "<p>Si une fraction <span class=\"pl-num\"><i>r</i></span> = $u/v$ (irréductible) est racine d’un polynôme à coefficients entiers, alors u divise le dernier coefficient <span class=\"pl-num\"><i>a</i><sub>0</sub></span> et v divise le premier <span class=\"pl-num\"><i>a</i><sub>n</sub></span>. Les seules racines rationnelles possibles sont donc <b>± <span class=\"mh-frac\"><span class=\"mh-num\">diviseur de <span class=\"pl-num\"><i>a</i><sub>0</sub></span></span><span class=\"mh-den\">diviseur de <span class=\"pl-num\"><i>a</i><sub>n</sub></span></span></span></b> : une courte liste, les boutons sous le dessin.</p><p>Essaie-en un : le schéma de Horner (partie 3) donne le reste. Un candidat rejeté est barré ; sur le dessin, p(r) ≠ 0 est une barre.</p>",
+          "goal": "Trouve une racine.",
+          "check": {
+            "found": [
+              1,
+              null
+            ]
+          },
+          "success": "Une racine ! On la met en facteur : ce qui reste est de degré 2, avec sa propre liste de candidats, plus courte."
+        },
+        {
+          "title": "Diviser et continuer",
+          "setup": {
+            "id": "half"
+          },
+          "text": "<p>Chaque racine trouvée donne un facteur (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>) et laisse un polynôme d’un degré de moins (dernière ligne : p en produit jusqu’ici). Ses candidats viennent de SES coefficients : la liste raccourcit. Quand il reste un degré 2, Δ donne aussi les racines.</p>",
+          "goal": "Factorise p complètement.",
+          "check": {
+            "done": true
+          },
+          "success": "p est un produit de facteurs de degré 1."
+        },
+        {
+          "title": "Une fraction comme racine",
+          "setup": {
+            "id": "third"
+          },
+          "text": "<p>3x³ − 4x² − 5x + 2 : <span class=\"pl-num\"><i>a</i><sub>n</sub></span> = 3, donc les candidats ont 1 ou 3 sous la barre de fraction. L’une des racines est une fraction.</p>",
+          "goal": "Factorise p complètement.",
+          "check": {
+            "done": true
+          },
+          "success": "$1/3$ est racine : $p(x) = 3 · (x + 1) · (x − 1/3) · (x − 2) = (x + 1) · (3 x − 1) · (x − 2)$"
+        },
+        {
+          "title": "Une racine double",
+          "setup": {
+            "id": "double"
+          },
+          "text": "<p>x³ − 3x + 2 : une fois une racine mise en facteur, le même nombre peut être racine de ce qui reste. Réessaie-le.</p>",
+          "goal": "Factorise p complètement.",
+          "check": {
+            "done": true
+          },
+          "success": "1 est racine double : p(x) = (x + 2) · (x − 1)². La courbe touche l’axe en 1 sans le traverser."
+        },
+        {
+          "title": "Plus de racine rationnelle",
+          "setup": {
+            "id": "complex2"
+          },
+          "text": "<p>2x³ − 7x² + 10x − 6 : après une racine, il reste un degré 2 avec Δ &lt; 0 : aucune racine réelle. Sur les réels, p est factorisé autant que possible (partie 5).</p>",
+          "goal": "Factorise p autant que possible.",
+          "check": {
+            "done": true
+          },
+          "success": "$p(x) = (x − 3/2) · (2 x² − 4 x + 4)$, et $2 x² − 4 x + 4$ n’a pas de racine réelle."
+        }
+      ]
+    }
+  }
+}

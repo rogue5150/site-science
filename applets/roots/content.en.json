@@ -1,0 +1,77 @@
+{
+  "title": "Why x₁ is a root",
+  "topic": "polynomials",
+  "scenes": {
+    "roots": {
+      "tab": "Why x₁ is a root",
+      "ariaLabel": "Three plots on the same x axis: the line y = x − x1, the line y = x − x2 and the curve of their product p(x)",
+      "labels": {
+        "defs": [
+          [
+            "a, x<sub>1</sub>, x<sub>2</sub>",
+            "numbers (blue): the coefficient a ≠ 0 and the two roots (x<sub>1</sub> ≤ x<sub>2</sub>: the brackets go in increasing order of their roots)"
+          ],
+          [
+            "x",
+            "the variable; the slider gives it one value at a time"
+          ],
+          [
+            "x − x<sub>1</sub>, x − x<sub>2</sub>",
+            "the two factors: their value depends on x"
+          ],
+          [
+            "p(x)",
+            "a times the product of the two factors"
+          ]
+        ],
+        "signs": "Signs:",
+        "zeroProduct": "A product is 0 if and only if one of its factors is 0."
+      },
+      "steps": [
+        {
+          "title": "x − x₁: how far x is from x₁",
+          "text": "<p>The top plot is the first factor, y = <i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>1</sub></span>: a straight line that crosses the x axis at x<sub>1</sub>. The pink arrow on its x axis, from x<sub>1</sub> to <i class=\"pl-var\">x</i>, is <i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>1</sub></span>: how far <i class=\"pl-var\">x</i> is from <span class=\"pl-num\"><i>x</i><sub>1</sub></span>, positive on the right of <span class=\"pl-num\"><i>x</i><sub>1</sub></span>, negative on its left.</p><p>Move <i class=\"pl-var\">x</i> (slider, or drag the dot on any x axis). The second plot is the same for <i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>2</sub></span>, and the bottom plot is p(<i class=\"pl-var\">x</i>) = <span class=\"pl-num\"><i>a</i></span> · (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>1</sub></span>) · (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>2</sub></span>): <span class=\"pl-num\"><i>a</i></span> times the product of the two factors.</p>",
+          "goal": "Move x until x − x<sub>1</sub> = 0.",
+          "check": {
+            "d1": 0
+          },
+          "success": "x − x<sub>1</sub> = 0 exactly when x = x<sub>1</sub>: there the line crosses the x axis."
+        },
+        {
+          "title": "Zero times anything is zero",
+          "text": "<p>At <i class=\"pl-var\">x</i> = <span class=\"pl-num\"><i>x</i><sub>1</sub></span>, the first factor is 0, so p(<span class=\"pl-num\"><i>x</i><sub>1</sub></span>) = <span class=\"pl-num\"><i>a</i></span> · 0 · (<span class=\"pl-num\"><i>x</i><sub>1</sub></span> − <span class=\"pl-num\"><i>x</i><sub>2</sub></span>) = 0, <b>whatever the other numbers</b>: the curve of p cuts the x axis at <span class=\"pl-num\"><i>x</i><sub>1</sub></span>. That is why <span class=\"pl-num\"><i>x</i><sub>1</sub></span> is a <b>root</b>: the factor (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>1</sub></span>) is 0 there.</p><p>A product is 0 if and only if one of its factors is 0, so p has no other roots than <span class=\"pl-num\"><i>x</i><sub>1</sub></span> and <span class=\"pl-num\"><i>x</i><sub>2</sub></span>.</p>",
+          "goal": "Find the other value of x where p(x) = 0.",
+          "check": {
+            "d2": 0
+          },
+          "success": "At x = x<sub>2</sub> it is the second factor that is 0: p(x<sub>2</sub>) = 0."
+        },
+        {
+          "title": "The sign of p",
+          "text": "<p>The signs of the two factors (arrow to the right: +, to the left: −) give the sign of p (row “signs” in the formulas): on the left of both roots, (−) · (−) = (+); between them, (+) · (−) = (−); on the right, (+) · (+) = (+). With <span class=\"pl-num\"><i>a</i></span> &lt; 0, every sign of p changes.</p>",
+          "goal": "Put x where p(x) &lt; 0.",
+          "check": {
+            "p": [
+              null,
+              -1e-09
+            ]
+          },
+          "success": "Between the roots, one factor is positive and the other negative (with a &gt; 0): p(x) &lt; 0."
+        },
+        {
+          "title": "a does not move the roots",
+          "text": "<p><span class=\"pl-num\"><i>a</i></span> multiplies the product: it stretches the curve or turns it upside down, but a · 0 is still 0. The roots stay at <span class=\"pl-num\"><i>x</i><sub>1</sub></span> and <span class=\"pl-num\"><i>x</i><sub>2</sub></span>.</p>",
+          "goal": "Set a = −1.",
+          "check": {
+            "a": -1
+          },
+          "success": "The curve is upside down, the roots have not moved."
+        },
+        {
+          "title": "From the roots to the factors",
+          "text": "<p>The reverse is true too: if p(r) = 0 for a number r, then (<i class=\"pl-var\">x</i> − r) is a factor of p. So, to factorise a polynomial, look for its roots: each root r gives a factor (<i class=\"pl-var\">x</i> − r).</p>"
+        }
+      ]
+    }
+  }
+}

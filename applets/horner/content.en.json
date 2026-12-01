@@ -1,0 +1,102 @@
+{
+  "title": "Dividing by (x − r): Horner's scheme",
+  "topic": "polynomials",
+  "scenes": {
+    "horner": {
+      "tab": "Dividing by (x − r): Horner's scheme",
+      "ariaLabel": "The curve of a polynomial p of degree 3, a trial value r on the x axis and the remainder R = p(r) as a bar",
+      "labels": {
+        "defs": [
+          [
+            "p(x)",
+            "a polynomial of degree 3: its coefficients a<sub>3</sub>, a<sub>2</sub>, a<sub>1</sub>, a<sub>0</sub> are numbers (blue)"
+          ],
+          [
+            "r",
+            "the trial value: a number we divide by (x − r) with"
+          ],
+          [
+            "q(x)",
+            "the quotient, degree 2: coefficients q<sub>2</sub>, q<sub>1</sub>, q<sub>0</sub>"
+          ],
+          [
+            "R",
+            "the remainder, a number: R = p(r)"
+          ]
+        ],
+        "shifted": "Show (x − r) · q(x)",
+        "isRoot": "r = {r} is a root: (x − r) is a factor",
+        "notRoot": "r = {r} is not a root",
+        "irreducible": "q(x) has no real root (Δ = {D} &lt; 0): p = (x − r) · q(x) over the real numbers"
+      },
+      "steps": [
+        {
+          "title": "The remainder is p(r)",
+          "setup": {
+            "id": "half",
+            "r": 1
+          },
+          "text": "<p>Dividing p by (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>) gives a quotient q and a remainder <span class=\"pl-num\"><i>R</i></span> (a number): p(<i class=\"pl-var\">x</i>) = (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>) · q(<i class=\"pl-var\">x</i>) + <span class=\"pl-num\"><i>R</i></span>. Put <i class=\"pl-var\">x</i> = <span class=\"pl-num\"><i>r</i></span>: the factor (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>) is 0, so p(<span class=\"pl-num\"><i>r</i></span>) = 0 · q(<span class=\"pl-num\"><i>r</i></span>) + <span class=\"pl-num\"><i>R</i></span> = <span class=\"pl-num\"><i>R</i></span>.</p><p>The remainder <b>is</b> the value of p at <span class=\"pl-num\"><i>r</i></span>: on the drawing, the height of the curve at <span class=\"pl-num\"><i>r</i></span> (the blue bar). So <span class=\"pl-num\"><i>r</i></span> is a root exactly when the division leaves nothing: <span class=\"pl-num\"><i>R</i></span> = 0, and then (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>) is a factor of p. This is the <b>factor theorem</b>.</p><p>Move <span class=\"pl-num\"><i>r</i></span> (slider, or drag the pink dot on the x axis).</p>",
+          "goal": "Find a value of r with R = 0.",
+          "check": {
+            "R": 0
+          },
+          "success": "R = p(r) = 0: r is a root and (x − r) is a factor of p."
+        },
+        {
+          "title": "Horner's scheme",
+          "setup": {
+            "id": "half",
+            "r": 3
+          },
+          "text": "<p>The table under the drawing divides p by (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>) without writing any <i class=\"pl-var\">x</i>:</p><ol><li>first row: the coefficients of p, from the highest power down;</li><li>bring the first coefficient down to the third row;</li><li>multiply it by <span class=\"pl-num\"><i>r</i></span> (ring of <span class=\"pl-num\"><i>r</i></span>) and write the product under the next coefficient;</li><li>add: the sum goes on the third row; then multiply it by <span class=\"pl-num\"><i>r</i></span> again, and so on.</li></ol><p>The third row gives the coefficients of q (one degree less than p), and the last sum is the remainder <span class=\"pl-num\"><i>R</i></span>. Labels: Names shows what each cell is.</p>",
+          "goal": "Set r = −2 and read R = 0 in the last cell.",
+          "check": {
+            "r": -2,
+            "R": 0
+          },
+          "success": "r = −2 is a root: p(x) = (x + 2) · q(x)."
+        },
+        {
+          "title": "(x − r) · q(x): p moved down by R",
+          "setup": {
+            "id": "mixed",
+            "r": 0
+          },
+          "text": "<p>The pink dashed curve is (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>) · q(<i class=\"pl-var\">x</i>) = p(<i class=\"pl-var\">x</i>) − <span class=\"pl-num\"><i>R</i></span>: the curve of p moved down by <span class=\"pl-num\"><i>R</i></span>. It always goes through (<span class=\"pl-num\"><i>r</i></span> ; 0), because it has the factor (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>).</p><p>When <span class=\"pl-num\"><i>R</i></span> = 0 the two curves are one: p itself has the factor (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>).</p>",
+          "goal": "Make the two curves one.",
+          "check": {
+            "R": 0
+          },
+          "success": "R = 0: p(x) = (x − r) · q(x)."
+        },
+        {
+          "title": "Factorise completely",
+          "setup": {
+            "id": "third",
+            "r": 0
+          },
+          "text": "<p>Once one root <span class=\"pl-num\"><i>r</i></span> is found, q has degree 2: its roots come from Δ (part 1 of this page shows a · (x − x<sub>1</sub>) · (x − x<sub>2</sub>)). The last row writes p as a product of three factors of degree 1.</p>",
+          "goal": "Find a root of 3x³ − 4x² − 5x + 2 with the slider.",
+          "check": {
+            "R": 0
+          },
+          "success": "With one root found, Δ gives the two others; one of them is $1/3$, which the slider cannot reach (part 4 finds it)."
+        },
+        {
+          "title": "When q has no real root",
+          "setup": {
+            "id": "complex",
+            "r": 0
+          },
+          "text": "<p>x³ + x² + x + 1 has the root −1. The quotient is q(<i class=\"pl-var\">x</i>) = <i class=\"pl-var\">x</i>² + 1: Δ &lt; 0, no real root. Over the real numbers, p(<i class=\"pl-var\">x</i>) = (<i class=\"pl-var\">x</i> + 1) · (<i class=\"pl-var\">x</i>² + 1) is factorised as far as it goes (part 5: complex roots).</p>",
+          "goal": "Find the root.",
+          "check": {
+            "R": 0
+          },
+          "success": "p(x) = (x + 1) · (x² + 1)."
+        }
+      ]
+    }
+  }
+}

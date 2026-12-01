@@ -1,0 +1,102 @@
+{
+  "title": "Le pendule",
+  "topic": "energy",
+  "scenes": {
+    "pendulum": {
+      "tab": "Le pendule",
+      "ariaLabel": "Un pendule : une masse au bout d'un fil.",
+      "labels": {
+        "sliders": {
+          "m": "Masse m",
+          "L": "Longueur du fil L",
+          "theta0": "Angle de départ θ₀",
+          "f": "Frottement de l'air f",
+          "yRef": "Niveau zéro y₀"
+        },
+        "ground": "point le plus bas",
+        "defs": [
+          [
+            "L ; θ_0",
+            "longueur du fil ; angle de départ, mesuré depuis la verticale"
+          ],
+          [
+            "f",
+            "force de frottement de l'air, toujours contre le mouvement"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Le pendule",
+          "text": "<p>On lâche la masse sans vitesse depuis l'angle {angle:θ₀}. La hauteur h est mesurée depuis le point le plus bas (h = 0).</p><p>En descendant, la masse perd de la hauteur et gagne de la vitesse : {weight:U_G} devient {velocity:K}. Pas de ressort : U_D = 0.</p>",
+          "goal": "Fais avancer B jusqu'au point le plus bas : U_G devient K.",
+          "success": "En bas, h = 0 : toute l'énergie est cinétique, v est la plus grande.",
+          "check": {
+            "hB": [
+              null,
+              0.01
+            ]
+          },
+          "setup": {}
+        },
+        {
+          "title": "De l'autre côté",
+          "text": "<p>Sans frottement, l'énergie totale ne change pas : la masse remonte de l'autre côté exactement à la même hauteur.</p>",
+          "goal": "Amène B au point le plus haut de l'autre côté.",
+          "success": "h_B = h_A : la vitesse est nulle, {velocity:K} est redevenue {weight:U_G}.",
+          "check": {
+            "absVB": [
+              null,
+              0.15
+            ],
+            "tB": [
+              0.5,
+              null
+            ],
+            "f": 0
+          },
+          "setup": {}
+        },
+        {
+          "title": "Avec le frottement de l'air",
+          "text": "<p>L'air freine la masse : une force {bending:vec(F_frott)} toujours contre le mouvement. Son travail est négatif : W = −f · d, où d est la longueur de l'arc parcouru.</p>",
+          "goal": "Amène B au point le plus haut de l'autre côté : la masse remonte moins haut.",
+          "success": "La hauteur perdue est l'énergie retirée par le frottement : m · g · (h_A − h_B) = f · d.",
+          "check": {
+            "absVB": [
+              null,
+              0.15
+            ],
+            "tB": [
+              0.5,
+              null
+            ],
+            "WfAB": [
+              null,
+              -0.1
+            ]
+          },
+          "setup": {
+            "params": {
+              "f": 0.3
+            }
+          }
+        },
+        {
+          "title": "Exercice",
+          "text": "<p>On lâche la masse à l'horizontale (θ₀ = 90 [°]) : h_A = L. Au point le plus bas, ½ · m · v_B² = m · g · L, donc v_B = √(2 · g · L).</p>",
+          "goal": "Mets θ₀ = 90 [°], amène B au point le plus bas et compare v_B avec √(2 · g · L).",
+          "success": "v_B = √(2 · g · L) : la vitesse ne dépend pas de la masse.",
+          "check": {
+            "theta0": 90,
+            "hB": [
+              null,
+              0.01
+            ]
+          },
+          "setup": {}
+        }
+      ]
+    }
+  }
+}

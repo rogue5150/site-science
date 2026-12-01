@@ -1,0 +1,165 @@
+{
+  "title": "The track",
+  "topic": "energy",
+  "scenes": {
+    "track": {
+      "tab": "The track",
+      "ariaLabel": "A cart on a track: a ramp, a motor zone, a rough zone and a spring.",
+      "labels": {
+        "sliders": {
+          "m": "Mass m",
+          "hTop": "Starting height h₀",
+          "v0": "Starting speed v₀",
+          "F": "Motor F",
+          "mu": "Friction μ",
+          "k": "Spring stiffness k",
+          "yRef": "Zero level y₀"
+        },
+        "ground": "ground",
+        "motorZone": "motor zone",
+        "roughZone": "rough zone",
+        "defs": [
+          [
+            "h_0 ; v_0",
+            "height and speed of the cart at the start (t = 0)"
+          ],
+          [
+            "μ",
+            "friction coefficient of the rough zone [ø]: f = μ · m · g"
+          ],
+          [
+            "d_{mot}",
+            "distance travelled in the motor zone between A and B"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Energy changes form",
+          "text": "<p>The cart starts at the top of the ramp. {pivot:A} and {pivot:B} are two instants of its motion: the dashed cart is at {pivot:A}, the solid one at {pivot:B}.</p><p>The <b>cascade</b> under the drawing shows the equation: on the left the energy at A, on the right the energy at B. With no motor and no friction, the two green boxes have <b>the same height</b>: energy only changes form.</p>",
+          "goal": "Move B forward (▶ Play or the slider) to the bottom of the ramp: U_G becomes K.",
+          "success": "At the bottom, the height is lower: {weight:U_G} has become {velocity:K}. The total {total:E} has not changed.",
+          "check": {
+            "hB": [
+              null,
+              0.51
+            ],
+            "kShareB": [
+              0.7,
+              null
+            ]
+          },
+          "setup": {}
+        },
+        {
+          "title": "The spring",
+          "text": "<p>The cart reaches the spring and compresses it: it slows down, then stops for an instant. Its kinetic energy {velocity:K} becomes elastic energy {spring:U_D} = ½ · k · x².</p><p>The spring then gives it back: the cart goes back.</p>",
+          "goal": "Bring B to the moment the spring is most compressed: K becomes U_D.",
+          "success": "The cart has stopped (K = 0): all its energy of motion is in the spring.",
+          "check": {
+            "udShareB": [
+              0.75,
+              null
+            ]
+          },
+          "setup": {
+            "tB": 2
+          }
+        },
+        {
+          "title": "A and B anywhere",
+          "text": "<p>A is not necessarily the start: put {pivot:A} and {pivot:B} where you like, with the sliders “Instant A” and “Instant B” or by dragging the carts on the drawing.</p><p>Whatever A and B, the equation holds.</p>",
+          "goal": "Put A at the bottom of the ramp (not at the start), then B anywhere.",
+          "success": "E_A = E_B: with no motor and no friction, the total energy is the same at every instant.",
+          "check": {
+            "hA": [
+              null,
+              0.51
+            ],
+            "tA": [
+              0.5,
+              null
+            ]
+          },
+          "setup": {
+            "tB": 3
+          }
+        },
+        {
+          "title": "Friction",
+          "text": "<p>In the rough zone, a friction force {bending:vec(F_frott)} opposes the motion. Its work is <b>negative</b>: W = −f · d, with f = μ · m · g and d the distance travelled in the zone.</p><p>In the cascade, it is the {bending:orange} block going down: an <b>energy loss</b> (turned into heat).</p>",
+          "goal": "Put A before the rough zone and B after it: look at the orange block.",
+          "success": "E_B = E_A + W_frott: friction has taken energy from the cart.",
+          "check": {
+            "WfAB": [
+              null,
+              -5
+            ]
+          },
+          "setup": {
+            "params": {
+              "mu": 0.3
+            },
+            "tB": 1.5
+          }
+        },
+        {
+          "title": "The motor",
+          "text": "<p>In the motor zone, a force {force:vec(F_mot)} pushes the cart along its motion. Its work is <b>positive</b>: W = F · d.</p><p>In the cascade, it is the {force:green} block going up: an <b>energy gain</b>.</p>",
+          "goal": "Put A before the motor zone and B after it: look at the green block.",
+          "success": "E_B = E_A + W_mot: the motor has given energy to the cart.",
+          "check": {
+            "WmAB": [
+              30,
+              null
+            ]
+          },
+          "setup": {
+            "params": {
+              "F": 60
+            },
+            "tB": 1.5
+          }
+        },
+        {
+          "title": "Exercise",
+          "text": "<p>The cart starts from h₀ = 1.5 [m] with no speed. The rough zone is 2.5 [m] long.</p><p>All the energy gained on the way down (m · g · (h₀ − 0.5)) must be taken away by friction (μ · m · g · d) before the spring.</p>",
+          "goal": "Set μ so that the cart stops in the rough zone without ever touching the spring.",
+          "success": "μ · d ≥ h₀ − 0.5: with d = 2.5 [m], μ ≥ 0.4 is needed. The mass does not matter!",
+          "check": {
+            "maxC": [
+              null,
+              0
+            ]
+          },
+          "setup": {
+            "params": {
+              "hTop": 1.5,
+              "mu": 0.1
+            },
+            "tB": "end"
+          }
+        },
+        {
+          "title": "The zero level",
+          "text": "<p>The level h = 0 of the potential energy is a <b>choice</b>: it can be put anywhere (slider “Zero level y₀”). Below this level, h is negative and so is {weight:U_G}: its bar goes under the 0 of the cascade.</p><p>The values of {weight:U_G} change, but not their <b>differences</b>: U_GB − U_GA stays the same, and the equation still holds.</p>",
+          "goal": "Raise the zero level to y₀ = 2 [m] or more, and bring B to the bottom of the ramp: U_GB becomes negative.",
+          "success": "U_G < 0 below the zero level, but E_B − E_A has not changed: only what changes between A and B matters.",
+          "check": {
+            "yRef": [
+              2,
+              null
+            ],
+            "hB": [
+              null,
+              -0.01
+            ]
+          },
+          "setup": {
+            "tB": 2
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "title": "La poutre : fibres et sections",
+  "topic": "fibres",
+  "scenes": {
+    "fibres": {
+      "tab": "La poutre : fibres et sections",
+      "ariaLabel": "Une poutre vue en 3D, de profil et en section, avec ses fibres colorées selon leur allongement.",
+      "labels": {
+        "shape": "Section",
+        "shapes": {
+          "I": "I (IPE)",
+          "H": "H (HEB)",
+          "U": "U (UPN)",
+          "C": "C (à lèvres)",
+          "L": "L (cornière égale)",
+          "Lu": "L (cornière inégale)",
+          "T": "T",
+          "square": "Carré plein",
+          "squareHollow": "Carré creux (tube)",
+          "rect": "Rectangle plein",
+          "rectHollow": "Rectangle creux (tube)",
+          "round": "Rond plein",
+          "roundHollow": "Rond creux (tube)"
+        },
+        "sliders": {
+          "N": "Effort normal",
+          "V": "Effort tranchant",
+          "M": "Moment fléchissant",
+          "Vz": "Effort tranchant V_z",
+          "My": "Moment fléchissant M_y",
+          "T": "Moment de torsion M_x"
+        },
+        "zero": "Tout remettre à zéro",
+        "warp": "Sections sous V",
+        "warpPlane": "Planes (modèle)",
+        "warpReal": "Réelles",
+        "slices": "Tranches",
+        "on": "Affichées",
+        "off": "Masquées",
+        "view3d": "Vue 3D",
+        "viewProfile": "Vue de profil",
+        "viewSection": "Section droite",
+        "neutralFibre": "fibre neutre",
+        "neutralAxis": "axe neutre",
+        "noNeutral": "pas d'axe neutre dans la section",
+        "notRight": "γ (glissement)",
+        "defs": {
+          "fibre": [
+            "fibre",
+            "un filament de matière parallèle à l'axe de la poutre (on imagine la poutre comme un faisceau de fibres)"
+          ],
+          "section": [
+            "section droite",
+            "une coupe de la poutre perpendiculaire aux fibres"
+          ],
+          "axis": [
+            "axe fort, axe faible",
+            "la même section peut être posée de deux façons : fléchie selon son axe fort, elle résiste le mieux à la flexion ; selon son axe faible, elle se courbe beaucoup plus facilement"
+          ],
+          "G": [
+            "G",
+            "le centre de gravité de la section droite ; la ligne qui relie les G de toutes les sections est la ligne moyenne"
+          ],
+          "neutral": [
+            "fibre neutre",
+            "une fibre qui ne s'allonge pas et ne raccourcit pas ; dans la section, ces fibres forment l'axe neutre"
+          ],
+          "eps": [
+            "ε",
+            "l'allongement relatif d'une fibre : {tension:rouge} = elle s'allonge, {compression:bleu} = elle raccourcit, gris = elle garde sa longueur ; plus la couleur est vive, plus la déformation est forte"
+          ],
+          "gamma": [
+            "γ",
+            "le glissement : la variation de l'angle droit entre une section et les fibres"
+          ],
+          "NVM": [
+            "N, V, M",
+            "effort normal, effort tranchant, moment fléchissant, appliqués sur les deux faces du tronçon (ici seulement leur sens compte, pas leur valeur)"
+          ],
+          "NVM3d": [
+            "V_z, M_y, M_x",
+            "les efforts hors du plan du dessin : effort tranchant selon z, moment fléchissant autour de y, moment de torsion autour de x (positifs selon les axes sur la face de droite)"
+          ],
+          "k": [
+            "k",
+            "l'amplification du dessin (la déformation réelle est invisible à l'œil, elle est exagérée)"
+          ],
+          "sigma": [
+            "σ",
+            "la contrainte normale : une petite force par unité de surface, perpendiculaire à la section, sur chaque petit morceau ΔA (traction : elle tire sur la face ; compression : elle pousse)"
+          ],
+          "tau": [
+            "τ",
+            "la contrainte de cisaillement (tangentielle) : une petite force par unité de surface, dans le plan de la section"
+          ],
+          "sigmaMax": [
+            "σ_max",
+            "la plus grande σ de la section, sur la fibre la plus éloignée de l’axe neutre"
+          ],
+          "TC": [
+            "T, C",
+            "les résultantes des contraintes : T = somme des σ · ΔA qui tirent (traction), C = somme de celles qui poussent (compression)"
+          ],
+          "d": [
+            "d",
+            "le bras de levier interne : la distance entre les lignes d’action de T et de C"
+          ]
+        },
+        "obs": {
+          "none": "Aucun effort : aucune fibre ne se déforme.",
+          "tension": "Toutes les fibres s'allongent <b>de la même quantité</b> ({tension:extension}). Pas de fibre neutre.",
+          "compression": "Toutes les fibres raccourcissent <b>de la même quantité</b> ({compression:compression}). Pas de fibre neutre.",
+          "bendingPos": "Les fibres du haut raccourcissent ({compression:compression}), celles du bas s'allongent ({tension:extension}). L'allongement varie <b>linéairement</b> avec la hauteur.",
+          "bendingNeg": "Les fibres du haut s'allongent ({tension:extension}), celles du bas raccourcissent ({compression:compression}). L'allongement varie <b>linéairement</b> avec la hauteur.",
+          "neutralCentre": "Entre les deux, la <b>fibre neutre</b> garde sa longueur : l'axe neutre passe par G, ici au milieu de la hauteur.",
+          "neutralOffCentre": "Entre les deux, la <b>fibre neutre</b> garde sa longueur : l'axe neutre passe par G, qui n'est <b>pas</b> au milieu de la hauteur pour cette section.",
+          "neutralMoved": "Avec N en plus de M, la fibre neutre se déplace : elle ne passe plus par G.",
+          "neutralOut": "Avec N en plus de M, la fibre neutre est sortie de la section : toutes les fibres s'allongent, ou toutes raccourcissent.",
+          "shear": "Effort tranchant : les fibres <b>ne changent pas de longueur</b>, elles glissent les unes sur les autres (comme les feuilles d'un paquet de cartes).",
+          "warpPlane": "Modèle simple : les sections restent planes, mais ne sont plus perpendiculaires aux fibres (angle γ).",
+          "warpReal": "En réalité, les sections se gauchissent légèrement (en S) : le glissement est maximal au niveau de G et nul en haut et en bas.",
+          "bernoulli": "<b>Les sections droites restent droites</b> : planes et perpendiculaires aux fibres déformées (hypothèse de Bernoulli et Navier).",
+          "bernoulliV": "Sous V, l'hypothèse « les sections restent planes » n'est qu'une approximation (excellente pour une poutre longue et fine).",
+          "angleL": "Remarque : pour une cornière en L, l'axe neutre est en réalité incliné (flexion déviée) ; il est dessiné horizontal ici pour simplifier.",
+          "weakAxis": "Axe faible : la même section, tournée de 90°, se courbe beaucoup plus et ses fibres s'allongent davantage, car sa matière est plus proche de l'axe neutre.",
+          "bendingY": "M_y : flexion dans le plan horizontal (x, z) : les fibres d'un côté s'allongent, celles de l'autre côté raccourcissent ; l'axe neutre est vertical.",
+          "bendingInclined": "M_y et M ensemble : la flexion est <b>déviée</b>, l'axe neutre est incliné dans la section.",
+          "shearZ": "V_z : comme V, mais dans l'autre direction : les sections glissent latéralement, les fibres gardent leur longueur.",
+          "torsion": "Torsion M_x : les sections tournent les unes par rapport aux autres autour de l'axe x, les fibres s'enroulent en hélice sans changer de longueur. Pour une section non circulaire, les sections se gauchissent en réalité (non dessiné).",
+          "torsionRound": "Torsion M_x : les sections tournent les unes par rapport aux autres autour de l'axe x, les fibres s'enroulent en hélice sans changer de longueur. Pour une section ronde, les sections restent planes.",
+          "sigmaN": "Contraintes : sous {normal:N} seul, toutes les petites forces σ · ΔA sont égales et perpendiculaires à la section ; additionnées sur toute la section, elles redonnent N : σ = N / A.",
+          "sigmaM": "Contraintes : sous {bending:M}, σ varie linéairement avec la hauteur : nulle sur l’axe neutre, la plus grande sur les fibres les plus éloignées ; d’un côté elle tire, de l’autre elle pousse. Additionnées, ces petites forces ne donnent aucune force, mais un moment : M.",
+          "tauMean": "Contraintes : τ moyen = V / A, le même partout (simplification). Additionnées sur toute la section, les petites forces τ · ΔA redonnent V.",
+          "tauReal": "Contraintes : τ réel est nul en haut et en bas de la section et le plus grand au niveau de G ; dans un I, presque tout passe par l’âme. Additionnées, les petites forces τ · ΔA redonnent toujours V.",
+          "tauM": "Remarque : un morceau soumis à {shear:V} seul n’est pas en équilibre sans moment ; en réalité M change le long du morceau (de V · ℓ sur une longueur ℓ). On ne montre ici que les τ.",
+          "sigmaEps": "σ = E · ε : dans la section, le diagramme de σ a la même forme que celui de ε (le même matériau partout).",
+          "resM": "Résultantes : les σ qui tirent s’additionnent en {tension:vec(T)}, celles qui poussent en {compression:vec(C)}. Sous M seul, T = C : ces deux forces opposées, distantes de d, forment un couple, M = T · d. Plus d est grand (de la matière loin de l’axe neutre, comme dans un I), plus T et C sont petites pour le même M.",
+          "resN": "Résultantes : les σ qui tirent s’additionnent en {tension:vec(T)}, celles qui poussent en {compression:vec(C)}. Ensemble, elles redonnent N (T − C = N) et, par rapport à G, le moment M."
+        },
+        "axis": "Flexion selon",
+        "axisStrong": "Axe fort",
+        "axisWeak": "Axe faible",
+        "amp": "Amplification du dessin",
+        "show3d": "Efforts hors du plan (3D)",
+        "yAxis": "Axe y",
+        "yUp": "Vers le haut",
+        "yDown": "Vers le bas",
+        "group2d": "Efforts dans le plan (N, V, M)",
+        "show3dOn": "Afficher les efforts hors du plan",
+        "stresses": "Contraintes",
+        "stressOff": "Masquées",
+        "tau": "Cisaillement τ",
+        "tauMean": "Moyen",
+        "tauReal": "Réel",
+        "stressRight": "Face droite",
+        "stressBoth": "Deux faces",
+        "resultants": "Résultantes T, C"
+      },
+      "steps": [
+        {
+          "title": "Une poutre, c'est un faisceau de fibres",
+          "text": "<p>On imagine une poutre comme un <b>faisceau de fibres</b> : de longs filaments de matière, tous parallèles à l'axe de la poutre.</p><p>Une <b>section droite</b> est une coupe perpendiculaire aux fibres. Sa forme peut être en I, H, U, C, L, T, carrée ou ronde, pleine ou creuse : chaque point de la section est une fibre.</p><p>Trois vues : la vue 3D (fais-la tourner en glissant le doigt), la vue de profil et la section droite.</p>",
+          "goal": "Choisis la section en T.",
+          "check": {
+            "shape": "T"
+          },
+          "success": "Chaque point de la section est une fibre qui court tout le long de la poutre.",
+          "setup": {}
+        },
+        {
+          "title": "Effort normal : traction",
+          "text": "<p>Un effort normal {normal:N} tire (ou pousse) sur les sections, le long des fibres.</p><p>Couleurs : une fibre qui s'allonge est {tension:orange} et plus fine, une fibre qui raccourcit est {compression:bleue} et plus épaisse.</p>",
+          "goal": "Applique une traction : N > 0.",
+          "check": {
+            "N": [
+              0.3,
+              null
+            ]
+          },
+          "success": "Toutes les fibres s'allongent de la même façon : même couleur partout, et pas de fibre neutre.",
+          "setup": {}
+        },
+        {
+          "title": "Effort normal : compression",
+          "text": "<p>Si {normal:N} pousse sur les sections, c'est l'inverse : toutes les fibres raccourcissent.</p><p>Regarde les tranches : elles restent planes et perpendiculaires aux fibres, elles se rapprochent simplement.</p>",
+          "goal": "Applique une compression : N < 0.",
+          "check": {
+            "N": [
+              null,
+              -0.3
+            ]
+          },
+          "success": "Toutes les fibres raccourcissent de la même quantité.",
+          "setup": {}
+        },
+        {
+          "title": "Moment fléchissant",
+          "text": "<p>Un moment fléchissant {moment:M} fait <b>tourner</b> les sections l'une par rapport à l'autre : la poutre se courbe.</p><p>Les fibres d'un côté s'allongent, celles de l'autre côté raccourcissent. Les sections restent planes : elles tournent sans se tordre.</p>",
+          "goal": "Applique M > 0 (sans N).",
+          "check": {
+            "M": [
+              0.3,
+              null
+            ],
+            "absN": [
+              null,
+              0.01
+            ]
+          },
+          "success": "En haut les fibres raccourcissent, en bas elles s'allongent. Entre les deux, la fibre neutre garde sa longueur.",
+          "setup": {}
+        },
+        {
+          "title": "Où passe la fibre neutre ?",
+          "text": "<p>En flexion seule (M sans N), l'axe neutre passe toujours par le <b>centre de gravité G</b> de la section.</p><p>Pour une section symétrique (I, H, carré, rond), G est au milieu de la hauteur. Et pour une section qui n'est pas symétrique de haut en bas ?</p>",
+          "goal": "Choisis la section en T.",
+          "check": {
+            "shape": "T",
+            "absM": [
+              0.2,
+              null
+            ]
+          },
+          "success": "L'axe neutre passe par G, plus près de la semelle : il n'est pas au milieu de la hauteur.",
+          "setup": {
+            "M": 0.6
+          }
+        },
+        {
+          "title": "Axe fort, axe faible",
+          "text": "<p>Une même section peut être posée de deux façons. Un profilé en I, posé « debout », a beaucoup de matière loin de l'axe neutre : il résiste bien à la flexion (<b>axe fort</b>).</p><p>Couché, sa matière est proche de l'axe neutre : il plie beaucoup plus facilement (<b>axe faible</b>).</p>",
+          "goal": "Fais fléchir la section selon son axe faible.",
+          "check": {
+            "weak": true,
+            "absM": [
+              0.2,
+              null
+            ]
+          },
+          "success": "Pour le même moment M, la poutre se courbe beaucoup plus et ses fibres s'allongent davantage.",
+          "setup": {
+            "M": 0.6
+          }
+        },
+        {
+          "title": "N et M ensemble",
+          "text": "<p>Quand {normal:N} et {moment:M} agissent ensemble, leurs effets s'additionnent : N allonge (ou raccourcit) toutes les fibres de la même quantité, M ajoute son allongement linéaire.</p><p>La fibre neutre se déplace, et elle peut même sortir de la section.</p>",
+          "goal": "Ajoute N jusqu'à ce que la fibre neutre sorte de la section.",
+          "check": {
+            "neutralInside": false,
+            "absM": [
+              0.2,
+              null
+            ]
+          },
+          "success": "Il n'y a plus de fibre neutre dans la section : toutes les fibres sont allongées (ou toutes raccourcies).",
+          "setup": {
+            "M": 0.6
+          }
+        },
+        {
+          "title": "Effort tranchant",
+          "text": "<p>Un effort tranchant {force:V} fait <b>glisser</b> les sections l'une par rapport à l'autre, perpendiculairement aux fibres.</p><p>Les fibres ne s'allongent pas : elles glissent les unes sur les autres, comme les feuilles d'un paquet de cartes qu'on pousse de côté.</p>",
+          "goal": "Applique un effort tranchant V, sans N ni M.",
+          "check": {
+            "absV": [
+              0.3,
+              null
+            ],
+            "absN": [
+              null,
+              0.01
+            ],
+            "absM": [
+              null,
+              0.01
+            ]
+          },
+          "success": "Les fibres gardent leur longueur, mais l'angle droit entre les sections et les fibres change : c'est le glissement γ.",
+          "setup": {}
+        },
+        {
+          "title": "Les sections restent-elles droites ?",
+          "text": "<p>Sous {normal:N} et {moment:M}, les sections droites restent <b>planes et perpendiculaires</b> aux fibres : c'est l'hypothèse de Bernoulli et Navier, sur laquelle repose toute la théorie des poutres.</p><p>Sous {force:V}, ce n'est pas tout à fait vrai.</p>",
+          "goal": "Dans « Présentation », choisis « Sections sous V : Réelles ».",
+          "check": {
+            "warp": true
+          },
+          "success": "Les sections se gauchissent un peu en S : le glissement est maximal au niveau de G, nul en haut et en bas. Pour une poutre longue et fine, ce gauchissement est négligeable.",
+          "setup": {
+            "V": 0.8
+          }
+        },
+        {
+          "title": "Et en 3D ?",
+          "text": "<p>Jusqu'ici, tout se passait dans le plan du dessin. En réalité, une section peut subir six efforts : {normal:N}, deux efforts tranchants ({shear:V} et {shear:V_z}), deux moments fléchissants ({bending:M} et {bending:M_y}) et un moment de <b>torsion</b> {bending:M_x}.</p><p>Ouvre « Efforts hors du plan (3D) », coche la case et regarde la vue 3D.</p>",
+          "goal": "Applique un moment de torsion M_x.",
+          "check": {
+            "absT": [
+              0.3,
+              null
+            ]
+          },
+          "success": "Les sections tournent autour de l'axe x et les fibres s'enroulent en hélice : elles s'inclinent sans s'allonger.",
+          "setup": {}
+        }
+      ]
+    }
+  }
+}

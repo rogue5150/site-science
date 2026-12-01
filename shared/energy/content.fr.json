@@ -1,0 +1,74 @@
+{
+  "subtitle": "L'énergie change de forme ; les forces motrices en ajoutent, les frottements en retirent.",
+  "ui": {
+    "formulas": "Formules"
+  },
+  "common": {
+    "show": "Afficher",
+    "forces": "forces",
+    "heights": "cotes",
+    "cascade": "Cascade d'énergie",
+    "shown": "Affichée",
+    "hidden": "Cachée",
+    "legendVelocity": "vitesse",
+    "legendForce": "force",
+    "speed": "Vitesse de lecture",
+    "speeds": [
+      "Normal",
+      "Lent",
+      "Très lent"
+    ],
+    "play": "▶ Lecture",
+    "pause": "⏸ Pause",
+    "tA": "Instant A",
+    "tB": "Instant B",
+    "noSpring": "(pas de ressort)",
+    "noMotor": "(pas de moteur)",
+    "defs": [
+      [
+        "K",
+        "énergie cinétique (de mouvement) : ½ · m · v²"
+      ],
+      [
+        "U_G",
+        "énergie potentielle gravitationnelle (de hauteur) : m · g · h"
+      ],
+      [
+        "U_D",
+        "énergie potentielle de déformation (du ressort) : ½ · k · x²"
+      ],
+      [
+        "E",
+        "énergie totale : K + U_G + U_D (cadres verts)"
+      ],
+      [
+        "W_{AB}(vec(F_mot))",
+        "travail des forces motrices entre A et B (≥ 0, gain d'énergie) : F · d_{mot}"
+      ],
+      [
+        "W_{AB}(vec(F_frott))",
+        "travail des forces de frottement entre A et B (≤ 0, perte d'énergie) : −f · d"
+      ],
+      [
+        "m ; v ; h",
+        "masse ; vitesse ; hauteur au-dessus du niveau zéro : h = y − y_0 (négative en dessous)"
+      ],
+      [
+        "y ; y_0",
+        "hauteur mesurée depuis le sol (pendule : depuis le point le plus bas) ; hauteur du niveau zéro choisi pour U_G (ligne h = 0)"
+      ],
+      [
+        "k ; x",
+        "raideur du ressort ; compression du ressort"
+      ],
+      [
+        "d",
+        "distance parcourue (entre A et B) là où la force agit"
+      ],
+      [
+        ":",
+        "« a pour valeur » : un vecteur n'est jamais égal à un nombre, vec(v) : 3 [m/s]"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "title": "Stresses → N, V, M",
+  "topic": "fibres",
+  "scenes": {
+    "integrals": {
+      "tab": "Stresses → N, V, M",
+      "ariaLabel": "A face of the piece cut into small pieces; the small forces on them are added up into N, V or M",
+      "steps": [
+        {
+          "title": "One piece, its small force, then all of them",
+          "text": "<p>The stresses on a face are <b>small forces spread over it</b>. They are <b>everywhere</b> on the face. Cut it into small squares ΔA<sub>i</sub> (a checkerboard): on each one acts a small force σ<sub>i</sub> · ΔA<sub>i</sub>.</p><p><b>Adding all these small forces</b> gives the internal force: N = ∫ σ dA is just this sum, with infinitely thin pieces.</p>",
+          "goal": "Press ▶ and watch the pieces added one by one, up to the last.",
+          "check": {
+            "allAdded": true
+          },
+          "success": "The small forces, end to end, make N: here σ is the same everywhere, so N = σ · A.",
+          "setup": {
+            "sum": "N",
+            "N": 0.8,
+            "V": 0,
+            "M": 0,
+            "n": 8,
+            "k": 0,
+            "shape": "rect",
+            "view": "3d",
+            "end": "right"
+          }
+        },
+        {
+          "title": "Thinner pieces: Σ becomes ∫",
+          "text": "<p>With 4 rows of squares, the sum is only close to M: each square is counted as if all of it were at its centre.</p><p>The smaller the squares, the closer the sum gets to the integral.</p>",
+          "goal": "Take 32 rows.",
+          "check": {
+            "n": [
+              32,
+              null
+            ]
+          },
+          "success": "With 32 rows the sum is almost exactly M: the integral is the limit of the sum.",
+          "setup": {
+            "sum": "M",
+            "N": 0,
+            "V": 0,
+            "M": 0.8,
+            "n": 4,
+            "k": "all",
+            "shape": "rect"
+          }
+        },
+        {
+          "title": "Moments: the far pieces count most",
+          "text": "<p>Under M the top pushes and the bottom pulls: the small forces cancel (no N), but <b>they all turn the same way</b> about G, so their small moments add up to M.</p><p>Each piece counts by its force <b>and</b> its lever arm y<sub>i</sub>: the far pieces count twice.</p>",
+          "goal": "Choose the I section.",
+          "check": {
+            "shape": "I"
+          },
+          "success": "In an I, most of the material is far from G (the flanges): they give almost all of M. That is why an I resists bending so well.",
+          "setup": {
+            "sum": "M",
+            "N": 0,
+            "V": 0,
+            "M": 0.8,
+            "n": 8,
+            "k": "all",
+            "shape": "rect"
+          }
+        },
+        {
+          "title": "Shear: V = ∫ τ dA",
+          "text": "<p>τ acts <b>in the plane of the face</b>. Its small forces τ<sub>i</sub> · ΔA<sub>i</sub> all point the same way and add up to V.</p><p>In an I, τ is large in the thin web and small in the wide flanges.</p>",
+          "goal": "Turn the 3D view to look at the web and the flanges.",
+          "check": {
+            "view": "3d"
+          },
+          "success": "In 3D you see the area of each piece: the flanges are wide but carry little τ, the web carries most of V.",
+          "setup": {
+            "sum": "V",
+            "N": 0,
+            "V": 0.8,
+            "M": 0,
+            "n": 16,
+            "k": "all",
+            "shape": "I",
+            "tau": "real"
+          }
+        },
+        {
+          "title": "The other end of the piece",
+          "text": "<p>The left end is acted on by the other part of the beam: every small force is reversed.</p>",
+          "goal": "Show the left end.",
+          "check": {
+            "end": "left"
+          },
+          "success": "On the left end the small moments turn ↻: it is the same M > 0 (beam convention), seen from the other side.",
+          "setup": {
+            "sum": "M",
+            "N": 0,
+            "V": 0,
+            "M": 0.8,
+            "n": 8,
+            "k": "all",
+            "shape": "rect"
+          }
+        },
+        {
+          "title": "N and M together",
+          "text": "<p>Under N and M together, the small forces no longer cancel: they add up to N. Their small moments still add up to M.</p>",
+          "goal": "Show the sum of M.",
+          "check": {
+            "sum": "M"
+          },
+          "success": "The same small forces give both: their sum is N, the sum of their moments about G is M.",
+          "setup": {
+            "sum": "N",
+            "N": 0.4,
+            "V": 0,
+            "M": 0.8,
+            "n": 16,
+            "k": "all",
+            "shape": "rect"
+          }
+        }
+      ],
+      "labels": {
+        "view": "View",
+        "view2d": "2D",
+        "view3d": "3D",
+        "end": "End",
+        "endRight": "Right end",
+        "endLeft": "Left end",
+        "shape": "Section",
+        "sliders": {
+          "N": "Normal force N",
+          "V": "Shear force V",
+          "M": "Bending moment M"
+        },
+        "pieces": "Grid: rows n",
+        "added": "Squares added k",
+        "play": "▶ One by one",
+        "pause": "❚❚ Pause",
+        "all": "All",
+        "sumOf": "Sum of",
+        "sideView": "Side view",
+        "faceView": "The face, seen from outside",
+        "view3dTitle": "3D view",
+        "defs": {
+          "arrows": [
+            "Arrows",
+            "σ per area: the stress, a force per unit of area (it changes with N and with the size of the section); σ · ΔA per square: the small force on each square, what is added up (τ instead of σ for V)"
+          ],
+          "dA": [
+            "ΔA_i",
+            "one small square of the face (a cell of the grid, cut to the section), added row by row from the top"
+          ],
+          "sigma": [
+            "σ_i, τ_i",
+            "the stresses on that piece: σ perpendicular to the face (pull > 0), τ in its plane"
+          ],
+          "force": [
+            "σ_i · ΔA_i",
+            "the small force on the piece (the stress times its area)"
+          ],
+          "y": [
+            "y_i",
+            "the lever arm of the piece: its height above G (y up)"
+          ],
+          "sum": [
+            "Σ, ∫",
+            "Σ: the sum over the pieces; ∫: the same sum with infinitely thin pieces"
+          ],
+          "k": [
+            "n, k",
+            "n pieces in all; k of them added so far"
+          ],
+          "values": [
+            "values",
+            "N, V, M are intensities without unit (qualitative); the sums are in the same units"
+          ],
+          "AI": [
+            "A, I",
+            "the area of the section and its second moment of area (about z through G); σ = N / A, σ_max = M · y_max / I"
+          ],
+          "tau": [
+            "τ uniform / real",
+            "uniform (default): τ = V / A the same in every square; real: τ = V · S(y) / (I · b(y)), zero at the top and bottom, largest at G (in an I, almost all in the web)"
+          ]
+        },
+        "obs": {
+          "N": "Every small force σ<sub>i</sub> · ΔA<sub>i</sub> is a part of N: added end to end, they make {normal:vec(N)}.",
+          "V": "The small forces τ<sub>i</sub> · ΔA<sub>i</sub> all point the same way: added, they make {shear:vec(V)}. The pieces near G carry most of it.",
+          "M": "Each piece gives a small moment −y<sub>i</sub> · σ<sub>i</sub> · ΔA<sub>i</sub> about G: above and below G they have the same sign, so they add up to {bending:vec(M)}.",
+          "partial": "Only the first k pieces are added: the sum is not finished yet.",
+          "finer": "With more, thinner pieces, the sum gets closer to the integral.",
+          "combined": "Under N and M, the small forces add up to N (not 0), and their moments still to M.",
+          "left": "On the left end every small force is reversed (the other part of the beam acts on it): the sum is the same N, V of the beam convention.",
+          "leftM": "On the left end the small moments turn ↻: it is the same M > 0 (beam convention).",
+          "scale": "The arrows keep the same scale: double N and σ doubles; make the section bigger and σ = N / A gets smaller (the same N spread over more area)."
+        },
+        "shapes": {
+          "I": "I (IPE)",
+          "H": "H (HEB)",
+          "U": "U (channel)",
+          "C": "C (lipped)",
+          "L": "L (equal angle)",
+          "Lu": "L (unequal angle)",
+          "T": "T",
+          "square": "Solid square",
+          "squareHollow": "Hollow square (tube)",
+          "rect": "Solid rectangle",
+          "rectHollow": "Hollow rectangle (tube)",
+          "round": "Solid round",
+          "roundHollow": "Hollow round (tube)"
+        },
+        "arrows": "Arrows",
+        "arrowsStress": "σ per area",
+        "arrowsForce": "σ · ΔA per square",
+        "size": "Section size",
+        "tau": "Shear τ",
+        "tauMean": "Uniform",
+        "tauReal": "Real",
+        "legend": {
+          "tension": "σ > 0: pulls (tension)",
+          "compression": "σ < 0: pushes (compression)",
+          "shear": "τ: in the plane of the face"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "title": "Area between two curves",
+  "topic": "integration",
+  "scenes": {
+    "between": {
+      "tab": "Area between two curves",
+      "ariaLabel": "Two curves f and g, the region between them from a to b, and thin strips that approach it",
+      "steps": [
+        {
+          "title": "The signed integral between two curves",
+          "text": "<p>Between two curves {func:f} and {func2:g}, cut [a, b] into thin strips of width {dx:Δx}. The height of a strip is f(x<sub>i</sub>) − g(x<sub>i</sub>), so its area counts <b>+</b> where f is above g and <b>−</b> where g is above f.</p><p>Adding them up gives the <b>signed integral</b> I = ∫<sub>a</sub><sup>b</sup> (f(x) − g(x)) dx = ∫ f dx − ∫ g dx.</p>",
+          "goal": "Move b beyond 4, where the curves cross, and watch I: the part where g is above f is taken away.",
+          "check": {
+            "b": [
+              4.5,
+              null
+            ]
+          },
+          "success": "Past the crossing x<sub>1</sub>, the strips count negative: I gets smaller although the region between the curves grows.",
+          "setup": {
+            "f": "dome",
+            "g": "square",
+            "a": 0,
+            "b": 4,
+            "dx": 0.5,
+            "mode": "signed"
+          }
+        },
+        {
+          "title": "The area: always top − bottom",
+          "text": "<p>An <b>area</b> is never negative. It is A = ∫<sub>a</sub><sup>b</sup> |f(x) − g(x)| dx. In practice: find where the curves cross (x<sub>1</sub>, x<sub>2</sub>…), and on each piece integrate <b>(top − bottom) dx</b>, which is always positive. Then add the pieces.</p>",
+          "goal": "Choose “Area” in the Calculation menu (top of the Formulas box).",
+          "check": {
+            "mode": "area"
+          },
+          "success": "On each piece the top curve minus the bottom one: A = A<sub>+</sub> + A<sub>−</sub>, while I = A<sub>+</sub> − A<sub>−</sub>.",
+          "setup": {
+            "f": "dome",
+            "g": "square",
+            "a": 0,
+            "b": 6,
+            "dx": 0.5,
+            "mode": "signed"
+          }
+        },
+        {
+          "title": "Sine and cosine",
+          "text": "<p>2 · sin(x) and 2 · cos(x) cross several times. The signed integral can be zero although there is a lot of area between them.</p>",
+          "goal": "Move a and b so that I = 0 (within 0.05) with an area A of at least 2.",
+          "check": {
+            "absI": [
+              null,
+              0.05
+            ],
+            "A": [
+              2,
+              null
+            ]
+          },
+          "success": "I = 0: the parts where f is on top and those where g is on top cancel exactly. The area A, piece by piece, does not.",
+          "setup": {
+            "f": "sine",
+            "g": "cosine",
+            "a": 0,
+            "b": 3,
+            "dx": 0.25,
+            "mode": "signed"
+          }
+        },
+        {
+          "title": "Two curves of your own",
+          "text": "<p>Both curves are free: drag their 4 points (blue for f, pink for g) and watch where they cross.</p>",
+          "goal": "Drag the points so that the area between the curves from 0 to 6 is A = 6 (within 0.2).",
+          "check": {
+            "f": "free",
+            "g": "free",
+            "a": 0,
+            "b": 6,
+            "A": [
+              5.8,
+              6.2
+            ]
+          },
+          "success": "Each crossing starts a new piece; on each piece A adds top − bottom.",
+          "setup": {
+            "f": "free",
+            "g": "free",
+            "a": 0,
+            "b": 6,
+            "dx": 0.25,
+            "mode": "area"
+          }
+        }
+      ],
+      "labels": {
+        "functionF": "Function f",
+        "functionG": "Function g",
+        "function": "Function f",
+        "functions": {
+          "line": "Line",
+          "square": "Parabola",
+          "dome": "Shifted parabola",
+          "cubic": "Cubic",
+          "sine": "Sine",
+          "cosine": "Cosine",
+          "exp": "Exponential",
+          "ln": "Natural log ln",
+          "free": "4-point curve",
+          "typed": "Typed formula"
+        },
+        "freeExprF": "f: the cubic through its 4 points",
+        "freeExprG": "g: the cubic through its 4 points",
+        "sliders": {
+          "a": "Bound a",
+          "b": "Bound b",
+          "dx": "Strip width Δx",
+          "t": "Position x"
+        },
+        "mode": "Calculation",
+        "modeSigned": "Signed integral",
+        "modeArea": "Area",
+        "top": "top",
+        "bottom": "bottom",
+        "heightArea": "top − bottom",
+        "noCrossing": "none on [a, b]",
+        "play": "▶ Play",
+        "pause": "⏸ Pause",
+        "defs": [
+          [
+            "f, g",
+            "the two curves ({func:f} and {func2:g})"
+          ],
+          [
+            "a, b",
+            "the bounds of the interval"
+          ],
+          [
+            "x_1, x_2…",
+            "where the curves cross (f = g): the area is cut there into pieces"
+          ],
+          [
+            "top, bottom",
+            "on a piece, the curve above and the curve below"
+          ],
+          [
+            "{dx:Δx}",
+            "the width of each strip: Δx = (b − a) / n"
+          ],
+          [
+            "n",
+            "the number of strips"
+          ],
+          [
+            "I",
+            "the signed integral ∫<sub>a</sub><sup>b</sup> (f − g) dx: counts − where g is above f"
+          ],
+          [
+            "A",
+            "the area between the curves ∫<sub>a</sub><sup>b</sup> |f − g| dx = the sum of the ∫ (top − bottom) dx of the pieces: always positive"
+          ],
+          [
+            "A_{+}, A_{−}",
+            "the area where f is on top, where g is on top"
+          ]
+        ],
+        "typedPlaceholder": "e.g. x^2/4 - sin(x)"
+      }
+    }
+  }
+}

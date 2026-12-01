@@ -1,0 +1,170 @@
+{
+  "title": "Force et point",
+  "topic": "moments",
+  "scenes": {
+    "point": {
+      "tab": "Force et point",
+      "ariaLabel": "Une force appliquée en un point A, et un point C, sur une grille x–y. Les deux points et la force se déplacent.",
+      "labels": {
+        "force": "Force",
+        "phi": "Angle de F avec l'axe x",
+        "xA": "x de A",
+        "yA": "y de A",
+        "xC": "x de C",
+        "yC": "y de C",
+        "noTurn": "Aucune rotation",
+        "unknownsList": "M",
+        "methods": {
+          "direct": "1 · Calcul direct : F · d",
+          "cartesian": "2 · Décomposition cartésienne",
+          "polar": "3 · Décomposition polaire",
+          "vector": "4 · Produit vectoriel"
+        },
+        "polarNote": "F_r agit selon CA et passe par C : bras de levier d_r = 0, aucun moment. Seule F_θ fait tourner, avec le bras de levier r = CA.",
+        "vectorNote": "|M_C| est l'aire du parallélogramme construit sur vec(CA) et vec(F). ⊙ = sort de la page (+), ⊗ = entre dans la page (−).",
+        "defs": {
+          "P": [
+            "C",
+            "le point C par rapport auquel on calcule le moment"
+          ],
+          "A": [
+            "A",
+            "le point où la force est appliquée"
+          ],
+          "F": [
+            "vec(F), F",
+            "la force appliquée en A ; F est sa norme (toujours positive)"
+          ],
+          "M": [
+            "vec(M_C), M",
+            "le moment de vec(F) par rapport à C : un vecteur perpendiculaire à la page (⊙ sortant, ⊗ entrant). M est sa valeur : sa composante z (+ sens trigonométrique, − sens anti-trigonométrique), ou sa norme quand les valeurs sont positives."
+          ],
+          "r": [
+            "r",
+            "la distance CA, de C au point d'application A (segment plein sur le dessin)"
+          ],
+          "theta": [
+            "θ",
+            "l'angle en A entre la droite CA (la droite CA, c'est-à-dire le segment r, prolongé au-delà de A en pointillés) et la force vec(F). Orienté : mesuré du prolongement de CA vers vec(F), + dans le sens trigonométrique. Aigu : l'angle entre les deux droites, de 0 à 90 [°]."
+          ],
+          "alpha": [
+            "α",
+            "l'angle du manche (droite OA) avec l'axe x"
+          ],
+          "phi": [
+            "φ",
+            "l'angle de la force vec(F) avec l'axe x (horizontale en pointillés passant par A). Orienté : + dans le sens trigonométrique. Aigu : entre la droite d'action et l'horizontale, de 0 à 90 [°]."
+          ],
+          "d": [
+            "d",
+            "le bras de levier : la distance perpendiculaire de C à la droite d'action de vec(F) (en tirets)"
+          ],
+          "Fxy": [
+            "vec(F_x), vec(F_y)",
+            "les composantes de vec(F) selon les axes x et y ; F_x, F_y sont leurs valeurs"
+          ],
+          "dxy": [
+            "d_x, d_y",
+            "les bras de levier de vec(F_x) et vec(F_y) : distances perpendiculaires de C à leurs droites d'action"
+          ],
+          "xyA": [
+            "x_A, y_A ; x_C, y_C",
+            "les coordonnées de A et de C ; x_A − x_C et y_A − y_C donnent la position de A par rapport à C"
+          ],
+          "Frt": [
+            "vec(F_r), vec(F_θ)",
+            "la composante radiale de vec(F) (selon CA) et sa composante orthoradiale (perpendiculaire à CA) ; F_r, F_θ sont leurs valeurs"
+          ],
+          "vecPA": [
+            "vec(CA)",
+            "le vecteur position de C vers A"
+          ],
+          "equiv": [
+            ":",
+            "sur le dessin, vec(F) : 40 [N] se lit « vec(F) a pour valeur 40 [N] » : un vecteur n’est pas un nombre, on n’écrit donc jamais « = 40 [N] ». Dans les formules, F = 40 [N] (sans flèche) est un nombre : la norme."
+          ]
+        }
+      },
+      "steps": [
+        {
+          "title": "Une force et un point",
+          "text": "<p>Plus de clé cette fois, seulement l'essentiel : une force {force:vec(F)} appliquée en un point A, et un point C. Le moment {moment:vec(M_C)} mesure avec quelle force {force:vec(F)} ferait tourner autour de C.</p><p>Fais glisser A (point bleu), C (point blanc) et la pointe de {force:vec(F)}, ou utilise les curseurs : x_A, y_A, x_C et y_C sont les coordonnées de A et C, φ est l'angle de {force:vec(F)} avec l'axe x.</p><p>La même force a un moment différent par rapport à chaque point.</p>",
+          "goal": "Déplace seulement C. Comment M change-t-il ?",
+          "setup": {
+            "F": 50,
+            "phi": 120,
+            "xA": 3,
+            "yA": 1.5,
+            "xC": 1,
+            "yC": 1
+          },
+          "method": "direct"
+        },
+        {
+          "title": "Moment nul",
+          "text": "<p>Le moment vaut {moment:M} = {force:F} · {distance:d}, où {distance:d} est le bras de levier : la distance perpendiculaire de C à la droite d'action de {force:vec(F)} (en pointillés).</p><p>Si C est sur la droite d'action, le bras de levier est nul, donc le moment est nul, quelle que soit la force.</p>",
+          "goal": "Place C sur la droite d'action de F, loin de A : obtiens M = 0 [N·m].",
+          "success": "d = 0 [m], donc M = F · 0 = 0 [N·m]. Une force ne fait jamais tourner autour d'un point de sa propre droite d'action.",
+          "check": {
+            "absM": [
+              null,
+              0.001
+            ],
+            "r": [
+              0.4,
+              null
+            ],
+            "F": [
+              1,
+              null
+            ]
+          },
+          "setup": {
+            "F": 50,
+            "phi": 135,
+            "xA": 3,
+            "yA": 1.5,
+            "xC": 1,
+            "yC": 1
+          },
+          "method": "direct"
+        },
+        {
+          "title": "Quatre méthodes, n'importe quel point",
+          "text": "<p>Les quatre méthodes marchent pour n'importe quel point C. Avec les coordonnées, on utilise la position de A <b>par rapport à C</b> :</p><p class=\"formula\">{moment:M_C} = (x_A − x_C) · {force:F_y} − (y_A − y_C) · {force:F_x}</p><p>Le produit vectoriel fait la même chose avec le vecteur vec(CA) = (x_A − x_C ; y_A − y_C).</p>",
+          "goal": "Choisis chaque méthode dans le cadre des formules : donnent-elles toutes le même M ?",
+          "setup": {
+            "F": 60,
+            "phi": 150,
+            "xA": 4,
+            "yA": 2.5,
+            "xC": 1.5,
+            "yC": 1
+          },
+          "method": "cartesian"
+        },
+        {
+          "title": "Défi : un moment donné",
+          "text": "<p>Garde la force telle quelle. Trouve un point C où le moment de {force:vec(F)} vaut 100 [N·m] dans le sens anti-trigonométrique (−).</p>",
+          "goal": "Déplace C pour obtenir M = 100 [N·m] dans le sens anti-trigonométrique (−).",
+          "success": "Par exemple un bras de levier d = 2 [m] du bon côté : M = 50 · 2 = 100 [N·m].",
+          "check": {
+            "M": [
+              -100.5,
+              -99.5
+            ]
+          },
+          "setup": {
+            "F": 50,
+            "phi": 90,
+            "xA": 3,
+            "yA": 1,
+            "xC": 1,
+            "yC": 1
+          },
+          "method": "direct"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "subtitle": "Pourquoi la poignée d'une porte est loin des gonds, et comment un enfant peut soulever un adulte sur une balançoire à bascule.",
+  "ui": {
+    "formulas": "Formules",
+    "clockwise": "Sens anti-trigonométrique (−)",
+    "anticlockwise": "Sens trigonométrique (+)",
+    "colors": "Couleurs",
+    "colorsRole": "Par type",
+    "colorsGroup": "Par paire",
+    "assumedNote": "Signe par rapport au sens positif supposé :",
+    "unknowns": "Inconnues :",
+    "method": "Méthode",
+    "crossSymbol": "∧",
+    "angles": "Angles",
+    "anglesAbsolute": "Orientés (±)",
+    "anglesAcute": "Aigus",
+    "inspectionNote": "Signes lus sur le dessin : + si la partie tourne dans le sens trigonométrique ↺, − sinon.",
+    "angleUnit": "Unité d'angle"
+  }
+}

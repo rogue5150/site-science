@@ -1,0 +1,284 @@
+{
+  "title": "Normal force: Hooke's law",
+  "topic": "efforts",
+  "scenes": {
+    "hooke": {
+      "tab": "Normal force: Hooke's law",
+      "ariaLabel": "A bar in a tensile testing machine and its stress–strain curve.",
+      "labels": {
+        "material": "Material",
+        "materials": {
+          "steel": "Steel",
+          "alu": "Alu",
+          "iron": "Cast iron",
+          "model": "Model"
+        },
+        "materialNames": {
+          "steel": "S235 steel",
+          "alu": "Aluminium alloy",
+          "iron": "Grey cast iron",
+          "model": "Model material (imaginary, like the course diagram)"
+        },
+        "sliders": {
+          "dL": "Elongation",
+          "d": "Diameter"
+        },
+        "release": "Release",
+        "newBar": "New bar",
+        "scale": "ε scale",
+        "scaleDetail": "Start",
+        "scaleSchema": "Diagram",
+        "scaleFull": "True",
+        "notLinear": "non-linear axis",
+        "qualities": "Qualities of the material",
+        "zone": "Zone",
+        "zones": {
+          "elastic": "elastic (proportional)",
+          "nonlinear": "not proportional",
+          "yield": "yielding (plateau)",
+          "hardening": "strain hardening",
+          "necking": "necking",
+          "broken": "rupture",
+          "unloaded": "unloading: new elastic line"
+        },
+        "zoneNames": {
+          "elastic": "elastic zone",
+          "plastic": "plastic zone",
+          "proportional": "proportional",
+          "yield": "yielding",
+          "hardening": "strain hardening",
+          "necking": "necking"
+        },
+        "qualityNames": {
+          "stiff": "stiff",
+          "flexible": "flexible",
+          "hard": "hard",
+          "soft": "soft",
+          "strong": "strong",
+          "weak": "weak",
+          "ductile": "ductile",
+          "brittle": "brittle"
+        },
+        "realName": "σ_{true}",
+        "notHookeRow": "σ ≠ E · ε: Hooke's law no longer applies.",
+        "unloadedRow": "A line of slope E, parallel to the elastic zone.",
+        "brokenRow": "Rupture: the bar is broken, N = 0.",
+        "realHint": "necking: true σ = N / A, with A < A_0",
+        "permanentHint": ": release the load to measure it",
+        "defs": {
+          "L0": [
+            "L_0",
+            "the initial length between the two gauge marks (200 [mm])"
+          ],
+          "dL": [
+            "ΔL",
+            "the elongation between the marks"
+          ],
+          "eps": [
+            "ε",
+            "the strain: ε = ΔL / L_0, dimensionless [ø], often in [%]"
+          ],
+          "d": [
+            "d",
+            "the initial diameter of the bar"
+          ],
+          "A0": [
+            "A_0",
+            "the initial area of the section: A_0 = π · d² / 4"
+          ],
+          "N": [
+            "N",
+            "the normal force in the bar (the force of the machine)"
+          ],
+          "sigma": [
+            "σ",
+            "the normal stress: σ = N / A_0 ; 1 [N/mm²] = 1 [MPa]"
+          ],
+          "E": [
+            "E",
+            "Young's modulus: the slope of the elastic zone (tan α = E)"
+          ],
+          "sp": [
+            "σ_p",
+            "the limit of proportionality (or σ_H, Hooke's limit): beyond it, the curve bends"
+          ],
+          "se": [
+            "σ_e",
+            "the elastic limit (yield strength, also written σ_y); without a plateau: σ_{0,2}"
+          ],
+          "s02": [
+            "σ_{0,2}",
+            "the 0,2 [%] proof stress: unloaded, ε_pp = 0,2 [%] remains"
+          ],
+          "su": [
+            "σ_u",
+            "the ultimate tensile strength: the largest stress, before necking"
+          ],
+          "sr0": [
+            "σ_r0",
+            "the nominal stress at rupture: N_r / A_0 ; (artificially) smaller than σ_u"
+          ],
+          "sr": [
+            "σ_r",
+            "the true stress at rupture: N_r / A_r, the real, reduced section (fracture strength, also written σ_f)"
+          ],
+          "A": [
+            "A",
+            "the real section where the bar necks (A_r at rupture)"
+          ],
+          "eu": [
+            "ε_e ; ε_u ; ε_r",
+            "the strain at σ_e, at σ_u and at rupture"
+          ],
+          "epp": [
+            "ε_pp",
+            "the permanent plastic strain that remains when the load is released"
+          ]
+        },
+        "exaggerated": "elongation drawn exaggerated (not to scale)",
+        "plays": {
+          "elastic": "▶ Elastic",
+          "plastic": "▶ Plastic",
+          "break": "▶ Break"
+        }
+      },
+      "steps": [
+        {
+          "title": "Strain ε",
+          "text": "<p>Pull on a bar: it gets longer. To compare bars of different lengths, we use the <b>relative</b> elongation:</p><p class=\"math\">ε = ΔL / L<sub>0</sub></p><p>ε has no unit [ø]. It is often written as a percentage.</p>",
+          "goal": "Stretch the bar to ε = 0,1 [%].",
+          "success": "ΔL = 0,2 [mm] only: invisible to the eye in reality (here the elongation is drawn exaggerated), but easy to measure.",
+          "setup": {
+            "eps": 0,
+            "scale": "detail"
+          },
+          "check": {
+            "epsPct": [
+              0.095,
+              0.105
+            ]
+          }
+        },
+        {
+          "title": "Stress σ = N / A₀",
+          "text": "<p>The normal force is the same all along the bar: N. But a thicker bar has more material to carry it.</p><p>The <b>stress</b> σ spreads N over the <b>initial</b> area A<sub>0</sub> of the section:</p><p class=\"math\">σ = N / A<sub>0</sub></p><p>With N in [N] and A<sub>0</sub> in [mm²], σ is in [N/mm²], that is [MPa].</p>",
+          "goal": "Change to a diameter d = 20 [mm] without changing the elongation.",
+          "success": "A₀ is 4 times larger, so is N, but σ does not change: σ depends on ε and on the material, not on the size of the bar.",
+          "setup": {
+            "eps": 0.001,
+            "scale": "detail"
+          },
+          "check": {
+            "d": [
+              0.0199,
+              0.0201
+            ]
+          }
+        },
+        {
+          "title": "Hooke's law",
+          "text": "<p>At first, σ is proportional to ε: this is the <b>proportional zone</b>, described by Hooke's law:</p><p class=\"math\">σ = E · ε</p><p>E, Young's modulus, is the slope of the line. In this zone, when the load is released, the bar goes back exactly to its length.</p>",
+          "goal": "Reach σ = 200 [MPa] while staying in the elastic zone.",
+          "success": "σ = E · ε: with E = 210 000 [MPa], ε ≈ 0,1 [%] is enough.",
+          "setup": {
+            "eps": 0,
+            "scale": "detail"
+          },
+          "check": {
+            "sigmaMPa": [
+              195,
+              205
+            ],
+            "zone": "elastic"
+          }
+        },
+        {
+          "title": "The elastic limit σ_e and the plateau",
+          "text": "<p>At σ = σ<sub>e</sub>, steel \"flows\": it stretches while the force stays the same. This is <b>yielding</b> (the plateau), the start of the <b>plastic zone</b>.</p><p>Press ▶ Plastic and watch the point move along the curve and the bar stretch. The ε axis of the diagram is not linear: the elastic zone is enlarged.</p>",
+          "goal": "Reach the yield plateau.",
+          "success": "On the plateau, σ stays equal to σ_e while ε increases.",
+          "setup": {
+            "eps": 0.0005,
+            "scale": "schema"
+          },
+          "check": {
+            "zone": "yield"
+          }
+        },
+        {
+          "title": "Permanent plastic strain ε_pp",
+          "text": "<p>What happens if the load is released after going beyond σ<sub>e</sub>?</p><p>The point goes down a <b>new elastic line</b>, parallel to the first one (slope E): the elastic part comes back, but not all of it. A <b>permanent plastic strain</b> ε<sub>pp</sub> remains.</p><p>▶ Elastic: pull without passing the elastic limit, then release: the bar goes back to its length. ▶ Plastic: go beyond σ<sub>e</sub>, then release: ε<sub>pp</sub> remains. ▶ Break: pull until it breaks.</p><p>Pull again: the point goes back up the same line, then on along the curve. Before that point, the bar no longer deforms permanently: strain hardening has made it harder.</p>",
+          "goal": "Stretch beyond 2 [%], then release the load.",
+          "success": "Unloading follows a line parallel to the elastic zone (slope E): the bar keeps ε_pp.",
+          "setup": {
+            "eps": 0.004,
+            "scale": "schema"
+          },
+          "check": {
+            "zone": "unloaded",
+            "sigmaMPa": [
+              0,
+              1
+            ],
+            "permanentPct": [
+              1.7,
+              null
+            ]
+          }
+        },
+        {
+          "title": "Strain hardening, necking, rupture",
+          "text": "<p>After the plateau, the force must increase again: this is <b>strain hardening</b>, up to the ultimate strength σ<sub>u</sub>.</p><p>Then the bar becomes thinner in one place: this is <b>necking</b>. The force decreases until <b>rupture</b>.</p><p>σ<sub>r0</sub> = N<sub>r</sub> / A<sub>0</sub> is computed with the initial section: it is (artificially) smaller than σ<sub>u</sub>. With the real, reduced section A<sub>r</sub>, the true stress σ<sub>r</sub> = N<sub>r</sub> / A<sub>r</sub> is larger (dashed curve).</p>",
+          "goal": "Pull until the bar breaks.",
+          "success": "Rupture happens in the necking zone: σ_r0 < σ_u < σ_r.",
+          "setup": {
+            "eps": 0.02,
+            "scale": "schema"
+          },
+          "check": {
+            "zone": "broken"
+          }
+        },
+        {
+          "title": "No plateau: σ_p and σ_0,2",
+          "text": "<p>An aluminium alloy has no plateau: it is hard to see where the elastic zone ends.</p><p>The curve is a straight line up to the <b>limit of proportionality</b> σ<sub>p</sub>, then it bends; the material is still elastic just after.</p><p>So a <b>proof stress</b> σ<sub>0,2</sub> is defined: the stress that leaves ε<sub>pp</sub> = 0,2 [%] after unloading. It is read where the curve meets the line of slope E drawn from ε = 0,2 [%].</p>",
+          "goal": "Load the aluminium up to σ_0,2, then release: ε_pp ≈ 0,2 [%] remains.",
+          "success": "ε_pp = 0,2 [%]: that is the definition of σ_0,2.",
+          "setup": {
+            "mat": "alu",
+            "eps": 0,
+            "scale": "detail"
+          },
+          "check": {
+            "mat": "alu",
+            "zone": "unloaded",
+            "sigmaMPa": [
+              0,
+              1
+            ],
+            "permanentPct": [
+              0.17,
+              0.23
+            ]
+          }
+        },
+        {
+          "title": "Describing a material",
+          "text": "<p>The shape of the curve describes the material:</p><ul><li>the slope E: <b>stiff</b> (large) or <b>flexible</b> (small);</li><li>σ<sub>e</sub>: <b>hard</b> (large) or <b>soft</b> (small);</li><li>σ<sub>u</sub>: <b>strong</b> (large) or <b>weak</b> (small);</li><li>ε<sub>r</sub>: <b>ductile</b> (large, it stretches a lot before breaking) or <b>brittle</b> (small).</li></ul><p>Compare steel, aluminium and cast iron.</p>",
+          "goal": "Pull the cast iron until it breaks.",
+          "success": "Cast iron breaks at ε_r ≈ 0,6 [%], almost without permanent strain: it is brittle. Steel (ε_r ≈ 26 [%]) is ductile.",
+          "setup": {
+            "mat": "steel",
+            "eps": 0,
+            "scale": "schema",
+            "qualities": true
+          },
+          "check": {
+            "mat": "iron",
+            "zone": "broken"
+          }
+        }
+      ]
+    }
+  }
+}

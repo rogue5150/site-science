@@ -1,0 +1,229 @@
+{
+  "title": "Contraintes → N, V, M",
+  "topic": "fibres",
+  "scenes": {
+    "integrals": {
+      "tab": "Contraintes → N, V, M",
+      "ariaLabel": "Une face du morceau découpée en petits morceaux ; les petites forces qui s’y exercent s’additionnent en N, V ou M",
+      "steps": [
+        {
+          "title": "Un morceau, sa petite force, puis tous",
+          "text": "<p>Les contraintes sur une face sont <b>de petites forces réparties sur elle</b>. Il y en a <b>partout</b> sur la face. Découpe-la en petits carrés ΔA<sub>i</sub> (un damier) : sur chacun agit une petite force σ<sub>i</sub> · ΔA<sub>i</sub>.</p><p><b>Additionner toutes ces petites forces</b> donne l’effort intérieur : N = ∫ σ dA n’est rien d’autre que cette somme, avec des morceaux infiniment fins.</p>",
+          "goal": "Appuie sur ▶ et regarde les morceaux s’ajouter un à un, jusqu’au dernier.",
+          "check": {
+            "allAdded": true
+          },
+          "success": "Les petites forces, mises bout à bout, font N : ici σ est la même partout, donc N = σ · A.",
+          "setup": {
+            "sum": "N",
+            "N": 0.8,
+            "V": 0,
+            "M": 0,
+            "n": 8,
+            "k": 0,
+            "shape": "rect",
+            "view": "3d",
+            "end": "right"
+          }
+        },
+        {
+          "title": "Des morceaux plus fins : Σ devient ∫",
+          "text": "<p>Avec 4 rangées de carrés, la somme est seulement proche de M : chaque carré est compté comme s’il était tout entier à son centre.</p><p>Plus les carrés sont petits, plus la somme se rapproche de l’intégrale.</p>",
+          "goal": "Prends 32 rangées.",
+          "check": {
+            "n": [
+              32,
+              null
+            ]
+          },
+          "success": "Avec 32 rangées, la somme vaut presque exactement M : l’intégrale est la limite de la somme.",
+          "setup": {
+            "sum": "M",
+            "N": 0,
+            "V": 0,
+            "M": 0.8,
+            "n": 4,
+            "k": "all",
+            "shape": "rect"
+          }
+        },
+        {
+          "title": "Les moments : les morceaux éloignés comptent le plus",
+          "text": "<p>Sous M, le haut pousse et le bas tire : les petites forces s’annulent (pas de N), mais <b>elles tournent toutes dans le même sens</b> autour de G, donc leurs petits moments s’additionnent en M.</p><p>Chaque morceau compte par sa force <b>et</b> par son bras de levier y<sub>i</sub> : les morceaux éloignés comptent doublement.</p>",
+          "goal": "Choisis la section en I.",
+          "check": {
+            "shape": "I"
+          },
+          "success": "Dans un I, l’essentiel de la matière est loin de G (les semelles) : elles donnent presque tout M. C’est pour cela qu’un I résiste si bien à la flexion.",
+          "setup": {
+            "sum": "M",
+            "N": 0,
+            "V": 0,
+            "M": 0.8,
+            "n": 8,
+            "k": "all",
+            "shape": "rect"
+          }
+        },
+        {
+          "title": "Le cisaillement : V = ∫ τ dA",
+          "text": "<p>τ agit <b>dans le plan de la face</b>. Ses petites forces τ<sub>i</sub> · ΔA<sub>i</sub> vont toutes dans le même sens et s’additionnent en V.</p><p>Dans un I, τ est grand dans l’âme mince et petit dans les semelles larges.</p>",
+          "goal": "Fais tourner la vue 3D pour regarder l’âme et les semelles.",
+          "check": {
+            "view": "3d"
+          },
+          "success": "En 3D, tu vois l’aire de chaque morceau : les semelles sont larges mais portent peu de τ, l’âme porte l’essentiel de V.",
+          "setup": {
+            "sum": "V",
+            "N": 0,
+            "V": 0.8,
+            "M": 0,
+            "n": 16,
+            "k": "all",
+            "shape": "I",
+            "tau": "real"
+          }
+        },
+        {
+          "title": "L’autre extrémité du morceau",
+          "text": "<p>Sur l’extrémité gauche, c’est l’autre partie de la poutre qui agit : chaque petite force est inversée.</p>",
+          "goal": "Affiche l’extrémité gauche.",
+          "check": {
+            "end": "left"
+          },
+          "success": "Sur l’extrémité gauche, les petits moments tournent ↻ : c’est le même M > 0 (convention des poutres), vu de l’autre côté.",
+          "setup": {
+            "sum": "M",
+            "N": 0,
+            "V": 0,
+            "M": 0.8,
+            "n": 8,
+            "k": "all",
+            "shape": "rect"
+          }
+        },
+        {
+          "title": "N et M ensemble",
+          "text": "<p>Sous N et M ensemble, les petites forces ne s’annulent plus : elles s’additionnent en N. Leurs petits moments s’additionnent toujours en M.</p>",
+          "goal": "Affiche la somme de M.",
+          "check": {
+            "sum": "M"
+          },
+          "success": "Les mêmes petites forces donnent les deux : leur somme est N, la somme de leurs moments autour de G est M.",
+          "setup": {
+            "sum": "N",
+            "N": 0.4,
+            "V": 0,
+            "M": 0.8,
+            "n": 16,
+            "k": "all",
+            "shape": "rect"
+          }
+        }
+      ],
+      "labels": {
+        "view": "Vue",
+        "view2d": "2D",
+        "view3d": "3D",
+        "end": "Extrémité",
+        "endRight": "Droite",
+        "endLeft": "Gauche",
+        "shape": "Section",
+        "sliders": {
+          "N": "Effort normal N",
+          "V": "Effort tranchant V",
+          "M": "Moment fléchissant M"
+        },
+        "pieces": "Damier : rangées n",
+        "added": "Carrés ajoutés k",
+        "play": "▶ Un à un",
+        "pause": "❚❚ Pause",
+        "all": "Tous",
+        "sumOf": "Somme de",
+        "sideView": "Vue de profil",
+        "faceView": "La face, vue de l’extérieur",
+        "view3dTitle": "Vue 3D",
+        "defs": {
+          "arrows": [
+            "Flèches",
+            "σ par aire : la contrainte, une force par unité d’aire (elle change avec N et avec la taille de la section) ; σ · ΔA par carré : la petite force sur chaque carré, ce qu’on additionne (τ au lieu de σ pour V)"
+          ],
+          "dA": [
+            "ΔA_i",
+            "un petit carré de la face (une case du damier, coupée à la section), ajoutés rangée par rangée depuis le haut"
+          ],
+          "sigma": [
+            "σ_i, τ_i",
+            "les contraintes sur ce morceau : σ perpendiculaire à la face (traction > 0), τ dans son plan"
+          ],
+          "force": [
+            "σ_i · ΔA_i",
+            "la petite force sur le morceau (la contrainte fois son aire)"
+          ],
+          "y": [
+            "y_i",
+            "le bras de levier du morceau : sa hauteur au-dessus de G (y vers le haut)"
+          ],
+          "sum": [
+            "Σ, ∫",
+            "Σ : la somme sur les morceaux ; ∫ : la même somme avec des morceaux infiniment fins"
+          ],
+          "k": [
+            "n, k",
+            "n morceaux en tout ; k d’entre eux déjà ajoutés"
+          ],
+          "values": [
+            "valeurs",
+            "N, V, M sont des intensités sans unité (qualitatif) ; les sommes sont dans les mêmes unités"
+          ],
+          "AI": [
+            "A, I",
+            "l’aire de la section et son moment quadratique (autour de z passant par G) ; σ = N / A, σ_max = M · y_max / I"
+          ],
+          "tau": [
+            "τ uniforme / réel",
+            "uniforme (par défaut) : τ = V / A le même dans chaque carré ; réel : τ = V · S(y) / (I · b(y)), nul en haut et en bas, le plus grand en G (dans un I, presque tout dans l’âme)"
+          ]
+        },
+        "obs": {
+          "N": "Chaque petite force σ<sub>i</sub> · ΔA<sub>i</sub> est une part de N : mises bout à bout, elles font {normal:vec(N)}.",
+          "V": "Les petites forces τ<sub>i</sub> · ΔA<sub>i</sub> vont toutes dans le même sens : additionnées, elles font {shear:vec(V)}. Les morceaux proches de G en portent l’essentiel.",
+          "M": "Chaque morceau donne un petit moment −y<sub>i</sub> · σ<sub>i</sub> · ΔA<sub>i</sub> autour de G : au-dessus et en dessous de G ils ont le même signe, donc ils s’additionnent en {bending:vec(M)}.",
+          "partial": "Seuls les k premiers morceaux sont ajoutés : la somme n’est pas encore finie.",
+          "finer": "Avec des morceaux plus nombreux et plus fins, la somme se rapproche de l’intégrale.",
+          "combined": "Sous N et M, les petites forces s’additionnent en N (et non 0), et leurs moments toujours en M.",
+          "left": "Sur l’extrémité gauche, chaque petite force est inversée (c’est l’autre partie de la poutre qui agit) : la somme est le même N, V de la convention des poutres.",
+          "leftM": "Sur l’extrémité gauche, les petits moments tournent ↻ : c’est le même M > 0 (convention des poutres).",
+          "scale": "Les flèches gardent la même échelle : double N et σ double ; agrandis la section et σ = N / A diminue (le même N réparti sur plus de surface)."
+        },
+        "shapes": {
+          "I": "I (IPE)",
+          "H": "H (HEB)",
+          "U": "U (UPN)",
+          "C": "C (à lèvres)",
+          "L": "L (cornière égale)",
+          "Lu": "L (cornière inégale)",
+          "T": "T",
+          "square": "Carré plein",
+          "squareHollow": "Carré creux (tube)",
+          "rect": "Rectangle plein",
+          "rectHollow": "Rectangle creux (tube)",
+          "round": "Rond plein",
+          "roundHollow": "Rond creux (tube)"
+        },
+        "arrows": "Flèches",
+        "arrowsStress": "σ par aire",
+        "arrowsForce": "σ · ΔA par carré",
+        "size": "Taille de la section",
+        "tau": "Cisaillement τ",
+        "tauMean": "Uniforme",
+        "tauReal": "Réel",
+        "legend": {
+          "tension": "σ > 0 : tire (traction)",
+          "compression": "σ < 0 : pousse (compression)",
+          "shear": "τ : dans le plan de la face"
+        }
+      }
+    }
+  }
+}

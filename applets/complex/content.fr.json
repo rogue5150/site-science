@@ -1,0 +1,81 @@
+{
+  "title": "Pas de racine réelle : les racines complexes",
+  "topic": "polynomials",
+  "scenes": {
+    "complex": {
+      "tab": "Pas de racine réelle : les racines complexes",
+      "ariaLabel": "La courbe de p(x) = a · [(x − α)² + β²] et, dessous, le plan complexe avec ses deux racines",
+      "labels": {
+        "defs": [
+          [
+            "a, α, β",
+            "des nombres (bleus) : a ≠ 0, β ≥ 0"
+          ],
+          [
+            "x",
+            "la variable"
+          ],
+          [
+            "i",
+            "le nombre tel que i² = −1"
+          ],
+          [
+            "z<sub>1</sub>, z<sub>2</sub>",
+            "les deux racines complexes α ± i · β"
+          ],
+          [
+            "Δ",
+            "b² − 4 · a · c de la forme développée"
+          ]
+        ],
+        "sliders": {
+          "alpha": "Partie réelle α",
+          "beta": "Partie imaginaire β"
+        },
+        "noReal": "pas de racine réelle",
+        "double": "une racine double α"
+      },
+      "steps": [
+        {
+          "title": "Pas de racine réelle",
+          "setup": {
+            "a": 1,
+            "alpha": 1,
+            "beta": 1.5
+          },
+          "text": "<p>p(<i class=\"pl-var\">x</i>) = <span class=\"pl-num\"><i>a</i></span> · [(<i class=\"pl-var\">x</i> − <span class=\"pl-num\">α</span>)² + <span class=\"pl-num\">β</span>²]. Avec <span class=\"pl-num\">β</span> &gt; 0, le crochet est un carré plus un nombre positif : il ne vaut jamais 0. La courbe ne rencontre jamais l’axe x : pas de racine réelle, et Δ = −4 · <span class=\"pl-num\"><i>a</i></span>² · <span class=\"pl-num\">β</span>² &lt; 0.</p><p>Le point le plus bas (ou le plus haut) de la courbe est en (<span class=\"pl-num\">α</span> ; <span class=\"pl-num\"><i>a</i></span> · <span class=\"pl-num\">β</span>²).</p>",
+          "goal": "Rends Δ = 0.",
+          "check": {
+            "beta": 0
+          },
+          "success": "β = 0 : p(x) = a · (x − α)², une racine double α. La courbe touche l’axe."
+        },
+        {
+          "title": "Avec i, une somme de carrés devient une différence",
+          "setup": {
+            "beta": 1.5
+          },
+          "text": "<p>Le nombre <span class=\"pl-num\"><i>i</i></span> est défini par <span class=\"pl-num\"><i>i</i></span>² = −1 (c’est un nombre : bleu). Donc <span class=\"pl-num\">β</span>² = −(<span class=\"pl-num\"><i>i</i></span> · <span class=\"pl-num\">β</span>)², et (<i class=\"pl-var\">x</i> − <span class=\"pl-num\">α</span>)² + <span class=\"pl-num\">β</span>² = (<i class=\"pl-var\">x</i> − <span class=\"pl-num\">α</span>)² − (<span class=\"pl-num\"><i>i</i></span> · <span class=\"pl-num\">β</span>)² : une différence de deux carrés, u² − v² = (u − v) · (u + v).</p><p>p(<i class=\"pl-var\">x</i>) = <span class=\"pl-num\"><i>a</i></span> · (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>z</i><sub>1</sub></span>) · (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>z</i><sub>2</sub></span>) avec <span class=\"pl-num\"><i>z</i><sub>1</sub></span> = <span class=\"pl-num\">α</span> + <span class=\"pl-num\"><i>i</i></span> · <span class=\"pl-num\">β</span> et <span class=\"pl-num\"><i>z</i><sub>2</sub></span> = <span class=\"pl-num\">α</span> − <span class=\"pl-num\"><i>i</i></span> · <span class=\"pl-num\">β</span> : deux racines complexes (cercles rose et bleu, comme x<sub>1</sub> et x<sub>2</sub> dans la partie 1).</p>"
+        },
+        {
+          "title": "Les racines dans le plan complexe",
+          "setup": {
+            "beta": 1.5
+          },
+          "text": "<p>Sous la courbe, le plan complexe : son axe réel (Re) est aligné sur l’axe x. <span class=\"pl-num\"><i>z</i><sub>1</sub></span> et <span class=\"pl-num\"><i>z</i><sub>2</sub></span> sont symétriques l’un de l’autre par rapport à l’axe réel (conjugués). Ils sont juste sous le sommet (Re = <span class=\"pl-num\">α</span>), à la distance <span class=\"pl-num\">β</span> de l’axe.</p><p>Fais glisser <span class=\"pl-num\"><i>z</i><sub>1</sub></span> ou <span class=\"pl-num\"><i>z</i><sub>2</sub></span>. Quand <span class=\"pl-num\">β</span> diminue, le sommet descend vers l’axe et les deux racines se rejoignent sur l’axe réel.</p>",
+          "goal": "Place z<sub>1</sub> en 2 + 1 · i.",
+          "check": {
+            "alpha": 2,
+            "beta": 1
+          },
+          "success": "z₁ = 2 + i, z₂ = 2 − i : p(x) = a · [(x − 2)² + 1]."
+        },
+        {
+          "title": "Sur ℝ : un facteur de degré 2 qui reste",
+          "setup": {},
+          "text": "<p>Sur les réels, <i class=\"pl-var\">x</i>² + p · <i class=\"pl-var\">x</i> + q avec Δ &lt; 0 ne se décompose pas : c’est un facteur <b>irréductible</b>. Tout polynôme à coefficients réels est un produit de son premier coefficient, de facteurs (<i class=\"pl-var\">x</i> − r) et de tels facteurs irréductibles de degré 2 (chacun cache une paire de racines complexes conjuguées).</p><p>Les parties 3 et 4 en ont trouvé : x³ + x² + x + 1 = (x + 1) · (x² + 1), et x² + 1 = (x − i) · (x + i).</p>"
+        }
+      ]
+    }
+  }
+}

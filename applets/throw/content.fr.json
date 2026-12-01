@@ -1,0 +1,264 @@
+{
+  "title": "Le tir parabolique",
+  "subtitle": "Une balle lancée suit une parabole : v_x ne change pas, le poids change v_y.",
+  "ui": {
+    "formulas": "Formules"
+  },
+  "scenes": {
+    "throw": {
+      "tab": "Le tir",
+      "ariaLabel": "Une balle lancée depuis le sol, sa vitesse et ses composantes.",
+      "labels": {
+        "motion": "Tir",
+        "motionParabolic": "Parabolique",
+        "motionHorizontal": "Horizontal",
+        "motionVertical": "Vertical",
+        "play": "▶ Lecture",
+        "pause": "⏸ Pause",
+        "speed": "Vitesse de lecture",
+        "speeds": [
+          "Normal",
+          "Lent",
+          "Très lent"
+        ],
+        "sliders": {
+          "t": "Temps t",
+          "v0": "Vitesse de départ v₀",
+          "alpha": "Angle de tir α",
+          "m": "Masse m (poids m·vec(g))",
+          "alpha2": "2ᵉ tir, angle α₂"
+        },
+        "compareShow": "Comparer avec un 2ᵉ tir",
+        "complementary": "α₂ = 90 [°] − α",
+        "show": "Afficher",
+        "tangent": "tangente",
+        "images": "Images",
+        "imagesOff": "Aucune",
+        "imagesPos": "Positions",
+        "imagesVec": "Vecteurs",
+        "graphs": "Graphes v(t)",
+        "graphsOn": "Affichés",
+        "graphsOff": "Cachés",
+        "whyX": "→ {vx:Horizontalement}, rien ne tire (F_x = 0) : a_x = 0, donc {vx:v_x} ne change pas.",
+        "whyY": "↓ {vy:Verticalement}, {weight:m·vec(g)} tire vers le bas : a_y = −g, donc {vy:v_y} perd {g} chaque seconde.",
+        "whyYGround": "↕ {vy:Verticalement}, le sol pousse ({reaction:vec(R)}) autant que {weight:m·vec(g)} tire : rien ne change {vy:v_y = 0}.",
+        "groundNote": "(vec(R) + m·vec(g) = vec(0))",
+        "compareNote": "Même portée quand α + α₂ = 90 [°], car sin(2α) = sin(180 [°] − 2α). Le tir le plus haut vole plus longtemps.",
+        "calcFor1": "calculs pour le tir ①",
+        "defs": [
+          [
+            "vec(v)",
+            "vitesse de la balle, toujours tangente à la trajectoire ; sa valeur v en [m/s]"
+          ],
+          [
+            "v_x ; v_y",
+            "composantes {vx:horizontale} et {vy:verticale} : vec(v) = vec(v_x) + vec(v_y)"
+          ],
+          [
+            "v_0 ; α",
+            "vitesse au départ et angle de tir, mesuré depuis le sol"
+          ],
+          [
+            "v_{0y}",
+            "composante verticale au départ"
+          ],
+          [
+            "β",
+            "direction de vec(v) par rapport à l'horizontale"
+          ],
+          [
+            "m·vec(g)",
+            "poids de la balle, vers le bas (g = 9,81 [m/s²])"
+          ],
+          [
+            "a_x ; a_y",
+            "accélérations = pentes des graphes v_x(t) et v_y(t)"
+          ],
+          [
+            "R ; T",
+            "portée (où la balle retombe) et durée du vol"
+          ],
+          [
+            "Δt",
+            "temps entre deux images de la balle"
+          ],
+          [
+            ":",
+            "« a pour valeur » : un vecteur n'est jamais égal à un nombre, vec(v) : 12 [m/s]"
+          ]
+        ],
+        "legendVelocity": "vitesse",
+        "legendForce": "force",
+        "launchSpeed": "Vitesse de départ v₀",
+        "shown": "Affichée",
+        "hidden": "Cachée"
+      },
+      "steps": [
+        {
+          "title": "Lance la balle",
+          "text": "<p>La balle part du point {pivot:O} avec la vitesse {velocity:v₀} et l'angle {angle:α}. Elle monte, ralentit, puis retombe : sa trajectoire est une <b>parabole</b>.</p><p>Le curseur <b>Temps t</b> montre n'importe quel instant du vol ; <b>▶ Lecture</b> fait voler la balle (Lent ou Très lent pour mieux voir).</p>",
+          "goal": "Appuie sur ▶ Lecture (ou fais glisser t) jusqu'à ce que la balle retombe.",
+          "success": "La balle retombe à la distance R, la portée.",
+          "check": {
+            "tFrac": [
+              1,
+              null
+            ]
+          },
+          "setup": {
+            "state": {
+              "alpha": 50
+            }
+          }
+        },
+        {
+          "title": "La vitesse se décompose",
+          "text": "<p>La flèche {velocity:bleue} est la vitesse {velocity:vec(v)}. Elle est toujours <b>tangente</b> à la trajectoire (ligne pointillée) : elle montre où va la balle à cet instant.</p><p>On la décompose en une partie {vx:horizontale vec(v_x)} (verte) et une partie {vy:verticale vec(v_y)} (rouge) : {velocity:vec(v)} = {vx:vec(v_x)} + {vy:vec(v_y)}. Les pointillés gris ferment le rectangle.</p>",
+          "goal": "Amène la balle au sommet : là, vec(v_y) disparaît et vec(v) est horizontale.",
+          "success": "Au sommet, v_y = 0 : il ne reste que {vx:v_x}, et {velocity:vec(v)} est horizontale, tangente au sommet de la parabole.",
+          "check": {
+            "absVy": [
+              null,
+              0.15
+            ],
+            "mode": "parabolic"
+          },
+          "setup": {
+            "state": {
+              "alpha": 50
+            }
+          }
+        },
+        {
+          "title": "v_x ne change jamais",
+          "text": "<p>Avec les <b>images</b>, on voit la balle toutes les Δt secondes, comme sur une photo à plusieurs flashs. Les pointillés verts tombent sur le sol à <b>intervalles égaux</b> : la balle avance toujours de la même distance horizontale, parce que {vx:v_x} reste la même.</p><p>Verticalement, les écarts changent : la balle monte de moins en moins, puis descend de plus en plus.</p>",
+          "goal": "Dans Présentation, choisis Images : Vecteurs, puis fais avancer t jusqu'au bout.",
+          "success": "Toutes les flèches {vx:vertes} ont la même longueur ; les flèches {vy:rouges} raccourcissent, s'annulent au sommet, puis grandissent vers le bas.",
+          "check": {
+            "images": "vec",
+            "tFrac": [
+              0.9,
+              null
+            ]
+          },
+          "setup": {
+            "state": {
+              "alpha": 55
+            },
+            "images": "pos"
+          }
+        },
+        {
+          "title": "Le poids tire sur v_y",
+          "text": "<p>Une seule force agit sur la balle en vol (sans frottement de l'air) : son poids {weight:m·vec(g)}, <b>vertical, vers le bas</b>.</p><p>Il tire sur la partie verticale de la vitesse : {vy:v_y} diminue de 9,81 [m/s] chaque seconde (a_y = −g). Il ne tire pas du tout sur la partie horizontale : {vx:v_x} ne change pas (a_x = 0). Les graphes sous le dessin le montrent : v_x(t) est plat, v_y(t) descend en ligne droite.</p>",
+          "goal": "Affiche le poids m·g⃗ (case devant « Masse m »).",
+          "success": "{weight:m·vec(g)} pointe vers le bas : il change {vy:v_y} et seulement {vy:v_y}. Rien ne tire horizontalement : {vx:v_x} reste constante.",
+          "check": {
+            "mg": true
+          },
+          "setup": {
+            "state": {
+              "alpha": 55
+            },
+            "images": "vec",
+            "mg": false
+          }
+        },
+        {
+          "title": "Mouvement horizontal seul",
+          "text": "<p>La balle glisse sur un sol parfaitement lisse. Le sol la soutient : sa réaction {reaction:vec(R)} annule exactement le poids {weight:m·vec(g)}. Plus aucune force ne reste : la vitesse ne change plus, la balle avance d'une distance égale à chaque Δt.</p><p>C'est exactement ce que fait la partie {vx:horizontale} du tir parabolique.</p>",
+          "goal": "Choisis le mouvement Horizontal et fais avancer t.",
+          "success": "v = v_x reste la même du début à la fin : sans force, la vitesse ne change pas.",
+          "check": {
+            "mode": "horizontal",
+            "tFrac": [
+              0.5,
+              null
+            ]
+          },
+          "setup": {
+            "images": "pos"
+          }
+        },
+        {
+          "title": "Mouvement vertical seul",
+          "text": "<p>Lancée tout droit vers le haut, la balle n'a pas de vitesse horizontale : v_x = 0. Le poids {weight:m·vec(g)} la freine en montant, l'arrête au sommet, puis l'accélère en descendant.</p><p>C'est exactement ce que fait la partie {vy:verticale} du tir parabolique.</p>",
+          "goal": "Choisis le mouvement Vertical et trouve l'instant où la balle s'arrête en haut.",
+          "success": "Au sommet, v = 0, mais le poids tire toujours : la balle redescend aussitôt.",
+          "check": {
+            "mode": "vertical",
+            "absVy": [
+              null,
+              0.15
+            ]
+          },
+          "setup": {
+            "images": "pos"
+          }
+        },
+        {
+          "title": "Comparer deux tirs",
+          "text": "<p>Deux balles partent avec la même vitesse {velocity:v₀}, l'une à 30 [°], l'autre à 60 [°]. La première monte peu et va vite horizontalement ; la seconde monte haut, mais avance lentement.</p><p>Résultat : elles retombent <b>au même endroit</b>.</p>",
+          "goal": "Fais avancer t jusqu'au bout : laquelle retombe la première ?",
+          "success": "Le tir à 30 [°] arrive le premier, mais au même endroit : R₁ = R₂.",
+          "check": {
+            "compare": true,
+            "tFrac": [
+              1,
+              null
+            ]
+          },
+          "setup": {
+            "state": {
+              "alpha": 30,
+              "alpha2": 60,
+              "compare": true
+            }
+          }
+        },
+        {
+          "title": "Même portée, deux angles",
+          "text": "<p>La portée vaut R = v₀² · sin(2α) / g. Deux angles qui font 90 [°] ensemble donnent le même sin(2α) : 30 [°] et 60 [°], 20 [°] et 70 [°]… Seul 45 [°] est seul : c'est l'angle de la plus grande portée.</p>",
+          "goal": "Trouve un autre couple d'angles (pas 30 [°] et 60 [°]) qui retombent au même endroit.",
+          "success": "α + α₂ = 90 [°] : les deux tirs ont la même portée.",
+          "check": {
+            "compare": true,
+            "rangeDiff": [
+              null,
+              0.01
+            ],
+            "alphaGap": [
+              2,
+              null
+            ],
+            "newPair": true
+          },
+          "setup": {
+            "state": {
+              "alpha": 30,
+              "alpha2": 60,
+              "compare": true
+            }
+          }
+        },
+        {
+          "title": "Et la masse ?",
+          "text": "<p>Une balle plus lourde est tirée plus fort par son poids. Mais il faut aussi plus de force pour changer sa vitesse. Les deux effets s'annulent : a_y = −g pour toutes les masses.</p>",
+          "goal": "Augmente la masse m au-delà de 1,5 [kg] : la trajectoire change-t-elle ?",
+          "success": "Le poids grandit, mais la trajectoire ne bouge pas : sans air, toutes les balles tombent de la même façon.",
+          "check": {
+            "m": [
+              1.5,
+              null
+            ]
+          },
+          "setup": {
+            "state": {
+              "alpha": 50
+            }
+          }
+        }
+      ]
+    }
+  }
+}

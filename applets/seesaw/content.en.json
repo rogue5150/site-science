@@ -1,0 +1,155 @@
+{
+  "title": "The seesaw",
+  "topic": "moments",
+  "scenes": {
+    "seesaw": {
+      "tab": "The seesaw",
+      "ariaLabel": "A seesaw with weights you can drag onto it.",
+      "labels": {
+        "controlsHint": "Drag the blocks onto the seesaw, or off it to take them back. With a keyboard: Tab to a block, then ← →.",
+        "reset": "Start this step again",
+        "balanced": "Balanced",
+        "tips": "Tips in the",
+        "empty": "Nothing on the seesaw yet.",
+        "trayHint": "Drag the blocks onto the seesaw",
+        "unknownsList": "ΣM"
+      },
+      "steps": [
+        {
+          "title": "Balance the seesaw",
+          "text": "<p>Each block pushes down with its weight {force:W}, in newtons [N]. A weight on the left turns the seesaw {ccw:counterclockwise ↺ (+)} around the pivot {pivot:O}, a weight on the right turns it {cw:clockwise ↻ (−)}.</p><p>Each moment is {moment:M} = {force:W} · {distance:d}, where {distance:d} is the distance from the pivot. The numbers on the beam are distances in metres [m].</p>",
+          "goal": "Drag the block W₂ = 600 [N] onto the seesaw so it balances.",
+          "success": "M₁ = 400 · 1.5 = 600 [N·m] and M₂ = 600 · 1 = 600 [N·m]. The heavier block sits closer.",
+          "check": {
+            "absNet": [
+              null,
+              0.001
+            ],
+            "trayLeft": [
+              0,
+              0
+            ]
+          },
+          "setup": {
+            "fixed": [
+              {
+                "w": 400,
+                "x": -1.5
+              }
+            ],
+            "tray": [
+              600
+            ]
+          }
+        },
+        {
+          "title": "The principle of moments",
+          "text": "<p>Something balances when the total {ccw:counterclockwise (+) moment M↺} equals the total {cw:clockwise (−) moment M↻}. That's the <b>principle of moments</b>.</p><p>There's often more than one way to do it.</p>",
+          "goal": "Balance the block W₁ = 300 [N] using one or both of the blocks below.",
+          "success": "Any arrangement works as long as the moments on each side are equal.",
+          "check": {
+            "absNet": [
+              null,
+              0.001
+            ],
+            "placed": [
+              1,
+              null
+            ]
+          },
+          "setup": {
+            "fixed": [
+              {
+                "w": 300,
+                "x": -2
+              }
+            ],
+            "tray": [
+              200,
+              400
+            ]
+          }
+        },
+        {
+          "title": "Add up the moments",
+          "text": "<p>With several weights on one side, add up their moments.</p><p>The colours now go <b>by pair</b>: each weight has the same colour as its distance and its moment, so you can see which numbers go together: {g1:M₁ = W₁ · d₁}, {g2:M₂ = W₂ · d₂}, {g3:M₃ = W₃ · d₃}. Switch to <b>By type</b> in the <b>Display</b> box to compare.</p>",
+          "goal": "Balance W₁ and W₂ on the left with the block W₃ = 250 [N].",
+          "success": "M↺ = M₁ + M₂ = 200 · 2 + 100 · 1 = 500 [N·m], and M↻ = M₃ = 250 · 2 = 500 [N·m].",
+          "check": {
+            "absNet": [
+              null,
+              0.001
+            ],
+            "trayLeft": [
+              0,
+              0
+            ]
+          },
+          "setup": {
+            "fixed": [
+              {
+                "w": 200,
+                "x": -2
+              },
+              {
+                "w": 100,
+                "x": -1
+              }
+            ],
+            "tray": [
+              250
+            ]
+          },
+          "colors": "group"
+        },
+        {
+          "title": "Challenge: both sides already loaded",
+          "text": "<p>Blocks are already on both sides. Work out which way it tips, and by how much, before you move anything.</p><p>This time we use <b>signs</b>: counterclockwise ↺ is positive (see the axes). Each moment gets a sign from its orientation: + if it turns ↺ (counterclockwise), − if it turns ↻. The total {moment:Σvec(M)} is the unknown: it is drawn dashed in the assumed orientation ↺, and its sign tells you which way the seesaw really tips. Balanced means {moment:ΣM} = 0 [N·m].</p>",
+          "goal": "Balance the seesaw with the block W₃ = 400 [N].",
+          "success": "ΣM = M₁ + M₂ + M₃ = 500 + (−300) + (−200) = 0 [N·m]. Balanced!",
+          "check": {
+            "absNet": [
+              null,
+              0.001
+            ],
+            "trayLeft": [
+              0,
+              0
+            ]
+          },
+          "setup": {
+            "fixed": [
+              {
+                "w": 200,
+                "x": -2.5
+              },
+              {
+                "w": 600,
+                "x": 0.5
+              }
+            ],
+            "tray": [
+              400
+            ]
+          },
+          "colors": "group",
+          "signs": "axes"
+        },
+        {
+          "title": "Free play",
+          "text": "<p>Try to balance as many blocks as you can. Can you make it balance with everything on the seesaw?</p><p>Also try a block right above the pivot. Why does it change nothing?</p>",
+          "goal": "Free play: can you balance all five blocks, W₁ to W₅?",
+          "setup": {
+            "tray": [
+              100,
+              200,
+              300,
+              400,
+              500
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "title": "La clé",
+  "topic": "moments",
+  "scenes": {
+    "spanner": {
+      "tab": "La clé",
+      "ariaLabel": "Une clé sur un écrou, avec une flèche de force que l'on peut déplacer.",
+      "labels": {
+        "force": "Force",
+        "handDistance": "Distance de la main à l'écrou",
+        "angle": "Angle avec le manche",
+        "noTurn": "Aucune rotation",
+        "alpha": "Inclinaison du manche",
+        "unknownsList": "M",
+        "methods": {
+          "direct": "1 · Calcul direct : F · d",
+          "cartesian": "2 · Décomposition cartésienne",
+          "polar": "3 · Décomposition polaire",
+          "vector": "4 · Produit vectoriel"
+        },
+        "polarNote": "F_r agit selon OA et passe par O : bras de levier d_r = 0, aucun moment. Seule F_θ fait tourner, avec le bras de levier r.",
+        "vectorNote": "|M_O| est l'aire du parallélogramme construit sur vec(OA) et vec(F). ⊙ = sort de la page (+), ⊗ = entre dans la page (−).",
+        "defs": {
+          "P": [
+            "O",
+            "le pivot : centre de l'écrou, point par rapport auquel on calcule le moment"
+          ],
+          "A": [
+            "A",
+            "le point où la force est appliquée (la main)"
+          ],
+          "F": [
+            "vec(F), F",
+            "la force appliquée en A ; F est sa norme (toujours positive)"
+          ],
+          "M": [
+            "vec(M_O), M",
+            "le moment de vec(F) par rapport à O : un vecteur perpendiculaire à la page (⊙ sortant, ⊗ entrant). M est sa valeur : sa composante z (+ sens trigonométrique, − sens anti-trigonométrique), ou sa norme quand les valeurs sont positives."
+          ],
+          "r": [
+            "r",
+            "la distance OA, de O au point d'application A (segment plein sur le dessin)"
+          ],
+          "theta": [
+            "θ",
+            "l'angle en A entre la droite OA (la droite OA, c'est-à-dire le segment r, prolongé au-delà de A en pointillés) et la force vec(F). Orienté : mesuré du prolongement de OA vers vec(F), + dans le sens trigonométrique. Aigu : l'angle entre les deux droites, de 0 à 90 [°]."
+          ],
+          "alpha": [
+            "α",
+            "l'angle du manche (droite OA) avec l'axe x"
+          ],
+          "phi": [
+            "φ",
+            "l'angle de la force vec(F) avec l'axe x (horizontale en pointillés passant par A). Orienté : + dans le sens trigonométrique. Aigu : entre la droite d'action et l'horizontale, de 0 à 90 [°]."
+          ],
+          "d": [
+            "d",
+            "le bras de levier : la distance perpendiculaire de O à la droite d'action de vec(F) (en tirets)"
+          ],
+          "Fxy": [
+            "vec(F_x), vec(F_y)",
+            "les composantes de vec(F) selon les axes x et y ; F_x, F_y sont leurs valeurs"
+          ],
+          "dxy": [
+            "d_x, d_y",
+            "les bras de levier de vec(F_x) et vec(F_y) : distances perpendiculaires de O à leurs droites d'action"
+          ],
+          "xyA": [
+            "x_A, y_A",
+            "les coordonnées de A, avec O pour origine"
+          ],
+          "Frt": [
+            "vec(F_r), vec(F_θ)",
+            "la composante radiale de vec(F) (selon OA) et sa composante orthoradiale (perpendiculaire à OA) ; F_r, F_θ sont leurs valeurs"
+          ],
+          "vecPA": [
+            "vec(OA)",
+            "le vecteur position de O vers A"
+          ],
+          "equiv": [
+            ":",
+            "sur le dessin, vec(F) : 40 [N] se lit « vec(F) a pour valeur 40 [N] » : un vecteur n’est pas un nombre, on n’écrit donc jamais « = 40 [N] ». Dans les formules, F = 40 [N] (sans flèche) est un nombre : la norme."
+          ]
+        }
+      },
+      "steps": [
+        {
+          "title": "Pousse sur la clé",
+          "text": "<p>Une clé fait tourner un écrou autour de son centre, le pivot {pivot:O}. Ta poussée est la force {force:F}, la flèche rouge.</p><p>Fais glisser la <b>pointe de la flèche</b> pour pousser plus ou moins fort, ou utilise les curseurs. Fais glisser le {distance:point bleu} pour déplacer ta main : {distance:r} est sa distance à l'écrou.</p><p>La flèche courbe autour de l'écrou montre avec quelle force l'écrou est tourné. Les physiciens appellent cet effet de rotation le <b>moment</b> de la force, {moment:vec(M)}.</p>",
+          "goal": "Expérimente. Qu'est-ce qui rend le moment M plus grand ?",
+          "setup": {
+            "r": 0.45,
+            "F": 40,
+            "angle": 90
+          }
+        },
+        {
+          "title": "L'endroit où l'on pousse compte",
+          "text": "<p>Même poussée, autre endroit. Garde la force à {force:F = 40 [N]} et rapproche ta main de l'écrou.</p><p>Plus près de l'écrou, l'effet de rotation diminue. Divise la distance {distance:r} par deux et le moment {moment:vec(M)} est divisé par deux. C'est pour cela que les clés ont de longs manches, et que la poignée d'une porte est le plus loin possible des gonds.</p>",
+          "goal": "Garde la force à F = 40 [N] et obtiens un moment d'exactement M = 8 [N·m].",
+          "success": "Ici θ = 90 [°], donc le bras de levier d = r : M = F · d = 40 · 0,2 = 8 [N·m]. Le moment augmente avec la distance.",
+          "check": {
+            "F": [
+              40,
+              40
+            ],
+            "M": [
+              7.99,
+              8.01
+            ]
+          },
+          "setup": {
+            "r": 0.45,
+            "F": 40,
+            "angle": 90
+          }
+        },
+        {
+          "title": "La direction compte aussi",
+          "text": "<p>Incline maintenant ta poussée en faisant tourner la pointe de la flèche. Les flèches en pointillés décomposent la force {force:F} en deux parties (la décomposition <b>polaire</b>) :</p><p>• {force:F_θ}, la partie <b>orthoradiale</b>, perpendiculaire au manche, fait tourner l'écrou ;<br>• {force:F_r}, la partie <b>radiale</b>, le long du manche, passe par O. Elle ne fait rien tourner du tout.</p>",
+          "goal": "Pousse avec au moins F = 30 [N] mais obtiens un moment M = 0 [N·m].",
+          "success": "Pousser dans l'axe du manche ne fait rien tourner, même très fort : F_θ = 0 [N].",
+          "check": {
+            "F": [
+              30,
+              null
+            ],
+            "absM": [
+              null,
+              0.01
+            ]
+          },
+          "setup": {
+            "r": 0.4,
+            "F": 50,
+            "angle": 60
+          },
+          "method": "polar"
+        },
+        {
+          "title": "La règle : force · distance perpendiculaire",
+          "text": "<p>La {force:ligne en pointillés} est la <b>droite d'action</b> : la droite selon laquelle agit la force {force:F}.</p><p>La {distance:ligne bleue} est la plus courte distance entre le pivot {pivot:O} et cette droite. Elle la rencontre toujours à angle droit : c'est la <b>distance perpendiculaire</b> {distance:d}, appelée aussi <b>bras de levier</b>.</p><p>La règle est courte :</p><p class=\"formula\">{moment:M} = {force:F} · {distance:d}</p><p>Les moments se mesurent en <b>newtons-mètres</b> [N·m].</p><p>Si tu connais la trigonométrie : {distance:d} = {distance:r} · sin θ, avec l'angle aigu θ, comme dans le cadre des formules.</p>",
+          "goal": "Obtiens un moment M = 12 [N·m] avec une poussée qui n'est <i>pas</i> perpendiculaire au manche.",
+          "success": "Quel que soit l'angle, M = F · d. Par exemple F = 60 [N] à θ = 30 [°] avec r = 0,4 [m] : d = 0,2 [m], donc M = 60 · 0,2 = 12 [N·m].",
+          "check": {
+            "M": [
+              11.9,
+              12.1
+            ],
+            "absFpar": [
+              1,
+              null
+            ]
+          },
+          "setup": {
+            "r": 0.5,
+            "F": 40,
+            "angle": 120
+          },
+          "method": "direct"
+        },
+        {
+          "title": "Quatre façons de calculer M",
+          "text": "<p>Il existe quatre façons classiques de calculer le même moment. Choisis-en une dans le menu <b>Méthode</b> en haut du cadre des <b>formules</b> ; le dessin montre sa construction.</p><p>1. <b>Calcul direct</b> : {moment:M} = {force:F} · {distance:d}, où {distance:d} est le bras de levier, perpendiculaire à la droite d'action.<br>2. <b>Décomposition cartésienne</b> : on décompose {force:F} en {force:F_x} et {force:F_y}, et A en ses coordonnées {distance:x_A} et {distance:y_A} : {moment:M} = {distance:x_A} · {force:F_y} − {distance:y_A} · {force:F_x}.<br>3. <b>Décomposition polaire</b> : on décompose {force:F} selon OA ({force:F_r}, moment nul) et perpendiculairement à OA ({force:F_θ}) : {moment:M} = {distance:r} · {force:F_θ}.<br>4. <b>Produit vectoriel</b> : {moment:vec(M_O)} = vec(OA) ∧ vec(F), dont la composante z donne les mêmes nombres que la méthode cartésienne.</p><p>Le manche est maintenant incliné d'un angle α par rapport à l'axe x, pour que la méthode cartésienne ne soit pas triviale. Les méthodes avec axes donnent toujours un résultat signé : positif veut dire sens trigonométrique (+). Le menu <b>Angles</b> choisit entre des angles <b>orientés</b> (mesurés depuis une ligne de référence, + dans le sens trigonométrique, − dans l'autre) et des angles <b>aigus</b> (entre 0 et 90 [°], plus faciles à lire sur le dessin).</p>",
+          "goal": "Essaie les quatre méthodes du menu : donnent-elles toutes le même M ?",
+          "setup": {
+            "r": 0.45,
+            "F": 80,
+            "angle": 100,
+            "alpha": 30
+          },
+          "method": "cartesian"
+        },
+        {
+          "title": "Sens trigonométrique (+) ou anti-trigonométrique (−) ?",
+          "text": "<p>Un moment a aussi un sens : le {ccw:sens trigonométrique ↺ (+)} ou le {cw:sens anti-trigonométrique ↻ (−)}. La plupart des écrous et des vis <b>se desserrent dans le sens trigonométrique (+)</b> et se serrent dans le sens anti-trigonométrique (−).</p><p>En physique, on traite souvent les sens avec des <b>signes</b>. Regarde les axes dans le coin : on <b>choisit</b> le sens trigonométrique ↺ comme sens positif (+).</p><p>• Les <b>données</b> ({force:F}, {distance:r}, {angle:θ}) sont dessinées dans leur sens réel, avec des valeurs positives.<br>• L'<b>inconnue</b> {moment:vec(M)} est dessinée en pointillés dans le <b>sens supposé</b> ↺ (+). Le résultat est positif si M tourne vraiment dans ce sens, négatif sinon.</p><p>Choisis ensuite <b>Sens réel</b> sous <b>Inconnue</b> pour voir la vraie flèche, avec une valeur positive. Avec <b>Angles : Orientés (±)</b>, θ devient lui-même signé et la trigonométrie donne le signe ; avec <b>Aigus</b>, on lit le signe sur le dessin.</p>",
+          "goal": "Serre l'écrou : obtiens M = −15 [N·m], c'est-à-dire un moment de 15 [N·m] dans le sens anti-trigonométrique (−).",
+          "success": "Même règle, sens opposé.",
+          "check": {
+            "M": [
+              -15.01,
+              -14.99
+            ]
+          },
+          "setup": {
+            "r": 0.45,
+            "F": 40,
+            "angle": 90
+          },
+          "signs": "axes",
+          "method": "direct"
+        },
+        {
+          "title": "Défi : l'écrou rouillé",
+          "text": "<p>Cet écrou est complètement rouillé. Il faut un <b>moment d'au moins M = 30 [N·m] dans le sens trigonométrique (+)</b> pour le débloquer.</p><p>Tu es fatigué : tu peux pousser avec <b>F = 75 [N] au maximum</b>.</p>",
+          "goal": "Débloque l'écrou rouillé : M ≥ 30 [N·m] dans le sens trigonométrique (+), avec F ≤ 75 [N].",
+          "success": "Débloqué ! Il fallait d ≥ M ÷ F = 30 ÷ 75 = 0,4 [m] : pousser près du bout, presque à angle droit.",
+          "successAnimation": "turn",
+          "check": {
+            "M": [
+              30,
+              null
+            ]
+          },
+          "setup": {
+            "r": 0.15,
+            "F": 60,
+            "angle": 45,
+            "maxF": 75
+          },
+          "method": "direct"
+        }
+      ]
+    }
+  }
+}

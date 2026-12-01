@@ -1,0 +1,207 @@
+/* =====================================================================
+   DESIGN TOKENS — the single source of truth for the look of every applet.
+   Change a value here and every applet follows. Applets and lib/ code must
+   only ever use these variables, never raw colours or font names.
+
+   Colours are SEMANTIC (what a thing *means* in physics), not literal:
+   use --c-force for any force, never "red". That way a force looks the
+   same in every applet, and a palette change is a one-line edit.
+   ===================================================================== */
+
+:root {
+  /* ---- Typography ---------------------------------------------------- */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Matches Typst's default math font so applets and the book feel like one thing. */
+  --font-math: "New Computer Modern Math", "Latin Modern Math", "STIX Two Math",
+    "Cambria Math", "Times New Roman", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.6rem;
+  --fs-svg-label: 15px;   /* labels drawn inside diagrams */
+  --svg-text-k: 1.5;      /* text and symbols drawn in a diagram: the old 150 % is the right 100 % (owner). Used by the integration
+                            applet; the other applets adopt it after a layout pass (bigger labels crowd their drawings) */
+
+  /* ---- Shape & spacing ---------------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --stroke-thin: 1.5px;
+  --stroke-main: 3px;
+  --stroke-bold: 5px;
+
+  /* ---- Motion -------------------------------------------------------- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-slow: 600ms;
+}
+
+/* ---- Dark theme: the "manim" look (default) ------------------------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1117;            /* page */
+  --bg-stage: #161a22;      /* diagram background */
+  --bg-panel: #1c212b;      /* side panels, cards */
+  --bg-raised: #262c38;     /* buttons, inputs */
+  --line: #333b4a;          /* borders, grid */
+  --line-soft: #242a35;
+  --text: #ece9e2;
+  --text-muted: #9aa3b2;
+  --accent: #58c4dd;        /* links, focus, primary buttons */
+  --accent-contrast: #0f1117;
+
+  /* Physics semantics */
+  /* Colour code (owner's choice): GIVEN loads green (known = good); REACTIONS magenta (the first
+     unknowns to find; magenta, not red, so colour-blind students still tell it from green);
+     internal forces N blue, V violet, M orange. Shapes and labels always tell them apart too. */
+  --c-force: #c4ef2a;       /* given forces and loads: lime */
+  --c-reaction: #ff4fa0;    /* support reactions (unknowns found by the equilibrium of the whole body) */
+  --c-distance: #4a90e2;    /* lever arm, distances */
+  --c-moment: #ffd54a;      /* moments / torques */
+  /* Directions of rotation are NOT coded by colour (colour-blind students would confuse them):
+     a moment always has the moment colour; ↺/↻ and (+)/(−) give its direction. */
+  --c-cw: var(--c-moment);
+  --c-ccw: var(--c-moment);
+  --c-pivot: #ece9e2;       /* pivots, hinges, fixed points */
+  --c-object: #8c96a8;      /* rigid bodies: bars, beams, spanners */
+  --c-object-fill: #2b3240;
+  --c-guide: #6b7486;       /* construction lines, lines of action */
+  --c-piece: #fff176;       /* the small square ΔA being added (stresses → N, V, M): the yellow of the square */
+  --c-piece-edge: transparent;
+  --c-angle: #c39bff;       /* angles */
+  --c-stress: #4fd1c5;      /* stresses σ (stress–strain curves) */
+  --c-normal: #9f88fa;      /* normal force N: periwinkle violet */
+  --c-tension: #ff2e78;     /* fibres that lengthen (extension): pinkish red, fully saturated */
+  --c-compression: #2f86ff; /* fibres that shorten (compression): blue, fully saturated */
+  --c-fibre: #555b66;       /* fibres that keep their length: dull dark grey (strong contrast) */
+  --c-shear: #0de6df;       /* shear force V: aqua */
+  --c-bending: #ffa726;     /* bending moment M: orange */
+  /* projectile: the velocity v⃗ and its components (owner's choice: v blue, v_x green, v_y red) */
+  --c-velocity: #5aa9ff;
+  --c-vx: #2fd47f;          /* emerald, apart from the lime of the forces (m·g⃗) */
+  --c-vy: #ff5c5c;
+  --c-spring: #3fd6c4;      /* energy: elastic energy U_D (a spring), teal */
+  --c-total: #8fd16a;       /* energy: the total energy (dashed boxes) */
+  --c-weight: #ff8ad8;      /* projectile: the weight m·g⃗ (owner's choice: pink), lighter and cooler than the magenta reactions */
+  --c-func: #58c4dd;        /* integration: the function f (its curve; the tangent of A, whose slope is f) */
+  --c-area: #ffb74d;        /* integration: the area above the x axis (+) and the accumulated area A(x) */
+  --c-area-neg: #b48cff;    /* integration: the area below the x axis (−) */
+  --c-dx: #6fdc8c;
+  --c-func2: #ff7eb6;
+  /* algebra (polynomials), owner 2026-11-26: NUMBERS (a, x₁, x₂, b, c and their values) blue, the VARIABLE x white (dark
+     theme; the text colour in light, white would vanish on white), so a student sees that x₁ is a number and x is not; rings
+     of the elements of a · (x − x₁) · (x − x₂): a blue (darker than the numbers), x₁ red, x₂ pink, one x green, the other teal */
+  --c-num: #6cb8ff;
+  --c-var: #ffffff;
+  --c-ring-a: #3d7bff;
+  --c-ring-1: #ff4545;
+  --c-ring-2: #ff8ad8;
+  --c-poly: #e6e3dc;
+  /* algebra, scene expand: the five elements of a · (x − x₁) · (x − x₂) (owner, 2026-11-26): a blue, x of the first
+     bracket green, −x₁ red, x of the second bracket teal, −x₂ pink (a, x₁, x₂: the same rings as in every part) */
+  --c-track-a: var(--c-ring-a);
+  --c-track-x: #5fd068;
+  --c-track-m1: var(--c-ring-1);
+  --c-track-y: #2ec4b6;
+  --c-track-m2: var(--c-ring-2);
+  --c-piece-text: #fff176;  /* ΔA written as text: the yellow of the piece */
+  --c-success: #83c167;
+  --c-right: #1a7f45;       /* methods: the right answer, a green dark enough for white text (contrast 5 : 1; owner, 2026-11-30) */
+  --c-on-right: #ffffff;    /* the text on it */
+  --c-wrong: #ff5c5c;       /* methods: a wrong answer, red (faded where it is used) */
+  --c-why: #ffa94d;
+  --c-subst: #c792ff;       /* a value substituted for a variable (highlight), violet */         /* methods: a justification (the arrow of a step and its "because"), amber */
+  --c-warning: #ffd54a;
+
+  /* "By pair" colouring: things that work together share one of these. */
+  --c-group-1: #ff6b9a;
+  --c-group-2: #58c4dd;
+  --c-group-3: #ffd54a;
+  --c-group-4: #b48cff;
+  --c-group-5: #4fd1c5;
+  --c-group-6: #e0a96d;
+}
+
+/* ---- Light theme ---------------------------------------------------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f4ef;
+  --bg-stage: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-raised: #eeebe4;
+  --line: #d6d1c6;
+  --line-soft: #ebe7de;
+  --text: #1d2230;
+  --text-muted: #5d6475;
+  --accent: #1f6fb2;
+  --accent-contrast: #ffffff;
+
+  --c-force: #2e7d0e;       /* light / print: every colour of the code has contrast ≥ 4.5 on white (legible on paper) */
+  --c-reaction: #e0226a;
+  --c-distance: #1a4f8f;
+  --c-moment: #b88400;
+  --c-cw: var(--c-moment);
+  --c-ccw: var(--c-moment);
+  --c-pivot: #1d2230;
+  --c-object: #6c7385;
+  --c-object-fill: #e7e4dc;
+  --c-guide: #9a9fab;
+  --c-piece: #ffd000;
+  --c-piece-edge: #6b5200;   /* a thin dark edge so the yellow reads on white */
+  --c-angle: #7b4fc4;
+  --c-stress: #0f8a7e;
+  --c-normal: #8a44ba;       /* light / print: a lighter mauve, still contrast 5.8 on white */
+  --c-tension: #e0004f;
+  --c-compression: #0057d9;
+  --c-fibre: #c3c7cd;
+  --c-shear: #06a5d2;       /* light / print: a LIGHT sky blue, far lighter than the dark green loads (lines, fills, arrows) */
+  --c-shear-text: #09708e;  /* the same blue, darker, for V written as text (labels, formulas): legible on paper */
+  --c-bending: #c05600;
+  --c-velocity: #1565c0;
+  --c-vx: #00805a;
+  --c-vy: #d32f2f;
+  --c-spring: #00796b;
+  --c-total: #3c8d2f;
+  --c-weight: #aa00aa;      /* light: hue moved to purple-magenta (300°), full saturation, so it stands apart from the red v_y (ΔE2000 34) */
+  --c-func: #1565a8;        /* contrast ≥ 4.5 on white, like the rest of the code */
+  --c-area: #b25e00;
+  --c-area-neg: #6f42c1;
+  --c-dx: #2e7d32;
+  --c-func2: #b0125b;
+  --c-num: #1560bd;
+  --c-var: #1d2230;
+  --c-ring-a: #0b3d91;
+  --c-ring-1: #a80000;         /* x₁ red: pure hue 0°, sat 100 %, DARK (value 66 %) */
+  --c-ring-2: #ff4fb0;         /* x₂ pink: hue 327°, sat 69 %, LIGHT (value 100 %): far from the dark red in all three */
+  --c-poly: #2b2f3a;
+  --c-track-a: var(--c-ring-a);
+  --c-track-x: #5cb800;        /* one x green: yellow-green 90°, sat 100 %, LIGHT (value 72 %) */
+  --c-track-m1: var(--c-ring-1);
+  --c-track-y: #00a8d6;        /* the other x cyan: 193°, sat 100 %, bright (value 84 %): far from the green (hue) and from the dark blue of a (value) */
+  --c-track-m2: var(--c-ring-2);
+  --c-piece-text: #7a5c00;  /* the yellow of the piece, dark enough to read on white */
+  --c-success: #3c8d2f;
+  --c-right: #1a7f45;
+  --c-on-right: #ffffff;
+  --c-wrong: #d32f2f;
+  --c-why: #a85400;
+  --c-subst: #8e44d6;
+  --c-warning: #b88400;
+
+  --c-group-1: #c2185b;
+  --c-group-2: #1f7fb5;
+  --c-group-3: #a07000;
+  --c-group-4: #6f42c1;
+  --c-group-5: #0f8a7e;
+  --c-group-6: #9a5b1e;
+}

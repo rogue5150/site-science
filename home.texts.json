@@ -1,0 +1,40 @@
+{
+  "en": {
+    "title": "Science — interactive applets",
+    "hero": "Science you can touch",
+    "lead": "Drag the forces, move the sliders, watch every figure react. Choose a course, then a lesson.",
+    "perks": ["Phone, tablet and computer", "English · Français", "Free, nothing to install"],
+    "lesson": "lesson",
+    "lessons": "lessons",
+    "part": "part",
+    "parts": "parts",
+    "open": "Open the lesson",
+    "tipsTitle": "Good to know",
+    "tips": [
+      "Each lesson has several parts: choose one in the menu at the top of the lesson.",
+      "Double-click (double-tap) a slider to reset it; double-click its value to type a number.",
+      "“Display” changes the size of texts and lines; “⤓ Image” saves the figure."
+    ],
+    "language": "Language",
+    "toggleTheme": "Light / dark"
+  },
+  "fr": {
+    "title": "Sciences — applets interactifs",
+    "hero": "Les sciences à portée de doigt",
+    "lead": "Tire sur les forces, bouge les curseurs, regarde chaque figure réagir. Choisis un cours, puis une leçon.",
+    "perks": ["Téléphone, tablette et ordinateur", "English · Français", "Gratuit, rien à installer"],
+    "lesson": "leçon",
+    "lessons": "leçons",
+    "part": "partie",
+    "parts": "parties",
+    "open": "Ouvrir la leçon",
+    "tipsTitle": "Bon à savoir",
+    "tips": [
+      "Chaque leçon a plusieurs parties : choisis-en une dans le menu en haut de la leçon.",
+      "Double-clic (double tap) sur un curseur : il revient à sa valeur de départ ; double-clic sur sa valeur : tape un nombre.",
+      "« Présentation » change la taille des textes et des traits ; « ⤓ Image » enregistre la figure."
+    ],
+    "language": "Langue",
+    "toggleTheme": "Clair / sombre"
+  }
+}

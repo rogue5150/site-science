@@ -1,0 +1,84 @@
+{
+  "title": "Le lanceur",
+  "topic": "energy",
+  "scenes": {
+    "launcher": {
+      "tab": "Le lanceur",
+      "ariaLabel": "Une balle lancée vers le haut par un ressort comprimé.",
+      "labels": {
+        "sliders": {
+          "m": "Masse m",
+          "k": "Raideur du ressort k",
+          "x0": "Compression x₀",
+          "f": "Frottement de l'air f",
+          "yRef": "Niveau zéro y₀"
+        },
+        "ground": "sol",
+        "defs": [
+          [
+            "x_0",
+            "compression du ressort au départ"
+          ],
+          [
+            "f",
+            "force de frottement de l'air, toujours contre le mouvement"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Le ressort lance la balle",
+          "text": "<p>Le ressort est comprimé de {distance:x₀} et retient la balle. Quand on le lâche, il se détend : son énergie {spring:U_D} devient l'énergie de mouvement {velocity:K} de la balle (et un peu de {weight:U_G}, car elle monte déjà).</p>",
+          "goal": "Amène B au moment où la balle quitte le ressort.",
+          "success": "x_B = 0 : U_D = 0, l'énergie du ressort est passée dans la balle.",
+          "check": {
+            "cB": [
+              null,
+              0
+            ],
+            "tB": [
+              0.01,
+              null
+            ],
+            "kShareB": [
+              0.4,
+              null
+            ]
+          },
+          "setup": {}
+        },
+        {
+          "title": "Jusqu'en haut",
+          "text": "<p>La balle monte, ralentit et s'arrête un instant au sommet : toute son énergie est alors {weight:U_G} = m · g · h.</p>",
+          "goal": "Amène B au point le plus haut.",
+          "success": "Au sommet, v = 0 : K = 0, l'énergie du ressort est devenue de la hauteur.",
+          "check": {
+            "absVB": [
+              null,
+              0.1
+            ],
+            "hB": [
+              0.6,
+              null
+            ]
+          },
+          "setup": {}
+        },
+        {
+          "title": "Exercice",
+          "text": "<p>½ · k · x₀² + m · g · h_A = m · g · h_max (sans frottement). Avec m = 0,5 [kg] et k = 300 [N/m], quelle compression faut-il ?</p>",
+          "goal": "Règle la compression x₀ pour que la balle monte à 2 [m] (à 0,1 [m] près).",
+          "success": "Bien vu : l'énergie du ressort ½ · k · x₀² croît comme x₀² : doubler x₀ donne 4 fois plus d'énergie.",
+          "check": {
+            "hMax": [
+              1.9,
+              2.1
+            ],
+            "f": 0
+          },
+          "setup": {}
+        }
+      ]
+    }
+  }
+}

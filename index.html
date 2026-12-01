@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Science — interactive applets</title>
+  <link rel="icon" href="theme/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="theme/tokens.css">
+  <link rel="stylesheet" href="lib/applet.css">
+  <!-- The welcome page: every course, its lessons (pages) and their parts (applets), from courses.json (the only list).
+       Texts: home.texts.json. Theme and language like every applet (lib/applet.js: startTheme, savedLang). -->
+  <style>
+    body { background: var(--bg); color: var(--text); font-family: var(--font-ui); margin: 0; }
+    .home-top { box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: var(--space-3); max-width: 1040px; margin: 0 auto; padding: var(--space-3) var(--space-4); }
+    .home-top .brand { display: flex; align-items: center; gap: var(--space-2); font-weight: 700; font-size: var(--fs-lg); color: var(--text); text-decoration: none; margin-right: auto; }
+    .home-top #lang { margin-left: auto; }
+    main { max-width: 1040px; margin: 0 auto; padding: 0 var(--space-4) var(--space-6); }
+
+    .hero { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-6) var(--space-5);
+      background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), var(--bg-panel); }
+    .hero h1 { font-size: clamp(1.7rem, 6vw, 2.6rem); line-height: 1.1; margin: 0 0 var(--space-3); letter-spacing: -0.01em; }
+    .hero p { font-size: var(--fs-lg); color: var(--text-muted); margin: 0; max-width: 34em; line-height: 1.45; }
+    .perks { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: var(--space-4) 0 0; }
+    .perks li { font-size: var(--fs-sm); padding: var(--space-1) var(--space-3); border-radius: 999px; border: 1px solid var(--line); background: var(--bg-raised); }
+    .hero-art { position: absolute; right: -10px; bottom: -14px; width: 210px; opacity: 0.9; pointer-events: none; }
+    @media (max-width: 640px) { .hero { padding: var(--space-5) var(--space-4); } .hero-art { width: 120px; opacity: 0.35; } }
+
+    .course { margin-top: var(--space-6); }
+    .course-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+    .course-head h2 { margin: 0; font-size: var(--fs-xl); }
+    .course-head small { color: var(--text-muted); font-size: var(--fs-sm); }
+    .badge { flex: none; width: 44px; height: 44px; border-radius: var(--radius-md); display: grid; place-items: center; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 16%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+    .badge svg { width: 28px; height: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-3); }
+    .card-link { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      background: var(--bg-panel); transition: border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+    .card-link:hover, .card-link:focus-within { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px -16px var(--accent); }
+    @media (prefers-reduced-motion: reduce) { .card-link { transition: none; } .card-link:hover, .card-link:focus-within { transform: none; } }
+    .card-link h3 { margin: 0; font-size: var(--fs-lg); }
+    .card-link h3 a { color: var(--text); text-decoration: none; }
+    .card-link h3 a::after { content: ""; position: absolute; inset: 0; }   /* the whole card opens the lesson */
+    .card-link { position: relative; }
+    .card-link .count { color: var(--text-muted); font-size: var(--fs-sm); }
+    .parts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .parts a { position: relative; z-index: 1; display: inline-block; font-size: var(--fs-sm); padding: var(--space-1) var(--space-3); border-radius: 999px;
+      border: 1px solid var(--line); background: var(--bg-raised); color: var(--text); text-decoration: none; }
+    .parts a:hover { border-color: var(--accent); color: var(--accent); }
+    .parts b { color: var(--text-muted); font-weight: 600; margin-right: 2px; }
+    .open { margin-top: auto; color: var(--accent); font-weight: 600; font-size: var(--fs-sm); }
+
+    .tips { margin-top: var(--space-6); border: 1px dashed var(--line); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5); }
+    .tips h2 { margin: 0 0 var(--space-2); font-size: var(--fs-lg); }
+    .tips ul { margin: 0; padding-left: 1.2em; color: var(--text-muted); line-height: 1.6; }
+    footer { text-align: center; color: var(--text-muted); font-size: var(--fs-sm); padding: var(--space-5) var(--space-4); }
+  </style>
+</head>
+<body>
+  <header class="home-top">
+    <a class="brand" href="./"><img src="theme/logo.svg" alt="" width="32" height="32"><span>Science</span></a>
+    <select class="lang-select" id="lang" aria-label="Language"></select>
+    <button class="btn btn-ghost theme-toggle" type="button" id="theme" aria-label="Light / dark" title="Light / dark">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </header>
+  <main>
+    <section class="hero">
+      <h1 id="hero"></h1>
+      <p id="lead"></p>
+      <ul class="perks" id="perks"></ul>
+      <!-- a lever on its pivot, a given force (lime) and its moment (yellow): the house colour code -->
+      <svg class="hero-art" viewBox="0 0 200 140" aria-hidden="true">
+        <path d="M20 118 H180" stroke="var(--c-guide)" stroke-width="2" stroke-dasharray="4 5"/>
+        <path d="M100 118 L86 140 H114 Z" fill="var(--c-object)"/>
+        <rect x="22" y="104" width="160" height="10" rx="5" fill="var(--c-object)" transform="rotate(-10 100 112)"/>
+        <circle cx="100" cy="112" r="5" fill="var(--c-pivot)"/>
+        <path d="M168 18 V80" stroke="var(--c-force)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M156 70 L168 94 L180 70 Z" fill="var(--c-force)"/>
+        <path d="M70 70 A44 44 0 0 1 130 70" fill="none" stroke="var(--c-moment)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M134 60 L136 78 L120 72 Z" fill="var(--c-moment)"/>
+      </svg>
+    </section>
+    <div id="courses"></div>
+    <section class="tips"><h2 id="tips-title"></h2><ul id="tips"></ul></section>
+  </main>
+  <footer id="footer"></footer>
+  <script type="module">
+    import { brand } from "./theme/brand.js";
+    import { startTheme, toggleTheme, savedLang, rememberLang } from "./lib/applet.js";
+
+    const params = new URLSearchParams(location.search);
+    startTheme(params);
+    document.getElementById("theme").addEventListener("click", toggleTheme);
+
+    // a small drawing for each course (in its accent badge); a course without one: its first letter
+    const ICONS = {
+      rm: '<svg viewBox="0 0 28 28"><rect x="3" y="9" width="22" height="4" rx="1" fill="currentColor"/><path d="M6 13 L3 19 H9 Z M22 13 L19 19 H25 Z" fill="currentColor" opacity=".7"/><path d="M14 2 V8" stroke="currentColor" stroke-width="2"/></svg>',
+      mechanics: '<svg viewBox="0 0 28 28"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="9" r="2.6" fill="currentColor"/></svg>',
+      integration: '<svg viewBox="0 0 28 28"><path d="M3 23 H25" stroke="currentColor" stroke-width="1.6"/><path d="M5 23 V16 Q11 6 17 12 T25 9 V23 Z" fill="currentColor" opacity=".35"/><path d="M5 16 Q11 6 17 12 T25 9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>',
+      algebra: '<svg viewBox="0 0 28 28"><text x="14" y="19" text-anchor="middle" font-size="15" font-style="italic" font-weight="700" fill="currentColor" font-family="var(--font-math)">x²</text></svg>',
+    };
+
+    const courses = await (await fetch("courses.json")).json();
+    const texts = await (await fetch("home.texts.json")).json();
+    const codes = brand.languages.map((l) => l.code);
+    const fromDevice = (navigator.language || "").slice(0, 2);
+    let lang = [params.get("lang"), savedLang(), fromDevice, brand.defaultLang].find((l) => codes.includes(l));
+
+    const select = document.getElementById("lang");
+    select.innerHTML = brand.languages.map((l) => `<option value="${l.code}">${l.label}</option>`).join("");
+    select.addEventListener("change", () => { lang = select.value; rememberLang(lang); render(); });
+
+    function render() {
+      const t = { ...texts.en, ...texts[lang] }, tr = (o) => o?.[lang] || o?.en || "";
+      document.documentElement.lang = lang;
+      document.title = t.title;
+      select.value = lang;
+      select.setAttribute("aria-label", t.language);
+      document.getElementById("theme").title = t.toggleTheme;
+      document.getElementById("theme").setAttribute("aria-label", t.toggleTheme);
+      document.getElementById("hero").textContent = t.hero;
+      document.getElementById("lead").textContent = t.lead;
+      document.getElementById("perks").innerHTML = t.perks.map((p) => `<li>${p}</li>`).join("");
+      document.getElementById("tips-title").textContent = t.tipsTitle;
+      document.getElementById("tips").innerHTML = t.tips.map((p) => `<li>${p}</li>`).join("");
+      document.getElementById("footer").textContent = brand.footerNote;
+      const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
+      document.getElementById("courses").innerHTML = courses.courses.map((c) => `
+        <section class="course">
+          <div class="course-head">
+            <span class="badge">${ICONS[c.id] || `<b>${tr(c.title)[0]}</b>`}</span>
+            <div><h2>${tr(c.title)}</h2><small>${plural(c.pages.length, t.lesson, t.lessons)}</small></div>
+          </div>
+          <div class="grid">${c.pages.map((p) => {
+            const page = courses.pages[p], url = `pages/${p}/?lang=${lang}`, n = page.applets.length;
+            return `
+            <article class="card-link">
+              <h3><a href="${url}">${tr(page.title)}</a></h3>
+              <span class="count">${plural(n, t.part, t.parts)}</span>
+              ${n > 1 ? `<ol class="parts">${page.applets.map((a, i) => `<li><a href="pages/${p}/?lang=${lang}&scene=${a}"><b>${i + 1}.</b> ${tr(courses.applets[a].title)}</a></li>`).join("")}</ol>` : ""}
+              <span class="open">${t.open} →</span>
+            </article>`;
+          }).join("")}</div>
+        </section>`).join("");
+    }
+    render();
+  </script>
+</body>
+</html>

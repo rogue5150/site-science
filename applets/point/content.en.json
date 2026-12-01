@@ -1,0 +1,170 @@
+{
+  "title": "Force and point",
+  "topic": "moments",
+  "scenes": {
+    "point": {
+      "tab": "Force and point",
+      "ariaLabel": "A force applied at a point A, and a point C, on an x–y grid. Both points and the force can be dragged.",
+      "labels": {
+        "force": "Force",
+        "phi": "Angle of F from the x axis",
+        "xA": "x of A",
+        "yA": "y of A",
+        "xC": "x of C",
+        "yC": "y of C",
+        "noTurn": "No turning",
+        "unknownsList": "M",
+        "methods": {
+          "direct": "1 · Direct: F · d",
+          "cartesian": "2 · Cartesian",
+          "polar": "3 · Polar",
+          "vector": "4 · Vector product"
+        },
+        "polarNote": "F_r acts along CA, through C: lever arm d_r = 0, no moment. Only F_θ turns, with lever arm r = CA.",
+        "vectorNote": "|M_C| is the area of the parallelogram built on vec(CA) and vec(F). ⊙ = out of the page (+), ⊗ = into the page (−).",
+        "defs": {
+          "P": [
+            "C",
+            "the point C about which the moment is calculated"
+          ],
+          "A": [
+            "A",
+            "the point where the force is applied"
+          ],
+          "F": [
+            "vec(F), F",
+            "the force applied at A; F is its magnitude (always positive)"
+          ],
+          "M": [
+            "vec(M_C), M",
+            "the moment of vec(F) about C: a vector perpendicular to the page (⊙ out of it, ⊗ into it). M is its value: its z component (+ counterclockwise, − clockwise), or its magnitude when values are shown positive."
+          ],
+          "r": [
+            "r",
+            "the distance CA, from C to the point of application A (solid segment on the drawing)"
+          ],
+          "theta": [
+            "θ",
+            "the angle at A between the line CA (the line CA, i.e. the segment r, continued beyond A by a dotted line) and the force vec(F). Signed: measured from the extension of CA to vec(F), + counterclockwise. Acute: the angle between the two lines, from 0 to 90 [°]."
+          ],
+          "alpha": [
+            "α",
+            "the angle of the handle (line OA) from the x axis"
+          ],
+          "phi": [
+            "φ",
+            "the angle of the force vec(F) from the x axis (dotted horizontal through A). Signed: + counterclockwise. Acute: between the line of action and the horizontal, from 0 to 90 [°]."
+          ],
+          "d": [
+            "d",
+            "the lever arm: the perpendicular distance from C to the line of action of vec(F) (dashed)"
+          ],
+          "Fxy": [
+            "vec(F_x), vec(F_y)",
+            "the components of vec(F) along the x and y axes; F_x, F_y are their values"
+          ],
+          "dxy": [
+            "d_x, d_y",
+            "the lever arms of vec(F_x) and vec(F_y): perpendicular distances from C to their lines of action"
+          ],
+          "xyA": [
+            "x_A, y_A ; x_C, y_C",
+            "the coordinates of A and of C; x_A − x_C and y_A − y_C give the position of A relative to C"
+          ],
+          "Frt": [
+            "vec(F_r), vec(F_θ)",
+            "the radial component of vec(F) (along CA) and its angular component (perpendicular to CA); F_r, F_θ are their values"
+          ],
+          "vecPA": [
+            "vec(CA)",
+            "the position vector from C to A"
+          ],
+          "equiv": [
+            ":",
+            "on the drawing, vec(F) : 40 [N] reads “vec(F) has the value 40 [N]”: a vector is not a number, so it is never written “= 40 [N]”. In the formulas, F = 40 [N] (without arrow) is a number: the magnitude."
+          ]
+        }
+      },
+      "steps": [
+        {
+          "title": "A force and a point",
+          "text": "<p>No spanner this time, just the essentials: a force {force:vec(F)} applied at a point A, and a point C. The moment {moment:vec(M_C)} measures how strongly {force:vec(F)} would turn things around C.</p><p>Drag A (blue dot), C (white dot) and the tip of {force:vec(F)}, or use the sliders: x_A, y_A, x_C and y_C are the coordinates of A and C, φ is the angle of {force:vec(F)} from the x axis.</p><p>The same force has a different moment about each point.</p>",
+          "goal": "Move only C. How does M change?",
+          "setup": {
+            "F": 50,
+            "phi": 120,
+            "xA": 3,
+            "yA": 1.5,
+            "xC": 1,
+            "yC": 1
+          },
+          "method": "direct"
+        },
+        {
+          "title": "Zero moment",
+          "text": "<p>The moment is {moment:M} = {force:F} · {distance:d}, where {distance:d} is the lever arm: the perpendicular distance from C to the line of action of {force:vec(F)} (dashed).</p><p>If C is on the line of action, the lever arm is zero, so the moment is zero, however strong the force.</p>",
+          "goal": "Place C on the line of action of F, away from A: make M = 0 [N·m].",
+          "success": "d = 0 [m], so M = F · 0 = 0 [N·m]. A force never turns things around a point of its own line of action.",
+          "check": {
+            "absM": [
+              null,
+              0.001
+            ],
+            "r": [
+              0.4,
+              null
+            ],
+            "F": [
+              1,
+              null
+            ]
+          },
+          "setup": {
+            "F": 50,
+            "phi": 135,
+            "xA": 3,
+            "yA": 1.5,
+            "xC": 1,
+            "yC": 1
+          },
+          "method": "direct"
+        },
+        {
+          "title": "Four methods, any point",
+          "text": "<p>All four methods work for any point C. With coordinates, use the position of A <b>relative to C</b>:</p><p class=\"formula\">{moment:M_C} = (x_A − x_C) · {force:F_y} − (y_A − y_C) · {force:F_x}</p><p>The vector product does the same with the vector vec(CA) = (x_A − x_C ; y_A − y_C).</p>",
+          "goal": "Choose each method in the formulas box: do they all give the same M?",
+          "setup": {
+            "F": 60,
+            "phi": 150,
+            "xA": 4,
+            "yA": 2.5,
+            "xC": 1.5,
+            "yC": 1
+          },
+          "method": "cartesian"
+        },
+        {
+          "title": "Challenge: a given moment",
+          "text": "<p>Keep the force as it is. Find a point C where the moment of {force:vec(F)} is 100 [N·m] clockwise (−).</p>",
+          "goal": "Move C to get M = 100 [N·m] clockwise (−).",
+          "success": "For example a lever arm d = 2 [m] on the correct side: M = 50 · 2 = 100 [N·m].",
+          "check": {
+            "M": [
+              -100.5,
+              -99.5
+            ]
+          },
+          "setup": {
+            "F": 50,
+            "phi": 90,
+            "xA": 3,
+            "yA": 1,
+            "xC": 1,
+            "yC": 1
+          },
+          "method": "direct"
+        }
+      ]
+    }
+  }
+}

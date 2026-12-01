@@ -1,0 +1,346 @@
+{
+  "title": "The beam: N, V, M",
+  "topic": "efforts",
+  "scenes": {
+    "beam": {
+      "tab": "The beam: N, V, M",
+      "ariaLabel": "A beam on supports, cut at S, with the part studied and the removed part.",
+      "labels": {
+        "support": "Supports",
+        "supportSimple": "Pin + roller",
+        "supportCantilever": "Fixed end",
+        "side": "Part studied",
+        "sideLeft": "Left",
+        "sideRight": "Right",
+        "sliders": {
+          "x": "Cut",
+          "xA": "Pin",
+          "xB": "Roller",
+          "L": "Length",
+          "xF": "Fixed end"
+        },
+        "unknownsList": "N, V, M",
+        "diagrams": "Diagrams",
+        "diagramsOff": "Hidden",
+        "studied": "part studied",
+        "removed": "removed part (imagined)",
+        "partLeft": "left",
+        "partRight": "right",
+        "action": "vec(N), vec(V), vec(M): action of the {removed} part (removed) on the {studied} part (studied)",
+        "reactionsRow": "Reactions (equilibrium of the whole beam)",
+        "studyLeft": "Equilibrium of the <b>left</b> part (from the left end to S): only the loads applied to this part count, plus {normal:N}, {shear:V}, {bending:M} on the cut face.",
+        "studyRight": "Equilibrium of the <b>right</b> part (from S to the end): only the loads applied to this part count, plus {normal:N}, {shear:V}, {bending:M} on the cut face.",
+        "conventionNote": "Signs of the terms read on the drawing (x →, y ↑, ↺ +). {normal:N}, {shear:V}, {bending:M} are assumed in their positive orientation (dashed): a negative result means they act the other way.",
+        "traction": "Here N > 0: the beam is pulled (tension).",
+        "compression": "Here N < 0: the beam is squeezed (compression).",
+        "defs": {
+          "S": [
+            "S",
+            "the cut section (the point of the beam where we cut)"
+          ],
+          "O": [
+            "A, B, C…",
+            "the remarkable points, named from left to right: start of the beam, supports, forces, couples, start, middle and end of the distributed loads, end of the beam; every position is measured from the left end of the beam"
+          ],
+          "x": [
+            "x",
+            "the position of the cut"
+          ],
+          "L": [
+            "L",
+            "the length of the beam (adjustable, 8 [m] at first)"
+          ],
+          "xAB": [
+            "x_A, x_C…",
+            "the position of a support (the index is the name of its point)"
+          ],
+          "F": [
+            "F_D, x_D, φ_D",
+            "a point force, named after the point where it acts (here D), the position of that point, its acute angle with the beam (in the controls: F_1…F_4 / F_D)"
+          ],
+          "Fxy": [
+            "F_Dx, F_Dy",
+            "the magnitudes of the components of vec(F_D) along the beam and across it"
+          ],
+          "C": [
+            "C_C, x_C",
+            "a point couple, named after its point (here C) (magnitude, ↺ or ↻), and its position"
+          ],
+          "q": [
+            "q_BD, x_B, x_D",
+            "a uniform distributed load [N/m], named after its two ends (here from B to D)"
+          ],
+          "Q": [
+            "Q_C, |BD|, e_C",
+            "the resultant of q_BD: Q_C = q_BD · |BD| (|BD| = length from B to D), at its middle C; if the cut S falls inside the load, only the portion on the part studied counts: Q_BS = q_BD · |BS|; e = distance from S to the resultant"
+          ],
+          "R": [
+            "F_Ax, F_Ay, F_E, M_A",
+            "the support reactions, named like forces after the support's point: the pin (or fixed end) at A gives the components F_Ax and F_Ay, the roller at E the vertical force F_E, the fixed end also the moment M_A; from the equilibrium of the whole beam, drawn in their real orientation"
+          ],
+          "N": [
+            "N",
+            "the normal force: along the beam; N > 0 = tension (it pulls on the cut face)"
+          ],
+          "V": [
+            "V",
+            "the shear force: across the beam; V > 0 = downward on the left part, upward on the right part"
+          ],
+          "M": [
+            "M",
+            "the bending moment; M > 0 = the beam bends into a \"smile\" (↺ on the left part, ↻ on the right part)"
+          ]
+        },
+        "params": {
+          "F": [
+            "Force",
+            "Position",
+            "Inclination"
+          ],
+          "C": [
+            "Couple",
+            "Position",
+            ""
+          ],
+          "q": [
+            "Intensity",
+            "Start",
+            "End"
+          ]
+        },
+        "size": "Size of N, V, M",
+        "sizeFixed": "Fixed",
+        "sizeValue": "By value",
+        "moveUp": "Move up",
+        "moveDown": "Move down",
+        "plotHeight": "Height of the diagram",
+        "labelGroups": {
+          "loads": "Loads",
+          "reactions": "Reactions",
+          "cut": "N, V, M"
+        },
+        "groups": {
+          "supports": "Beam and supports",
+          "cut": "Cut",
+          "loads": "Loads"
+        },
+        "grid": "Scale grid",
+        "gridLabels": {
+          "x": "Graduation",
+          "N": "Graduation",
+          "V": "Graduation",
+          "M": "Graduation"
+        },
+        "cutShow": "Cut",
+        "cutOn": "Shown",
+        "cutOff": "Hidden",
+        "orientation": "Orientation",
+        "dirNames": {
+          "F": [
+            "along the inclination",
+            "opposite orientation"
+          ],
+          "C": [
+            "counterclockwise (+)",
+            "clockwise (−)"
+          ],
+          "q": [
+            "downward",
+            "upward"
+          ]
+        },
+        "gridH": "Vertical scale",
+        "gridV": "Horizontal scale",
+        "curves": "Curves",
+        "resultant": "Resultant",
+        "addLoad": {
+          "F": "Force",
+          "C": "Couple",
+          "q": "Distributed"
+        },
+        "removeLoad": "Remove this load",
+        "noLoads": "No load on the beam: add one.",
+        "plotValues": "Values",
+        "plotJumps": "Jumps (F, C)",
+        "scaleLabel": "Max scale",
+        "scaleFixed": "Fixed scale (else automatic)",
+        "axisX": "x axis",
+        "plotHeightShort": "Height",
+        "autoFit": "Auto",
+        "autoFitTitle": "See everything: height, scale and graduation of the diagrams chosen automatically"
+      },
+      "steps": [
+        {
+          "title": "Cutting the beam",
+          "text": "<p>To know what happens <b>inside</b> the beam, we imagine cutting it at a section {guide:S}, at a distance x from the left end of the beam.</p><p>We keep one part: the <b>part studied</b>. The other part, the <b>removed part</b>, was acting on it through the section. We replace it by its action on the cut face: two forces and a moment, the <b>internal forces</b> {normal:vec(N)}, {shear:vec(V)} and {bending:vec(M)}.</p><p>The part studied is in equilibrium: these three unknowns follow from ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0 and ΣM<sub>S</sub> = 0.</p>",
+          "goal": "Move the cut to x = 6 [m].",
+          "check": {
+            "x": [
+              5.9,
+              6.1
+            ]
+          },
+          "success": "The internal forces change with x: every section of the beam has its own.",
+          "setup": {
+            "x": 2
+          }
+        },
+        {
+          "title": "From the left or from the right",
+          "text": "<p>We can study the left part <b>or</b> the right part: both are in equilibrium.</p><p>On the cut, the right part acts on the left one and the left part acts on the right one: these are mutual actions, opposite. That is why the arrows of N, V and M point in opposite orientations on the two faces.</p>",
+          "goal": "Study the right part instead of the left one.",
+          "check": {
+            "side": "right"
+          },
+          "success": "Same N, same V, same M: the sign convention is designed so that both sides give the same result.",
+          "setup": {
+            "x": 2
+          }
+        },
+        {
+          "title": "The positive conventions",
+          "text": "<p>The sign of N, V and M does not depend on axes, but on what they do to the beam:</p><ul><li>{normal:N} > 0: <b>tension</b>, N pulls on the cut face;</li><li>{shear:V} > 0: downward on the face of the left part, upward on the face of the right part;</li><li>{bending:M} > 0: the beam bends into a \"smile\" (bottom fibres stretched): ↺ on the left part, ↻ on the right part.</li></ul><p>On the drawing, the unknowns are dashed, in their positive orientation. The sign of the result says whether that orientation is right. The \"Real orientation\" choice shows their true orientation.</p>",
+          "goal": "Put the cut where |M| is largest.",
+          "check": {
+            "atMaxM": true
+          },
+          "success": "For a single force on two supports, the bending moment is largest under the force.",
+          "setup": {
+            "x": 2
+          }
+        },
+        {
+          "title": "The shear force changes sign",
+          "text": "<p>Look at the diagram of {shear:V}: it is constant between forces and jumps at each force.</p><p>When the cut passes the force, the force changes side: it no longer acts on the left part.</p>",
+          "goal": "Put the cut to the right of the force: V becomes negative.",
+          "check": {
+            "V": [
+              null,
+              -1
+            ]
+          },
+          "success": "To the right of the force, V is the opposite of the reaction of the right-hand support: the jump is exactly F_By.",
+          "setup": {
+            "x": 2
+          }
+        },
+        {
+          "title": "The fixed end",
+          "text": "<p>A <b>fixed end</b> prevents displacement <b>and</b> rotation: it has three reactions, {reaction:F_Ax}, {reaction:F_Ay} and a moment {reaction:M_A}.</p><p>The beam is a cantilever: it bends downward into a \"frown\", so M < 0.</p>",
+          "goal": "Find where |M| is largest.",
+          "check": {
+            "atMaxM": true,
+            "support": "cantilever"
+          },
+          "success": "At the fixed end: that is where the beam is most likely to break.",
+          "setup": {
+            "support": "cantilever",
+            "x": 4,
+            "items": {
+              "F1": {
+                "a": 6
+              }
+            }
+          }
+        },
+        {
+          "title": "The normal force",
+          "text": "<p>An inclined force has a component <b>along</b> the beam, {force:F_Bx}: it stretches or squeezes the beam. That is the normal force {normal:N}.</p><p>Note: between A and the force, N comes from the reaction {reaction:F_Ax}; beyond the force, nothing pulls any more: N = 0.</p>",
+          "goal": "Make N zero by changing the inclination of the force (without moving the cut).",
+          "check": {
+            "absN": [
+              null,
+              1
+            ]
+          },
+          "success": "A force perpendicular to the beam: no normal force.",
+          "setup": {
+            "x": 2,
+            "items": {
+              "F1": {
+                "phi": 60
+              }
+            }
+          }
+        },
+        {
+          "title": "A point couple",
+          "text": "<p>A <b>couple</b> {force:vec(C_B)} turns the beam without pushing it: it has no force component.</p><p>In the equilibrium of the part, it appears only in ΣM<sub>S</sub> = 0, and only if it acts on the part studied.</p>",
+          "goal": "Move the cut past the couple (x > 4 [m]) and watch the diagram of M.",
+          "check": {
+            "x": [
+              4.1,
+              null
+            ]
+          },
+          "success": "M jumps by C_B at the couple, while V does not change: a couple does not push the beam.",
+          "setup": {
+            "x": 2,
+            "sel": "C1",
+            "items": {
+              "F1": {
+                "on": false
+              },
+              "C1": {
+                "on": true,
+                "C": 1000,
+                "b": 4
+              }
+            }
+          }
+        },
+        {
+          "title": "A distributed load",
+          "text": "<p>A <b>uniform distributed load</b> {force:q_AC} [N/m] acts over a length, here from A to C. The whole load is equivalent to its resultant {force:Q_B} = q_AC · |AC|, at the middle B (\"Resultant\" box).</p><p>For the part studied, only the portion on that part counts, here from A to the cut S: it is replaced by its resultant {force:Q_AS} = q_AC · |AS|, in the middle of AS.</p><p>So V varies linearly and M is a parabola.</p>",
+          "goal": "Find where |M| is largest.",
+          "check": {
+            "atMaxM": true
+          },
+          "success": "In the middle: M = q · L² / 8, and V = 0 there. M is largest where V changes sign.",
+          "setup": {
+            "x": 2,
+            "sel": "q1",
+            "items": {
+              "F1": {
+                "on": false
+              },
+              "q1": {
+                "on": true,
+                "q": 1000,
+                "c": 0,
+                "d": 8
+              }
+            }
+          }
+        },
+        {
+          "title": "Moving the supports",
+          "text": "<p>Supports are not always at the ends. Beyond a support, the beam overhangs: the load there bends it downward over the support.</p>",
+          "goal": "Move the roller to 6 [m].",
+          "check": {
+            "xB": [
+              5.9,
+              6.1
+            ]
+          },
+          "success": "Above this support, M < 0: the beam frowns over the support and smiles between the supports.",
+          "setup": {
+            "x": 6,
+            "sel": "q1",
+            "items": {
+              "F1": {
+                "on": false
+              },
+              "q1": {
+                "on": true,
+                "q": 1000,
+                "c": 0,
+                "d": 8
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+/* Styles specific to the moments applet. Tokens only — no raw colours. */
+.block { outline: none; }
+.block[tabindex] { cursor: grab; }
+.block:focus-visible .block-body { stroke: var(--accent); stroke-width: var(--stroke-bold); }
+.block.dragging .block-body { stroke: var(--accent); }
+.block.is-fixed .block-body { stroke-dasharray: 5 4; }
+
+.meter-track { height: 8px; border-radius: 4px; background: var(--bg-raised); overflow: hidden; margin-bottom: var(--space-2); }
+.meter-fill { height: 100%; background: currentColor; transition: width var(--dur-fast) var(--ease); }
+.verdict { font-weight: 600; margin: 0 0 var(--space-2); }
+.formula-small { font-size: var(--fs-md); border-top: 1px solid var(--line-soft); padding-top: var(--space-2); }

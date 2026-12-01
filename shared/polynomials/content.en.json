@@ -1,0 +1,20 @@
+{
+  "subtitle": "Factored form, expanded form and roots",
+  "ui": {
+    "formulas": "Formulas"
+  },
+  "common": {
+    "sliders": {
+      "a": "Coefficient a",
+      "x1": "Root x<sub>1</sub>",
+      "x2": "Root x<sub>2</sub>",
+      "x": "Value of the variable x",
+      "r": "Trial value r"
+    },
+    "keyNumbers": "numbers (fixed)",
+    "keyVariable": "variable (x)",
+    "polynomial": "Polynomial p(x)",
+    "random": "Random polynomial",
+    "newRandom": "New random polynomial"
+  }
+}

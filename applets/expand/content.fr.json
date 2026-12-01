@@ -1,0 +1,77 @@
+{
+  "title": "Forme factorisée = forme développée",
+  "topic": "polynomials",
+  "scenes": {
+    "expand": {
+      "tab": "Forme factorisée = forme développée",
+      "ariaLabel": "La courbe de p(x) = a · (x − x1) · (x − x2) et ses deux racines sur l’axe x",
+      "labels": {
+        "defs": [
+          [
+            "a, x<sub>1</sub>, x<sub>2</sub>",
+            "des nombres choisis une fois pour toutes (bleus) : le coefficient a ≠ 0 et les deux racines (x<sub>1</sub> ≤ x<sub>2</sub> : les parenthèses vont dans l’ordre croissant de leurs racines)"
+          ],
+          [
+            "x",
+            "la variable : elle peut prendre n’importe quelle valeur"
+          ],
+          [
+            "p(x)",
+            "la valeur du polynôme pour ce x"
+          ],
+          [
+            "b, c",
+            "les nombres de la forme développée, calculés à partir de a, x<sub>1</sub>, x<sub>2</sub>"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "title": "La forme factorisée",
+          "show": {},
+          "text": "<p>Sous le dessin, deux lignes : la première avec des lettres, la seconde avec les valeurs du graphique. Elles commencent par p(<i class=\"pl-var\">x</i>) = <span class=\"pl-num\"><i>a</i></span> · (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>1</sub></span>) · (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>x</i><sub>2</sub></span>). Ici <span class=\"pl-num\"><i>a</i></span>, <span class=\"pl-num\"><i>x</i><sub>1</sub></span> et <span class=\"pl-num\"><i>x</i><sub>2</sub></span> sont des <b>nombres</b> (bleus) : une fois choisis, ils ne changent plus. Seul <i class=\"pl-var\">x</i> est la <b>variable</b> : il peut prendre n’importe quelle valeur.</p><p>Chacun des cinq éléments a un <b>cercle de sa propre couleur</b> : <span class=\"pl-t pl-t-a\"><span class=\"pl-num\"><i>a</i></span></span>, <span class=\"pl-t pl-t-x\"><i class=\"pl-var\">x</i></span>, <span class=\"pl-t pl-t-m1\"><span class=\"pl-num\">− <i>x</i><sub>1</sub></span></span>, <span class=\"pl-t pl-t-y\"><i class=\"pl-var\">x</i></span> et <span class=\"pl-t pl-t-m2\"><span class=\"pl-num\">− <i>x</i><sub>2</sub></span></span>. Suis-les le long de la ligne : ils montrent où va chaque élément.</p><p>Change les curseurs (ou fais glisser les racines sur l’axe x) ; x<sub>1</sub> est toujours la plus petite racine.</p>",
+          "goal": "Mets x<sub>1</sub> = 1 : la parenthèse (x + 2) devient (x − 1).",
+          "check": {
+            "x1": 1
+          },
+          "success": "x − x<sub>1</sub> avec x<sub>1</sub> = 1 donne x − 1 ; avec x<sub>1</sub> = −2, c’était x − (−2) = x + 2."
+        },
+        {
+          "title": "Distribuer : 2 · 2 = 4 produits",
+          "show": {},
+          "text": "<p>Les flèches montrent la distributivité : <b>chaque terme de la première parenthèse multiplie chaque terme de la seconde</b>. <span class=\"pl-t pl-t-x\"><i class=\"pl-var\">x</i></span> (flèches au-dessus) multiplie <span class=\"pl-t pl-t-y\"><i class=\"pl-var\">x</i></span> et <span class=\"pl-t pl-t-m2\"><span class=\"pl-num\">− <i>x</i><sub>2</sub></span></span> ; <span class=\"pl-t pl-t-m1\"><span class=\"pl-num\">− <i>x</i><sub>1</sub></span></span> (flèches en dessous) les multiplie aussi : quatre produits, dans a · [ … ].</p><p>Chaque produit garde les cercles de ses deux éléments : rien ne se perd, rien ne s’ajoute.</p>"
+        },
+        {
+          "title": "Où va chaque élément",
+          "show": {},
+          "text": "<p>En fin de ligne, les quatre produits sont regroupés : <i class=\"pl-var\">x</i> · <i class=\"pl-var\">x</i> = <i class=\"pl-var\">x</i><sup>2</sup> ; les deux produits avec un seul <i class=\"pl-var\">x</i> font un seul terme en <i class=\"pl-var\">x</i> ; (−<span class=\"pl-num\"><i>x</i><sub>1</sub></span>) · (−<span class=\"pl-num\"><i>x</i><sub>2</sub></span>) = +<span class=\"pl-num\"><i>x</i><sub>1</sub></span> · <span class=\"pl-num\"><i>x</i><sub>2</sub></span> (moins fois moins donne plus). Puis <span class=\"pl-num\"><i>a</i></span> multiplie chaque terme.</p><p>Chaque terme de a x<sup>2</sup> + b x + c est entouré des couleurs de <b>tous les éléments qui le composent</b> : a x<sup>2</sup> de celles de a et des deux x ; b x des cinq (<span class=\"pl-num\"><i>b</i></span> = −<span class=\"pl-num\"><i>a</i></span> · (<span class=\"pl-num\"><i>x</i><sub>1</sub></span> + <span class=\"pl-num\"><i>x</i><sub>2</sub></span>)) ; <span class=\"pl-num\"><i>c</i></span> de celles de a, x<sub>1</sub> et x<sub>2</sub> (<span class=\"pl-num\"><i>c</i></span> = <span class=\"pl-num\"><i>a</i></span> · <span class=\"pl-num\"><i>x</i><sub>1</sub></span> · <span class=\"pl-num\"><i>x</i><sub>2</sub></span>).</p>"
+        },
+        {
+          "title": "Lire b et c",
+          "show": {
+            "coefficients": true
+          },
+          "text": "<p>Sur le dessin, la forme développée est tracée <b>en pointillés par-dessus</b> la forme factorisée : c’est la même courbe. <span class=\"pl-num\"><i>c</i></span> est l’endroit où la courbe coupe l’axe y.</p>",
+          "goal": "Rends b = 0.",
+          "check": {
+            "b": 0
+          },
+          "success": "b = 0 quand x<sub>2</sub> = −x<sub>1</sub> : les racines sont symétriques par rapport à 0, et la courbe aussi."
+        },
+        {
+          "title": "Le même nombre pour chaque x",
+          "show": {
+            "coefficients": true,
+            "evaluate": true
+          },
+          "text": "<p>Deux expressions sont égales quand elles donnent <b>le même nombre pour chaque valeur de <i class=\"pl-var\">x</i></b>. Choisis une valeur de <i class=\"pl-var\">x</i> (curseur ou point) : sur la courbe, p(<i class=\"pl-var\">x</i>) est le même, quelle que soit la forme qui le calcule. La seconde ligne est l’identité avec les valeurs du graphique : elle est vraie pour chaque <i class=\"pl-var\">x</i>.</p>",
+          "goal": "Mets x = 0.",
+          "check": {
+            "x": 0
+          },
+          "success": "p(0) = a · (0 − x<sub>1</sub>) · (0 − x<sub>2</sub>) = a · x<sub>1</sub> · x<sub>2</sub> = c : c est la valeur de p en x = 0."
+        }
+      ]
+    }
+  }
+}

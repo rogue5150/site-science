@@ -1,0 +1,264 @@
+{
+  "title": "Projectile motion",
+  "subtitle": "A thrown ball follows a parabola: v_x does not change, the weight changes v_y.",
+  "ui": {
+    "formulas": "Formulas"
+  },
+  "scenes": {
+    "throw": {
+      "tab": "The throw",
+      "ariaLabel": "A ball thrown from the ground, its velocity and its components.",
+      "labels": {
+        "motion": "Throw",
+        "motionParabolic": "Parabolic",
+        "motionHorizontal": "Horizontal",
+        "motionVertical": "Vertical",
+        "play": "▶ Play",
+        "pause": "⏸ Pause",
+        "speed": "Playback speed",
+        "speeds": [
+          "Normal",
+          "Slow",
+          "Very slow"
+        ],
+        "sliders": {
+          "t": "Time t",
+          "v0": "Launch speed v₀",
+          "alpha": "Launch angle α",
+          "m": "Mass m (weight m·vec(g))",
+          "alpha2": "2nd throw, angle α₂"
+        },
+        "compareShow": "Compare with a 2nd throw",
+        "complementary": "α₂ = 90 [°] − α",
+        "show": "Show",
+        "tangent": "tangent",
+        "images": "Images",
+        "imagesOff": "None",
+        "imagesPos": "Positions",
+        "imagesVec": "Vectors",
+        "graphs": "Graphs v(t)",
+        "graphsOn": "Shown",
+        "graphsOff": "Hidden",
+        "whyX": "→ {vx:Horizontally}, nothing pulls (F_x = 0): a_x = 0, so {vx:v_x} does not change.",
+        "whyY": "↓ {vy:Vertically}, {weight:m·vec(g)} pulls down: a_y = −g, so {vy:v_y} loses {g} every second.",
+        "whyYGround": "↕ {vy:Vertically}, the ground pushes up ({reaction:vec(R)}) as much as {weight:m·vec(g)} pulls: {vy:v_y = 0} stays.",
+        "groundNote": "(vec(R) + m·vec(g) = vec(0))",
+        "compareNote": "Same range when α + α₂ = 90 [°], because sin(2α) = sin(180 [°] − 2α). The higher throw stays longer in the air.",
+        "calcFor1": "calculations for throw ①",
+        "defs": [
+          [
+            "vec(v)",
+            "velocity of the ball, always tangent to the path; its value v in [m/s]"
+          ],
+          [
+            "v_x ; v_y",
+            "{vx:horizontal} and {vy:vertical} components: vec(v) = vec(v_x) + vec(v_y)"
+          ],
+          [
+            "v_0 ; α",
+            "launch speed and launch angle, measured from the ground"
+          ],
+          [
+            "v_{0y}",
+            "vertical component at launch"
+          ],
+          [
+            "β",
+            "direction of vec(v) from the horizontal"
+          ],
+          [
+            "m·vec(g)",
+            "weight of the ball, downward (g = 9.81 [m/s²])"
+          ],
+          [
+            "a_x ; a_y",
+            "accelerations = slopes of the graphs v_x(t) and v_y(t)"
+          ],
+          [
+            "R ; T",
+            "range (where the ball lands) and time of flight"
+          ],
+          [
+            "Δt",
+            "time between two images of the ball"
+          ],
+          [
+            ":",
+            "“has the value”: a vector is never equal to a number, vec(v) : 12 [m/s]"
+          ]
+        ],
+        "legendVelocity": "velocity",
+        "legendForce": "force",
+        "launchSpeed": "Launch speed v₀",
+        "shown": "Shown",
+        "hidden": "Hidden"
+      },
+      "steps": [
+        {
+          "title": "Throw the ball",
+          "text": "<p>The ball leaves the point {pivot:O} with the speed {velocity:v₀} at the angle {angle:α}. It rises, slows down, then falls back: its path is a <b>parabola</b>.</p><p>The <b>Time t</b> slider shows any moment of the flight; <b>▶ Play</b> makes the ball fly (Slow or Very slow to see better).</p>",
+          "goal": "Press ▶ Play (or drag t) until the ball lands.",
+          "success": "The ball lands at the distance R, the range.",
+          "check": {
+            "tFrac": [
+              1,
+              null
+            ]
+          },
+          "setup": {
+            "state": {
+              "alpha": 50
+            }
+          }
+        },
+        {
+          "title": "The velocity splits in two",
+          "text": "<p>The {velocity:blue} arrow is the velocity {velocity:vec(v)}. It is always <b>tangent</b> to the path (dashed line): it shows where the ball is going at that moment.</p><p>It splits into a {vx:horizontal part vec(v_x)} (green) and a {vy:vertical part vec(v_y)} (red): {velocity:vec(v)} = {vx:vec(v_x)} + {vy:vec(v_y)}. The grey dotted lines close the rectangle.</p>",
+          "goal": "Bring the ball to the top: there, vec(v_y) vanishes and vec(v) is horizontal.",
+          "success": "At the top, v_y = 0: only {vx:v_x} is left, and {velocity:vec(v)} is horizontal, tangent to the top of the parabola.",
+          "check": {
+            "absVy": [
+              null,
+              0.15
+            ],
+            "mode": "parabolic"
+          },
+          "setup": {
+            "state": {
+              "alpha": 50
+            }
+          }
+        },
+        {
+          "title": "v_x never changes",
+          "text": "<p>With <b>images</b>, you see the ball every Δt seconds, like a multi-flash photo. The green dotted lines reach the ground at <b>equal intervals</b>: the ball always moves the same horizontal distance, because {vx:v_x} stays the same.</p><p>Vertically, the gaps change: the ball rises less and less, then falls more and more.</p>",
+          "goal": "In Display, choose Images: Vectors, then move t to the end.",
+          "success": "All {vx:green} arrows have the same length; the {vy:red} arrows shrink, vanish at the top, then grow downward.",
+          "check": {
+            "images": "vec",
+            "tFrac": [
+              0.9,
+              null
+            ]
+          },
+          "setup": {
+            "state": {
+              "alpha": 55
+            },
+            "images": "pos"
+          }
+        },
+        {
+          "title": "The weight pulls on v_y",
+          "text": "<p>Only one force acts on the ball in flight (no air resistance): its weight {weight:m·vec(g)}, <b>vertical, downward</b>.</p><p>It pulls on the vertical part of the velocity: {vy:v_y} goes down by 9.81 [m/s] every second (a_y = −g). It does not pull at all on the horizontal part: {vx:v_x} does not change (a_x = 0). The graphs under the drawing show it: v_x(t) is flat, v_y(t) goes down in a straight line.</p>",
+          "goal": "Show the weight m·g⃗ (box in front of “Mass m”).",
+          "success": "{weight:m·vec(g)} points down: it changes {vy:v_y} and only {vy:v_y}. Nothing pulls horizontally: {vx:v_x} stays constant.",
+          "check": {
+            "mg": true
+          },
+          "setup": {
+            "state": {
+              "alpha": 55
+            },
+            "images": "vec",
+            "mg": false
+          }
+        },
+        {
+          "title": "Horizontal motion only",
+          "text": "<p>The ball slides on a perfectly smooth ground. The ground holds it up: its reaction {reaction:vec(R)} exactly cancels the weight {weight:m·vec(g)}. No force is left: the velocity no longer changes, the ball moves the same distance every Δt.</p><p>This is exactly what the {vx:horizontal} part of the projectile does.</p>",
+          "goal": "Choose the Horizontal motion and move t forward.",
+          "success": "v = v_x stays the same from start to end: with no force, the velocity does not change.",
+          "check": {
+            "mode": "horizontal",
+            "tFrac": [
+              0.5,
+              null
+            ]
+          },
+          "setup": {
+            "images": "pos"
+          }
+        },
+        {
+          "title": "Vertical motion only",
+          "text": "<p>Thrown straight up, the ball has no horizontal velocity: v_x = 0. The weight {weight:m·vec(g)} slows it down on the way up, stops it at the top, then speeds it up on the way down.</p><p>This is exactly what the {vy:vertical} part of the projectile does.</p>",
+          "goal": "Choose the Vertical motion and find the moment the ball stops at the top.",
+          "success": "At the top, v = 0, but the weight still pulls: the ball falls back at once.",
+          "check": {
+            "mode": "vertical",
+            "absVy": [
+              null,
+              0.15
+            ]
+          },
+          "setup": {
+            "images": "pos"
+          }
+        },
+        {
+          "title": "Compare two throws",
+          "text": "<p>Two balls leave with the same speed {velocity:v₀}, one at 30 [°], the other at 60 [°]. The first rises little and moves fast horizontally; the second rises high but moves forward slowly.</p><p>Result: they land <b>at the same place</b>.</p>",
+          "goal": "Move t to the end: which one lands first?",
+          "success": "The 30 [°] throw lands first, but at the same place: R₁ = R₂.",
+          "check": {
+            "compare": true,
+            "tFrac": [
+              1,
+              null
+            ]
+          },
+          "setup": {
+            "state": {
+              "alpha": 30,
+              "alpha2": 60,
+              "compare": true
+            }
+          }
+        },
+        {
+          "title": "Same range, two angles",
+          "text": "<p>The range is R = v₀² · sin(2α) / g. Two angles that add up to 90 [°] give the same sin(2α): 30 [°] and 60 [°], 20 [°] and 70 [°]… Only 45 [°] is alone: it is the angle of the longest range.</p>",
+          "goal": "Find another pair of angles (not 30 [°] and 60 [°]) that land at the same place.",
+          "success": "α + α₂ = 90 [°]: both throws have the same range.",
+          "check": {
+            "compare": true,
+            "rangeDiff": [
+              null,
+              0.01
+            ],
+            "alphaGap": [
+              2,
+              null
+            ],
+            "newPair": true
+          },
+          "setup": {
+            "state": {
+              "alpha": 30,
+              "alpha2": 60,
+              "compare": true
+            }
+          }
+        },
+        {
+          "title": "What about the mass?",
+          "text": "<p>A heavier ball is pulled harder by its weight. But it also takes more force to change its velocity. The two effects cancel out: a_y = −g for every mass.</p>",
+          "goal": "Raise the mass m above 1.5 [kg]: does the path change?",
+          "success": "The weight grows, but the path does not move: without air, every ball falls the same way.",
+          "check": {
+            "m": [
+              1.5,
+              null
+            ]
+          },
+          "setup": {
+            "state": {
+              "alpha": 50
+            }
+          }
+        }
+      ]
+    }
+  }
+}

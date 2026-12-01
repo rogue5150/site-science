@@ -1,0 +1,102 @@
+{
+  "title": "Diviser par (x − r) : le schéma de Horner",
+  "topic": "polynomials",
+  "scenes": {
+    "horner": {
+      "tab": "Diviser par (x − r) : le schéma de Horner",
+      "ariaLabel": "La courbe d’un polynôme p de degré 3, une valeur essayée r sur l’axe x et le reste R = p(r) en barre",
+      "labels": {
+        "defs": [
+          [
+            "p(x)",
+            "un polynôme de degré 3 : ses coefficients a<sub>3</sub>, a<sub>2</sub>, a<sub>1</sub>, a<sub>0</sub> sont des nombres (bleus)"
+          ],
+          [
+            "r",
+            "la valeur essayée : le nombre de la division par (x − r)"
+          ],
+          [
+            "q(x)",
+            "le quotient, de degré 2 : coefficients q<sub>2</sub>, q<sub>1</sub>, q<sub>0</sub>"
+          ],
+          [
+            "R",
+            "le reste, un nombre : R = p(r)"
+          ]
+        ],
+        "shifted": "Montrer (x − r) · q(x)",
+        "isRoot": "r = {r} est une racine : (x − r) est un facteur",
+        "notRoot": "r = {r} n’est pas une racine",
+        "irreducible": "q(x) n’a pas de racine réelle (Δ = {D} &lt; 0) : p = (x − r) · q(x) sur les réels"
+      },
+      "steps": [
+        {
+          "title": "Le reste est p(r)",
+          "setup": {
+            "id": "half",
+            "r": 1
+          },
+          "text": "<p>Diviser p par (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>) donne un quotient q et un reste <span class=\"pl-num\"><i>R</i></span> (un nombre) : p(<i class=\"pl-var\">x</i>) = (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>) · q(<i class=\"pl-var\">x</i>) + <span class=\"pl-num\"><i>R</i></span>. Pose <i class=\"pl-var\">x</i> = <span class=\"pl-num\"><i>r</i></span> : le facteur (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>) vaut 0, donc p(<span class=\"pl-num\"><i>r</i></span>) = 0 · q(<span class=\"pl-num\"><i>r</i></span>) + <span class=\"pl-num\"><i>R</i></span> = <span class=\"pl-num\"><i>R</i></span>.</p><p>Le reste <b>est</b> la valeur de p en <span class=\"pl-num\"><i>r</i></span> : sur le dessin, la hauteur de la courbe en <span class=\"pl-num\"><i>r</i></span> (la barre bleue). Donc <span class=\"pl-num\"><i>r</i></span> est une racine exactement quand la division tombe juste : <span class=\"pl-num\"><i>R</i></span> = 0, et alors (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>) est un facteur de p. C’est le <b>théorème du facteur</b>.</p><p>Déplace <span class=\"pl-num\"><i>r</i></span> (curseur, ou fais glisser le point rose sur l’axe x).</p>",
+          "goal": "Trouve une valeur de r avec R = 0.",
+          "check": {
+            "R": 0
+          },
+          "success": "R = p(r) = 0 : r est une racine et (x − r) est un facteur de p."
+        },
+        {
+          "title": "Le schéma de Horner",
+          "setup": {
+            "id": "half",
+            "r": 3
+          },
+          "text": "<p>Le tableau sous le dessin divise p par (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>) sans écrire aucun <i class=\"pl-var\">x</i> :</p><ol><li>première ligne : les coefficients de p, de la plus haute puissance à la plus basse ;</li><li>descends le premier coefficient sur la troisième ligne ;</li><li>multiplie-le par <span class=\"pl-num\"><i>r</i></span> (cercle de <span class=\"pl-num\"><i>r</i></span>) et écris le produit sous le coefficient suivant ;</li><li>additionne : la somme va sur la troisième ligne ; multiplie-la à nouveau par <span class=\"pl-num\"><i>r</i></span>, et ainsi de suite.</li></ol><p>La troisième ligne donne les coefficients de q (un degré de moins que p), et la dernière somme est le reste <span class=\"pl-num\"><i>R</i></span>. Étiquettes : Noms montre ce qu’est chaque case.</p>",
+          "goal": "Mets r = −2 et lis R = 0 dans la dernière case.",
+          "check": {
+            "r": -2,
+            "R": 0
+          },
+          "success": "r = −2 est une racine : p(x) = (x + 2) · q(x)."
+        },
+        {
+          "title": "(x − r) · q(x) : p descendu de R",
+          "setup": {
+            "id": "mixed",
+            "r": 0
+          },
+          "text": "<p>La courbe rose en pointillés est (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>) · q(<i class=\"pl-var\">x</i>) = p(<i class=\"pl-var\">x</i>) − <span class=\"pl-num\"><i>R</i></span> : la courbe de p descendue de <span class=\"pl-num\"><i>R</i></span>. Elle passe toujours par (<span class=\"pl-num\"><i>r</i></span> ; 0), car elle a le facteur (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>).</p><p>Quand <span class=\"pl-num\"><i>R</i></span> = 0, les deux courbes n’en font qu’une : p lui-même a le facteur (<i class=\"pl-var\">x</i> − <span class=\"pl-num\"><i>r</i></span>).</p>",
+          "goal": "Fais que les deux courbes n’en fassent qu’une.",
+          "check": {
+            "R": 0
+          },
+          "success": "R = 0 : p(x) = (x − r) · q(x)."
+        },
+        {
+          "title": "Factoriser complètement",
+          "setup": {
+            "id": "third",
+            "r": 0
+          },
+          "text": "<p>Une fois une racine <span class=\"pl-num\"><i>r</i></span> trouvée, q est de degré 2 : ses racines viennent de Δ (la partie 1 de cette page montre a · (x − x<sub>1</sub>) · (x − x<sub>2</sub>)). La dernière ligne écrit p comme produit de trois facteurs de degré 1.</p>",
+          "goal": "Trouve une racine de 3x³ − 4x² − 5x + 2 avec le curseur.",
+          "check": {
+            "R": 0
+          },
+          "success": "Une racine trouvée, Δ donne les deux autres ; l’une vaut $1/3$, que le curseur ne peut pas atteindre (la partie 4 la trouve)."
+        },
+        {
+          "title": "Quand q n’a pas de racine réelle",
+          "setup": {
+            "id": "complex",
+            "r": 0
+          },
+          "text": "<p>x³ + x² + x + 1 a la racine −1. Le quotient est q(<i class=\"pl-var\">x</i>) = <i class=\"pl-var\">x</i>² + 1 : Δ &lt; 0, pas de racine réelle. Sur les réels, p(<i class=\"pl-var\">x</i>) = (<i class=\"pl-var\">x</i> + 1) · (<i class=\"pl-var\">x</i>² + 1) est factorisé autant que possible (partie 5 : racines complexes).</p>",
+          "goal": "Trouve la racine.",
+          "check": {
+            "R": 0
+          },
+          "success": "p(x) = (x + 1) · (x² + 1)."
+        }
+      ]
+    }
+  }
+}

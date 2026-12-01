@@ -1,0 +1,153 @@
+{
+  "title": "Primitives : aire et dérivées",
+  "topic": "integration",
+  "scenes": {
+    "accumulate": {
+      "tab": "Primitives : aire et dérivées",
+      "ariaLabel": "En haut, l’aire sous f de a à x et une bande fine de x à x + Δx ; en bas, la courbe de cette aire A(x) et sa tangente",
+      "steps": [
+        {
+          "title": "L’aire qui grandit",
+          "text": "<p>Fixe le départ a et laisse bouger la fin x. L’aire de a à x est une <b>fonction de x</b> : A(x) = ∫<sub>a</sub><sup>x</sup> f(t) dt. Le dessin du bas montre sa courbe.</p><p>t n’est que le nom de la variable dans l’intégrale, pour ne pas la confondre avec la borne x.</p>",
+          "goal": "Fais glisser x (la poignée ambre sur l’axe) jusqu’à 6 ou plus, et regarde la courbe de A(x) se dessiner en bas.",
+          "check": {
+            "x": [
+              6,
+              null
+            ]
+          },
+          "success": "A(x) est l’aire de a à x : elle augmente tant que f &gt; 0.",
+          "setup": {
+            "fn": "line",
+            "a": 0,
+            "x": 0.5,
+            "dx": 0.5
+          }
+        },
+        {
+          "title": "La bande fine ΔA",
+          "text": "<p>Avancer x d’un petit pas {dx:Δx} ajoute une bande fine à l’aire : {piece-text:ΔA} = A(x + Δx) − A(x).</p><p>Cette bande est presque un rectangle de <b>hauteur</b> {func:f(x)} et de <b>largeur</b> {dx:Δx} : <b>{piece-text:ΔA} ≈ {func:f(x)} · {dx:Δx}</b>. Divise par Δx : ΔA / Δx ≈ f(x), d’autant mieux que Δx est petit. À la limite, <b>{func:f(x)} = {piece-text:dA} / {dx:dx}</b> : f est la dérivée de A, donc A est une primitive de f.</p><p>La <b>loupe</b> agrandit A autour de x pour que Δx garde toujours la même taille : plus Δx est petit, plus elle grossit, et plus la courbe de A ressemble à une droite, sa tangente.</p>",
+          "goal": "Réduis Δx jusqu’à 0,05 ou moins et compare ΔA / Δx avec f(x).",
+          "check": {
+            "dx": [
+              null,
+              0.05
+            ]
+          },
+          "success": "Quand Δx → 0, la bande devient un rectangle : ΔA / Δx → f(x). La pente de A en x vaut f(x) : A′ = f.",
+          "setup": {
+            "fn": "square",
+            "a": 0,
+            "x": 4,
+            "dx": 1
+          }
+        },
+        {
+          "title": "La pente de A, c’est f",
+          "text": "<p>La droite en tirets, en bas, est la <b>tangente</b> à A en x, de pente f(x) (dessinée dans la couleur de f). Là où f est grande, A monte vite ; là où f = 0, la tangente est horizontale.</p>",
+          "goal": "Place x là où A(x) est le plus haut (un sommet de la courbe du bas). Que vaut f(x) à cet endroit ?",
+          "check": {
+            "x": [
+              2.9,
+              3.1
+            ]
+          },
+          "success": "Au sommet de A, la tangente est horizontale : f(x) = 0. Un sommet de A est là où f s’annule.",
+          "setup": {
+            "fn": "cubic",
+            "a": 0,
+            "x": 2,
+            "dx": 0.1
+          }
+        },
+        {
+          "title": "Là où f < 0, A diminue",
+          "text": "<p>Sous l’axe x, les bandes comptent en négatif : quand x avance, l’aire A(x) <b>diminue</b>. Sa pente est f(x) &lt; 0.</p>",
+          "goal": "Trouve un endroit où A(x) diminue vite (f(x) ≤ −1).",
+          "check": {
+            "fx": [
+              null,
+              -1
+            ]
+          },
+          "success": "Une aire sous l’axe compte en négatif : A descend tant que f &lt; 0. A est une primitive de f.",
+          "setup": {
+            "fn": "sine",
+            "a": 0,
+            "x": 1,
+            "dx": 0.2
+          }
+        }
+      ],
+      "labels": {
+        "function": "Fonction f",
+        "functions": {
+          "line": "Droite",
+          "square": "Parabole",
+          "dome": "Parabole décalée",
+          "cubic": "Cubique",
+          "sine": "Sinus",
+          "cosine": "Cosinus",
+          "exp": "Exponentielle",
+          "ln": "Logarithme ln",
+          "free": "Courbe par 4 points",
+          "typed": "Formule libre"
+        },
+        "freeExpr": "f : la cubique qui passe par les 4 points",
+        "sliders": {
+          "a": "Départ a",
+          "x": "Position x",
+          "dx": "Pas Δx"
+        },
+        "slopeTag": "pente = {v}",
+        "defs": [
+          [
+            "f",
+            "la fonction (sa courbe : {func:f})"
+          ],
+          [
+            "a",
+            "où l’aire commence : A(a) = 0"
+          ],
+          [
+            "x",
+            "où l’aire s’arrête : il se déplace (poignée ambre)"
+          ],
+          [
+            "A(x)",
+            "l’aire signée de a à x : A(x) = ∫<sub>a</sub><sup>x</sup> f(t) dt, la primitive de f qui vaut 0 en a (t : la variable d’intégration)"
+          ],
+          [
+            "{dx:Δx}",
+            "un petit pas en x : la <b>largeur</b> de la bande"
+          ],
+          [
+            "{func:f(x)}",
+            "la <b>hauteur</b> de la bande en x"
+          ],
+          [
+            "{piece-text:ΔA}",
+            "l’aire de la bande de x à x + Δx : ΔA = A(x + Δx) − A(x) ≈ f(x) · Δx"
+          ],
+          [
+            "lim",
+            "la limite quand Δx → 0"
+          ],
+          [
+            "{piece-text:dA} / {dx:dx}",
+            "la dérivée de A : ΔA / Δx quand Δx → 0, la pente de la courbe de A"
+          ],
+          [
+            "A′(x)",
+            "une autre écriture de dA / dx"
+          ]
+        ],
+        "loupe": "loupe : {k} fois plus grand",
+        "primitive": "A′ = f : A est une primitive de f",
+        "play": "▶ Lecture",
+        "pause": "⏸ Pause",
+        "typedPlaceholder": "ex. x^2/4 - sin(x)"
+      }
+    }
+  }
+}

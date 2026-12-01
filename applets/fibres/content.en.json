@@ -1,0 +1,310 @@
+{
+  "title": "The beam: fibres and sections",
+  "topic": "fibres",
+  "scenes": {
+    "fibres": {
+      "tab": "The beam: fibres and sections",
+      "ariaLabel": "A beam in 3D, from the side and in cross-section, with its fibres coloured by their strain.",
+      "labels": {
+        "shape": "Section",
+        "shapes": {
+          "I": "I (IPE)",
+          "H": "H (HEB)",
+          "U": "U (channel)",
+          "C": "C (lipped)",
+          "L": "L (equal angle)",
+          "Lu": "L (unequal angle)",
+          "T": "T",
+          "square": "Solid square",
+          "squareHollow": "Hollow square (tube)",
+          "rect": "Solid rectangle",
+          "rectHollow": "Hollow rectangle (tube)",
+          "round": "Solid round",
+          "roundHollow": "Hollow round (tube)"
+        },
+        "sliders": {
+          "N": "Normal force",
+          "V": "Shear force",
+          "M": "Bending moment",
+          "Vz": "Shear force V_z",
+          "My": "Bending moment M_y",
+          "T": "Torsion moment M_x"
+        },
+        "zero": "Reset all to zero",
+        "warp": "Sections under V",
+        "warpPlane": "Plane (model)",
+        "warpReal": "Real",
+        "slices": "Slices",
+        "on": "Shown",
+        "off": "Hidden",
+        "view3d": "3D view",
+        "viewProfile": "Side view",
+        "viewSection": "Cross-section",
+        "neutralFibre": "neutral fibre",
+        "neutralAxis": "neutral axis",
+        "noNeutral": "no neutral axis in the section",
+        "notRight": "γ (shear strain)",
+        "defs": {
+          "fibre": [
+            "fibre",
+            "a thread of material parallel to the beam's axis (we picture the beam as a bundle of fibres)"
+          ],
+          "section": [
+            "cross-section",
+            "a cut through the beam perpendicular to the fibres"
+          ],
+          "axis": [
+            "strong axis, weak axis",
+            "the same section can be placed two ways: bent about its strong axis, it resists bending best; about its weak axis, it bends much more easily"
+          ],
+          "G": [
+            "G",
+            "the centre of gravity of the cross-section; the line through the G of every section is the beam's axis"
+          ],
+          "neutral": [
+            "neutral fibre",
+            "a fibre that neither lengthens nor shortens; in the section, these fibres form the neutral axis"
+          ],
+          "eps": [
+            "ε",
+            "the strain of a fibre: {tension:red} = it lengthens, {compression:blue} = it shortens, grey = it keeps its length; the brighter the colour, the larger the strain"
+          ],
+          "gamma": [
+            "γ",
+            "the shear strain: the change of the right angle between a section and the fibres"
+          ],
+          "NVM": [
+            "N, V, M",
+            "normal force, shear force, bending moment, applied on the two faces of the piece (only their orientation matters here, not their value)"
+          ],
+          "NVM3d": [
+            "V_z, M_y, M_x",
+            "the forces out of the drawing's plane: shear force along z, bending moment about y, torsion moment about x (positive along the axes on the right face)"
+          ],
+          "k": [
+            "k",
+            "the drawing amplification (the real deformation is invisible to the eye, it is exaggerated)"
+          ],
+          "sigma": [
+            "σ",
+            "the normal stress: a small force per unit area, perpendicular to the section, on each small piece ΔA (tension: it pulls on the face; compression: it pushes)"
+          ],
+          "tau": [
+            "τ",
+            "the shear (tangential) stress: a small force per unit area, in the plane of the section"
+          ],
+          "sigmaMax": [
+            "σ_max",
+            "the largest σ of the section, on the fibre farthest from the neutral axis"
+          ],
+          "TC": [
+            "T, C",
+            "the resultants of the stresses: T = sum of the σ · ΔA that pull (tension), C = sum of those that push (compression)"
+          ],
+          "d": [
+            "d",
+            "the internal lever arm: the distance between the lines of action of T and C"
+          ]
+        },
+        "obs": {
+          "none": "No load: no fibre deforms.",
+          "tension": "Every fibre lengthens <b>by the same amount</b> ({tension:extension}). No neutral fibre.",
+          "compression": "Every fibre shortens <b>by the same amount</b> ({compression:compression}). No neutral fibre.",
+          "bendingPos": "The top fibres shorten ({compression:compression}), the bottom ones lengthen ({tension:extension}). The strain varies <b>linearly</b> with height.",
+          "bendingNeg": "The top fibres lengthen ({tension:extension}), the bottom ones shorten ({compression:compression}). The strain varies <b>linearly</b> with height.",
+          "neutralCentre": "In between, the <b>neutral fibre</b> keeps its length: the neutral axis goes through G, here at mid-height.",
+          "neutralOffCentre": "In between, the <b>neutral fibre</b> keeps its length: the neutral axis goes through G, which is <b>not</b> at mid-height for this section.",
+          "neutralMoved": "With N on top of M, the neutral fibre moves: it no longer goes through G.",
+          "neutralOut": "With N on top of M, the neutral fibre has left the section: every fibre lengthens, or every fibre shortens.",
+          "shear": "Shear force: the fibres <b>keep their length</b>, they slide on each other (like the cards of a deck).",
+          "warpPlane": "Simple model: the sections stay plane, but are no longer perpendicular to the fibres (angle γ).",
+          "warpReal": "In reality, the sections warp slightly (into an S): the sliding is largest at G and zero at the top and bottom.",
+          "bernoulli": "<b>Cross-sections stay straight</b>: plane and perpendicular to the deformed fibres (Bernoulli–Navier hypothesis).",
+          "bernoulliV": "Under V, \"sections stay plane\" is only an approximation (excellent for a long, slender beam).",
+          "angleL": "Note: for an L angle, the neutral axis is in fact inclined (unsymmetrical bending); it is drawn horizontal here for simplicity.",
+          "weakAxis": "Weak axis: the same section, turned by 90°, bends much more and its fibres stretch more, because its material is closer to the neutral axis.",
+          "bendingY": "M_y: bending in the horizontal plane (x, z): the fibres on one side lengthen, those on the other side shorten; the neutral axis is vertical.",
+          "bendingInclined": "M_y and M together: <b>unsymmetrical</b> bending, the neutral axis is inclined in the section.",
+          "shearZ": "V_z: like V, but in the other orientation: the sections slide sideways, the fibres keep their length.",
+          "torsion": "Torsion M_x: the sections turn relative to each other about the x axis, the fibres wind into helices without changing length. For a non-circular section, the sections actually warp (not drawn).",
+          "torsionRound": "Torsion M_x: the sections turn relative to each other about the x axis, the fibres wind into helices without changing length. For a round section, the sections stay plane.",
+          "sigmaN": "Stresses: under {normal:N} alone, all the small forces σ · ΔA are equal and perpendicular to the section; added up over the whole section, they give back N: σ = N / A.",
+          "sigmaM": "Stresses: under {bending:M}, σ varies linearly with the height: zero on the neutral axis, largest on the farthest fibres; on one side it pulls, on the other it pushes. Added up, these small forces give no force, but a moment: M.",
+          "tauMean": "Stresses: mean τ = V / A, the same everywhere (a simplification). Added up over the whole section, the small forces τ · ΔA give back V.",
+          "tauReal": "Stresses: the real τ is zero at the top and bottom of the section and largest at the level of G; in an I, almost all of it goes through the web. Added up, the small forces τ · ΔA still give back V.",
+          "tauM": "Note: a piece under {shear:V} alone is not in equilibrium without a moment; in reality M changes along the piece (by V · ℓ over a length ℓ). Only the τ are shown here.",
+          "sigmaEps": "σ = E · ε: in the cross-section the diagram of σ has the same shape as the diagram of ε (the same material everywhere).",
+          "resM": "Resultants: the σ that pull add up to {tension:vec(T)}, those that push to {compression:vec(C)}. Under M alone T = C: these two opposite forces, a distance d apart, form a couple, M = T · d. The larger d (material far from the neutral axis, as in an I), the smaller T and C for the same M.",
+          "resN": "Resultants: the σ that pull add up to {tension:vec(T)}, those that push to {compression:vec(C)}. Together they give back N (T − C = N) and, about G, the moment M."
+        },
+        "axis": "Bending about",
+        "axisStrong": "Strong axis",
+        "axisWeak": "Weak axis",
+        "amp": "Drawing amplification",
+        "show3d": "Out-of-plane forces (3D)",
+        "yAxis": "y axis",
+        "yUp": "Upward",
+        "yDown": "Downward",
+        "group2d": "In-plane forces (N, V, M)",
+        "show3dOn": "Show the out-of-plane forces",
+        "stresses": "Stresses",
+        "stressOff": "Hidden",
+        "tau": "Shear τ",
+        "tauMean": "Mean",
+        "tauReal": "Real",
+        "stressRight": "Right face",
+        "stressBoth": "Both faces",
+        "resultants": "Resultants T, C"
+      },
+      "steps": [
+        {
+          "title": "A beam is a bundle of fibres",
+          "text": "<p>We picture a beam as a <b>bundle of fibres</b>: long threads of material, all parallel to the beam's axis.</p><p>A <b>cross-section</b> is a cut perpendicular to the fibres. Its shape can be I, H, U, C, L, T, square or round, solid or hollow: each point of the section is a fibre.</p><p>Three views: the 3D view (drag to turn it), the side view and the cross-section.</p>",
+          "goal": "Choose the T section.",
+          "check": {
+            "shape": "T"
+          },
+          "success": "Each point of the section is a fibre running along the whole beam.",
+          "setup": {}
+        },
+        {
+          "title": "Normal force: tension",
+          "text": "<p>A normal force {normal:N} pulls (or pushes) on the sections, along the fibres.</p><p>Colours: a fibre that lengthens is {tension:orange} and thinner, a fibre that shortens is {compression:blue} and thicker.</p>",
+          "goal": "Apply tension: N > 0.",
+          "check": {
+            "N": [
+              0.3,
+              null
+            ]
+          },
+          "success": "Every fibre lengthens the same way: the same colour everywhere, and no neutral fibre.",
+          "setup": {}
+        },
+        {
+          "title": "Normal force: compression",
+          "text": "<p>If {normal:N} pushes on the sections, it is the opposite: every fibre shortens.</p><p>Look at the slices: they stay plane and perpendicular to the fibres, they simply get closer.</p>",
+          "goal": "Apply compression: N < 0.",
+          "check": {
+            "N": [
+              null,
+              -0.3
+            ]
+          },
+          "success": "Every fibre shortens by the same amount.",
+          "setup": {}
+        },
+        {
+          "title": "Bending moment",
+          "text": "<p>A bending moment {moment:M} makes the sections <b>turn</b> relative to each other: the beam curves.</p><p>The fibres on one side lengthen, those on the other side shorten. The sections stay plane: they turn without twisting.</p>",
+          "goal": "Apply M > 0 (without N).",
+          "check": {
+            "M": [
+              0.3,
+              null
+            ],
+            "absN": [
+              null,
+              0.01
+            ]
+          },
+          "success": "At the top the fibres shorten, at the bottom they lengthen. In between, the neutral fibre keeps its length.",
+          "setup": {}
+        },
+        {
+          "title": "Where is the neutral fibre?",
+          "text": "<p>In pure bending (M without N), the neutral axis always goes through the <b>centre of gravity G</b> of the section.</p><p>For a symmetric section (I, H, square, round), G is at mid-height. What about a section that is not symmetric top to bottom?</p>",
+          "goal": "Choose the T section.",
+          "check": {
+            "shape": "T",
+            "absM": [
+              0.2,
+              null
+            ]
+          },
+          "success": "The neutral axis goes through G, closer to the flange: it is not at mid-height.",
+          "setup": {
+            "M": 0.6
+          }
+        },
+        {
+          "title": "Strong axis, weak axis",
+          "text": "<p>The same section can be placed two ways. An I section standing \"upright\" has a lot of material far from the neutral axis: it resists bending well (<b>strong axis</b>).</p><p>Lying flat, its material is close to the neutral axis: it bends much more easily (<b>weak axis</b>).</p>",
+          "goal": "Bend the section about its weak axis.",
+          "check": {
+            "weak": true,
+            "absM": [
+              0.2,
+              null
+            ]
+          },
+          "success": "For the same moment M, the beam bends much more and its fibres stretch more.",
+          "setup": {
+            "M": 0.6
+          }
+        },
+        {
+          "title": "N and M together",
+          "text": "<p>When {normal:N} and {moment:M} act together, their effects add up: N lengthens (or shortens) every fibre by the same amount, M adds its linear strain.</p><p>The neutral fibre moves, and it can even leave the section.</p>",
+          "goal": "Add N until the neutral fibre leaves the section.",
+          "check": {
+            "neutralInside": false,
+            "absM": [
+              0.2,
+              null
+            ]
+          },
+          "success": "There is no neutral fibre in the section any more: every fibre is stretched (or every fibre is shortened).",
+          "setup": {
+            "M": 0.6
+          }
+        },
+        {
+          "title": "Shear force",
+          "text": "<p>A shear force {force:V} makes the sections <b>slide</b> relative to each other, across the fibres.</p><p>The fibres do not lengthen: they slide on each other, like the cards of a deck pushed sideways.</p>",
+          "goal": "Apply a shear force V, without N or M.",
+          "check": {
+            "absV": [
+              0.3,
+              null
+            ],
+            "absN": [
+              null,
+              0.01
+            ],
+            "absM": [
+              null,
+              0.01
+            ]
+          },
+          "success": "The fibres keep their length, but the right angle between sections and fibres changes: that is the shear strain γ.",
+          "setup": {}
+        },
+        {
+          "title": "Do sections stay straight?",
+          "text": "<p>Under {normal:N} and {moment:M}, cross-sections stay <b>plane and perpendicular</b> to the fibres: the Bernoulli–Navier hypothesis, on which all of beam theory rests.</p><p>Under {force:V}, it is not quite true.</p>",
+          "goal": "In \"Display\", choose \"Sections under V: Real\".",
+          "check": {
+            "warp": true
+          },
+          "success": "The sections warp slightly into an S: the sliding is largest at G, zero at the top and bottom. For a long, slender beam, this warping is negligible.",
+          "setup": {
+            "V": 0.8
+          }
+        },
+        {
+          "title": "And in 3D?",
+          "text": "<p>So far everything happened in the plane of the drawing. In reality, a section can carry six internal forces: {normal:N}, two shear forces ({shear:V} and {shear:V_z}), two bending moments ({bending:M} and {bending:M_y}) and a <b>torsion</b> moment {bending:M_x}.</p><p>Open \"Out-of-plane forces (3D)\", tick the box and look at the 3D view.</p>",
+          "goal": "Apply a torsion moment M_x.",
+          "check": {
+            "absT": [
+              0.3,
+              null
+            ]
+          },
+          "success": "The sections turn about the x axis and the fibres wind into helices: they tilt without lengthening.",
+          "setup": {}
+        }
+      ]
+    }
+  }
+}

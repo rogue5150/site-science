@@ -1,0 +1,295 @@
+{
+  "site": "https://rogue5150.github.io/site-science/",
+  "courses": [
+    {
+      "id": "rm",
+      "title": {
+        "fr": "Résistance des matériaux",
+        "en": "Strength of materials"
+      },
+      "pages": [
+        "beams",
+        "moments"
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": {
+        "fr": "Mécanique",
+        "en": "Mechanics"
+      },
+      "pages": [
+        "moments",
+        "projectile",
+        "energy"
+      ]
+    },
+    {
+      "id": "integration",
+      "title": {
+        "fr": "Intégration",
+        "en": "Integration"
+      },
+      "pages": [
+        "integration"
+      ]
+    },
+    {
+      "id": "algebra",
+      "title": {
+        "fr": "Algèbre",
+        "en": "Algebra"
+      },
+      "pages": [
+        "factorisation",
+        "methods"
+      ]
+    }
+  ],
+  "pages": {
+    "beams": {
+      "title": {
+        "fr": "Les poutres",
+        "en": "Beams"
+      },
+      "published": "https://claude.ai/artifact/WVvhDFzYQfd8TCKqNsHSR5",
+      "applets": [
+        "beam",
+        "fibres",
+        "integrals",
+        "hooke"
+      ]
+    },
+    "moments": {
+      "title": {
+        "fr": "Le moment d'une force",
+        "en": "Moments: the turning effect of a force"
+      },
+      "published": "https://claude.ai/artifact/3f1QS4EVHyXyZfY1uLLpD5",
+      "applets": [
+        "spanner",
+        "seesaw",
+        "point"
+      ]
+    },
+    "projectile": {
+      "title": {
+        "fr": "Le tir parabolique",
+        "en": "Projectile motion"
+      },
+      "published": "https://claude.ai/artifact/LD6GzWwU2o3WCxKZ1CTCV5",
+      "applets": [
+        "throw"
+      ]
+    },
+    "energy": {
+      "title": {
+        "fr": "La conservation de l'énergie",
+        "en": "Conservation of energy"
+      },
+      "published": "https://claude.ai/artifact/KVg2jSHy4NUsoNEyQjD4mT",
+      "applets": [
+        "track",
+        "pendulum",
+        "launcher"
+      ]
+    },
+    "integration": {
+      "title": {
+        "fr": "Intégration",
+        "en": "Integration"
+      },
+      "published": "https://claude.ai/artifact/4vMbtZMQktQ5njp5pk9JMb",
+      "applets": [
+        "area",
+        "accumulate",
+        "between"
+      ]
+    },
+    "factorisation": {
+      "title": {
+        "fr": "Factorisation des polynômes",
+        "en": "Factorisation of polynomials"
+      },
+      "published": "https://claude.ai/artifact/3DDswoDra7oyPEJgWrpt8a",
+      "applets": [
+        "expand",
+        "roots",
+        "horner",
+        "candidates",
+        "complex"
+      ]
+    },
+    "methods": {
+      "title": {
+        "fr": "Méthodes pas à pas",
+        "en": "Methods, step by step"
+      },
+      "published": "https://claude.ai/artifact/DpTPcT1JJjtJf7UYLX3ah7",
+      "applets": [
+        "partial-fractions"
+      ]
+    }
+  },
+  "applets": {
+    "beam": {
+      "title": {
+        "fr": "La poutre : N, V, M",
+        "en": "The beam: N, V, M"
+      },
+      "topic": "efforts",
+      "published": "https://claude.ai/artifact/Hxcd47XviDVFdZeWi1nqL6"
+    },
+    "hooke": {
+      "title": {
+        "fr": "Effort normal : loi de Hooke",
+        "en": "Normal force: Hooke's law"
+      },
+      "topic": "efforts",
+      "published": "https://claude.ai/artifact/LkiDhpE9SnF8ZwA58Fs6fn"
+    },
+    "fibres": {
+      "title": {
+        "fr": "La poutre : fibres et sections",
+        "en": "The beam: fibres and sections"
+      },
+      "topic": "fibres",
+      "published": "https://claude.ai/artifact/CPXXgKwVgxikJvoG2Bj4Up"
+    },
+    "integrals": {
+      "title": {
+        "fr": "Contraintes → N, V, M",
+        "en": "Stresses → N, V, M"
+      },
+      "topic": "fibres",
+      "published": "https://claude.ai/artifact/8PwyRT8chkvVHkjdrX2hUz"
+    },
+    "spanner": {
+      "title": {
+        "fr": "La clé",
+        "en": "The spanner"
+      },
+      "topic": "moments",
+      "published": "https://claude.ai/artifact/PXbRYFSx2DongaR3N5V5PL"
+    },
+    "seesaw": {
+      "title": {
+        "fr": "La bascule",
+        "en": "The seesaw"
+      },
+      "topic": "moments",
+      "published": "https://claude.ai/artifact/QF3EoqA6fsECWLzTTmWZnE"
+    },
+    "point": {
+      "title": {
+        "fr": "Force et point",
+        "en": "Force and point"
+      },
+      "topic": "moments",
+      "published": "https://claude.ai/artifact/JHZHzWC2L2hxxKM3qtRWXm"
+    },
+    "throw": {
+      "title": {
+        "fr": "Le tir parabolique",
+        "en": "Projectile motion"
+      },
+      "published": "https://claude.ai/artifact/SG9vPAeFyDv7QzXa81NAbV"
+    },
+    "track": {
+      "title": {
+        "fr": "La piste",
+        "en": "The track"
+      },
+      "topic": "energy",
+      "published": "https://claude.ai/artifact/ELSusQq77AcfEqp1mNUF6V"
+    },
+    "pendulum": {
+      "title": {
+        "fr": "Le pendule",
+        "en": "The pendulum"
+      },
+      "topic": "energy",
+      "published": "https://claude.ai/artifact/WED8TWyCzSz9gHxPqv8aaL"
+    },
+    "launcher": {
+      "title": {
+        "fr": "Le lanceur",
+        "en": "The launcher"
+      },
+      "topic": "energy",
+      "published": "https://claude.ai/artifact/JjwHYJXDZ8DZDMa8PESvyx"
+    },
+    "area": {
+      "title": {
+        "fr": "Intégration : aire sous une courbe",
+        "en": "Integration: area under a curve"
+      },
+      "topic": "integration",
+      "published": "https://claude.ai/artifact/83AhVAGpb5HahjPyocKH8D"
+    },
+    "accumulate": {
+      "title": {
+        "fr": "Primitives : aire et dérivées",
+        "en": "Primitives: area and derivatives"
+      },
+      "topic": "integration",
+      "published": "https://claude.ai/artifact/SSRHfLFKjXVKUV35gwJAnc"
+    },
+    "between": {
+      "title": {
+        "fr": "Aire entre deux courbes",
+        "en": "Area between two curves"
+      },
+      "topic": "integration",
+      "published": "https://claude.ai/artifact/YH7zzBYtHKwvtWQvS816V6"
+    },
+    "expand": {
+      "title": {
+        "fr": "Forme factorisée = forme développée",
+        "en": "Factored form = expanded form"
+      },
+      "published": "https://claude.ai/artifact/VUgk56VJDvrN9EQt2JSnJm",
+      "topic": "polynomials"
+    },
+    "roots": {
+      "title": {
+        "fr": "Pourquoi x₁ est une racine",
+        "en": "Why x₁ is a root"
+      },
+      "published": "https://claude.ai/artifact/6xYwj3n5Ut5F51F3foPaEt",
+      "topic": "polynomials"
+    },
+    "horner": {
+      "title": {
+        "fr": "Diviser par (x − r) : le schéma de Horner",
+        "en": "Dividing by (x − r): Horner's scheme"
+      },
+      "published": "https://claude.ai/artifact/JiHwT7xELGGnhSMs8pg6Z1",
+      "topic": "polynomials"
+    },
+    "candidates": {
+      "title": {
+        "fr": "Chercher les racines : les racines rationnelles",
+        "en": "Looking for roots: the rational root test"
+      },
+      "published": "https://claude.ai/artifact/CYKzBthkppaiCei31LnZtL",
+      "topic": "polynomials"
+    },
+    "complex": {
+      "title": {
+        "fr": "Pas de racine réelle : les racines complexes",
+        "en": "No real root: complex roots"
+      },
+      "published": "https://claude.ai/artifact/3hGrmK1U1NhZxzTdtmkukH",
+      "topic": "polynomials"
+    },
+    "partial-fractions": {
+      "title": {
+        "fr": "Fractions simples, pas à pas",
+        "en": "Partial fractions, step by step"
+      },
+      "published": "https://claude.ai/artifact/JuVtSVD7XvaBuJrm15NdkB",
+      "topic": "polynomials"
+    }
+  }
+}

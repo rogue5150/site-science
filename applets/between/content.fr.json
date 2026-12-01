@@ -1,0 +1,170 @@
+{
+  "title": "Aire entre deux courbes",
+  "topic": "integration",
+  "scenes": {
+    "between": {
+      "tab": "Aire entre deux courbes",
+      "ariaLabel": "Deux courbes f et g, la surface entre elles de a à b, et des bandes fines qui l’approchent",
+      "steps": [
+        {
+          "title": "L’intégrale signée entre deux courbes",
+          "text": "<p>Entre deux courbes {func:f} et {func2:g}, découpe [a, b] en bandes fines de largeur {dx:Δx}. La hauteur d’une bande vaut f(x<sub>i</sub>) − g(x<sub>i</sub>) : son aire compte <b>+</b> là où f est au-dessus de g, et <b>−</b> là où g est au-dessus de f.</p><p>Leur somme donne l’<b>intégrale signée</b> I = ∫<sub>a</sub><sup>b</sup> (f(x) − g(x)) dx = ∫ f dx − ∫ g dx.</p>",
+          "goal": "Déplace b au-delà de 4, là où les courbes se croisent, et regarde I : la partie où g est au-dessus de f est retirée.",
+          "check": {
+            "b": [
+              4.5,
+              null
+            ]
+          },
+          "success": "Après le croisement x<sub>1</sub>, les bandes comptent en négatif : I diminue alors que la surface entre les courbes grandit.",
+          "setup": {
+            "f": "dome",
+            "g": "square",
+            "a": 0,
+            "b": 4,
+            "dx": 0.5,
+            "mode": "signed"
+          }
+        },
+        {
+          "title": "L’aire : toujours haut − bas",
+          "text": "<p>Une <b>aire</b> n’est jamais négative. Elle vaut A = ∫<sub>a</sub><sup>b</sup> |f(x) − g(x)| dx. En pratique : on cherche où les courbes se croisent (x<sub>1</sub>, x<sub>2</sub>…) et, sur chaque morceau, on intègre <b>(haut − bas) dx</b>, toujours positif. Puis on additionne les morceaux.</p>",
+          "goal": "Choisis « Aire » dans le menu Calcul (en haut de la boîte Formules).",
+          "check": {
+            "mode": "area"
+          },
+          "success": "Sur chaque morceau, la courbe du haut moins celle du bas : A = A<sub>+</sub> + A<sub>−</sub>, alors que I = A<sub>+</sub> − A<sub>−</sub>.",
+          "setup": {
+            "f": "dome",
+            "g": "square",
+            "a": 0,
+            "b": 6,
+            "dx": 0.5,
+            "mode": "signed"
+          }
+        },
+        {
+          "title": "Sinus et cosinus",
+          "text": "<p>2 · sin(x) et 2 · cos(x) se croisent plusieurs fois. L’intégrale signée peut être nulle alors qu’il y a beaucoup d’aire entre elles.</p>",
+          "goal": "Déplace a et b pour que I = 0 (à 0,05 près) avec une aire A d’au moins 2.",
+          "check": {
+            "absI": [
+              null,
+              0.05
+            ],
+            "A": [
+              2,
+              null
+            ]
+          },
+          "success": "I = 0 : les parties où f est en haut et celles où g est en haut se compensent exactement. L’aire A, morceau par morceau, non.",
+          "setup": {
+            "f": "sine",
+            "g": "cosine",
+            "a": 0,
+            "b": 3,
+            "dx": 0.25,
+            "mode": "signed"
+          }
+        },
+        {
+          "title": "Deux courbes à toi",
+          "text": "<p>Les deux courbes sont libres : déplace leurs 4 points (bleus pour f, roses pour g) et regarde où elles se croisent.</p>",
+          "goal": "Déplace les points pour que l’aire entre les courbes de 0 à 6 vaille A = 6 (à 0,2 près).",
+          "check": {
+            "f": "free",
+            "g": "free",
+            "a": 0,
+            "b": 6,
+            "A": [
+              5.8,
+              6.2
+            ]
+          },
+          "success": "Chaque croisement commence un nouveau morceau ; sur chacun, A ajoute haut − bas.",
+          "setup": {
+            "f": "free",
+            "g": "free",
+            "a": 0,
+            "b": 6,
+            "dx": 0.25,
+            "mode": "area"
+          }
+        }
+      ],
+      "labels": {
+        "functionF": "Fonction f",
+        "functionG": "Fonction g",
+        "function": "Fonction f",
+        "functions": {
+          "line": "Droite",
+          "square": "Parabole",
+          "dome": "Parabole décalée",
+          "cubic": "Cubique",
+          "sine": "Sinus",
+          "cosine": "Cosinus",
+          "exp": "Exponentielle",
+          "ln": "Logarithme ln",
+          "free": "Courbe par 4 points",
+          "typed": "Formule libre"
+        },
+        "freeExprF": "f : la cubique par ses 4 points",
+        "freeExprG": "g : la cubique par ses 4 points",
+        "sliders": {
+          "a": "Borne a",
+          "b": "Borne b",
+          "dx": "Largeur des bandes Δx",
+          "t": "Position x"
+        },
+        "mode": "Calcul",
+        "modeSigned": "Intégrale signée",
+        "modeArea": "Aire",
+        "top": "haut",
+        "bottom": "bas",
+        "heightArea": "haut − bas",
+        "noCrossing": "aucun sur [a, b]",
+        "play": "▶ Lecture",
+        "pause": "⏸ Pause",
+        "defs": [
+          [
+            "f, g",
+            "les deux courbes ({func:f} et {func2:g})"
+          ],
+          [
+            "a, b",
+            "les bornes de l’intervalle"
+          ],
+          [
+            "x_1, x_2…",
+            "où les courbes se croisent (f = g) : l’aire y est découpée en morceaux"
+          ],
+          [
+            "haut, bas",
+            "sur un morceau, la courbe du dessus et celle du dessous"
+          ],
+          [
+            "{dx:Δx}",
+            "la largeur de chaque bande : Δx = (b − a) / n"
+          ],
+          [
+            "n",
+            "le nombre de bandes"
+          ],
+          [
+            "I",
+            "l’intégrale signée ∫<sub>a</sub><sup>b</sup> (f − g) dx : compte − là où g est au-dessus de f"
+          ],
+          [
+            "A",
+            "l’aire entre les courbes ∫<sub>a</sub><sup>b</sup> |f − g| dx = la somme des ∫ (haut − bas) dx des morceaux : toujours positive"
+          ],
+          [
+            "A_{+}, A_{−}",
+            "l’aire où f est en haut, où g est en haut"
+          ]
+        ],
+        "typedPlaceholder": "ex. x^2/4 - sin(x)"
+      }
+    }
+  }
+}

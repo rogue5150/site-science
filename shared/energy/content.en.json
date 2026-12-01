@@ -1,0 +1,74 @@
+{
+  "subtitle": "Energy changes form; driving forces add some, friction takes some away.",
+  "ui": {
+    "formulas": "Formulas"
+  },
+  "common": {
+    "show": "Show",
+    "forces": "forces",
+    "heights": "dimensions",
+    "cascade": "Energy cascade",
+    "shown": "Shown",
+    "hidden": "Hidden",
+    "legendVelocity": "velocity",
+    "legendForce": "force",
+    "speed": "Playback speed",
+    "speeds": [
+      "Normal",
+      "Slow",
+      "Very slow"
+    ],
+    "play": "▶ Play",
+    "pause": "⏸ Pause",
+    "tA": "Instant A",
+    "tB": "Instant B",
+    "noSpring": "(no spring)",
+    "noMotor": "(no motor)",
+    "defs": [
+      [
+        "K",
+        "kinetic energy (of motion): ½ · m · v²"
+      ],
+      [
+        "U_G",
+        "gravitational potential energy (of height): m · g · h"
+      ],
+      [
+        "U_D",
+        "elastic potential energy (of the spring): ½ · k · x²"
+      ],
+      [
+        "E",
+        "total energy: K + U_G + U_D (green boxes)"
+      ],
+      [
+        "W_{AB}(vec(F_mot))",
+        "work of the driving forces between A and B (≥ 0, energy gained): F · d_{mot}"
+      ],
+      [
+        "W_{AB}(vec(F_frott))",
+        "work of the friction forces between A and B (≤ 0, energy lost): −f · d"
+      ],
+      [
+        "m ; v ; h",
+        "mass ; speed ; height above the zero level: h = y − y_0 (negative below it)"
+      ],
+      [
+        "y ; y_0",
+        "height measured from the ground (pendulum: from the lowest point) ; height of the zero level chosen for U_G (line h = 0)"
+      ],
+      [
+        "k ; x",
+        "stiffness of the spring ; compression of the spring"
+      ],
+      [
+        "d",
+        "distance travelled (between A and B) where the force acts"
+      ],
+      [
+        ":",
+        "“has the value”: a vector is never equal to a number, vec(v) : 3 [m/s]"
+      ]
+    ]
+  }
+}
