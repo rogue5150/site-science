@@ -1,40 +1,46 @@
 {
   "en": {
-    "title": "Science — interactive applets",
-    "hero": "Science you can touch",
-    "lead": "Drag the forces, move the sliders, watch every figure react. Choose a course, then a lesson.",
-    "perks": ["Phone, tablet and computer", "English · Français", "Free, nothing to install"],
+    "title": "Science Play — interactive science",
+    "tag": "20 applets · free · nothing to install",
+    "words": ["Test.", "Visualise.", "Master."],
+    "lead": "Physics and maths simulations that react under your fingers. Change a value: the figure and the calculations follow.",
+    "try": "Try this simulation",
+    "courses": "See the courses",
+    "live": "live",
+    "lessonsA": "The",
+    "lessonsB": "lessons",
     "lesson": "lesson",
     "lessons": "lessons",
     "part": "part",
     "parts": "parts",
-    "open": "Open the lesson",
     "tipsTitle": "Good to know",
     "tips": [
       "Each lesson has several parts: choose one in the menu at the top of the lesson.",
       "Double-click (double-tap) a slider to reset it; double-click its value to type a number.",
       "“Display” changes the size of texts and lines; “⤓ Image” saves the figure."
     ],
-    "language": "Language",
-    "toggleTheme": "Light / dark"
+    "language": "Language"
   },
   "fr": {
-    "title": "Sciences — applets interactifs",
-    "hero": "Les sciences à portée de doigt",
-    "lead": "Tire sur les forces, bouge les curseurs, regarde chaque figure réagir. Choisis un cours, puis une leçon.",
-    "perks": ["Téléphone, tablette et ordinateur", "English · Français", "Gratuit, rien à installer"],
+    "title": "Science Play — sciences interactives",
+    "tag": "20 applets · gratuit · sans installation",
+    "words": ["Teste.", "Visualise.", "Maîtrise."],
+    "lead": "Des simulations de physique et de maths qui réagissent sous tes doigts. Change une valeur : la figure et les calculs suivent.",
+    "try": "Essayer cette simulation",
+    "courses": "Voir les cours",
+    "live": "en direct",
+    "lessonsA": "Les",
+    "lessonsB": "cours",
     "lesson": "leçon",
     "lessons": "leçons",
     "part": "partie",
     "parts": "parties",
-    "open": "Ouvrir la leçon",
     "tipsTitle": "Bon à savoir",
     "tips": [
       "Chaque leçon a plusieurs parties : choisis-en une dans le menu en haut de la leçon.",
       "Double-clic (double tap) sur un curseur : il revient à sa valeur de départ ; double-clic sur sa valeur : tape un nombre.",
       "« Présentation » change la taille des textes et des traits ; « ⤓ Image » enregistre la figure."
     ],
-    "language": "Langue",
-    "toggleTheme": "Clair / sombre"
+    "language": "Langue"
   }
 }

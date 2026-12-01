@@ -71,7 +71,7 @@
 .pl-beta { stroke: var(--c-num); stroke-width: calc(5px * var(--arrow-k, 1)); }
 /* scene expand: each of the five elements UNDERLINED in its colour (owner, 2026-11-26: rings were hard to see), all solid;
    a term made of several elements: one line per element, stacked under it with a small gap between the lines */
-.pl-t { display: inline-block; border-bottom: 2.5px solid currentColor; padding-bottom: 3px; line-height: 1.15; }
+.pl-t { display: inline-block; border-bottom: 2.5px solid currentColor; padding-bottom: 0; line-height: 1.1; }   /* close to the text: never mixed with a fraction bar (owner, 2026-12-01) */
 .pl-t-a { border-bottom-color: var(--c-track-a); }
 .pl-t-x { border-bottom-color: var(--c-track-x); }
 .pl-t-m1 { border-bottom-color: var(--c-track-m1); }
@@ -125,17 +125,17 @@
 
 /* partial fractions, comparing the coefficients: every power of x keeps ONE colour (underline) from the expanded identity to its
    equation of the system (owner, 2026-11-30): x³ blue, x² green, x cyan, the constant term orange */
-.pl-p { display: inline-block; border-bottom: 2.5px solid transparent; padding-bottom: 3px; line-height: 1.15; }
+.pl-p { display: inline-block; border-bottom: 2.5px solid transparent; padding-bottom: 0; line-height: 1.1; }
 .pl-p-3 { border-bottom-color: var(--c-track-a); }
 .pl-p-2 { border-bottom-color: var(--c-track-x); }
 .pl-p-1 { border-bottom-color: var(--c-track-y); }
 .pl-p-0 { border-bottom-color: var(--c-bending); }
 
-/* the division N(x) = D(x) · Q(x) + R(x): each part one colour, from F(x) = N / D to F(x) = Q + R / D (owner, 2026-12-01).
-   UNDERLINED, never a background: the degrees are highlighted (background) inside them (owner: a colour that covers a whole
-   part must not be one that marks something inside it). The same colours on N(x), D(x), Q(x), R(x) in the step's texts. */
-.mh-part-N, .mp-stage[data-node="divide"] .mh-fn-N { border-bottom: 2.5px solid var(--c-track-x); }
-.mh-part-D, .mp-stage[data-node="divide"] .mh-fn-D { border-bottom: 2.5px solid var(--c-track-y); }
-.mh-part-Q, .mp-stage[data-node="divide"] .mh-fn-Q { border-bottom: 2.5px solid var(--c-normal); }
-.mh-part-R, .mp-stage[data-node="divide"] .mh-fn-R { border-bottom: 2.5px solid var(--c-bending); }
-.mp-stage[data-node="divide"] .mh-fn { display: inline-block; line-height: 1.15; padding-bottom: 1px; }
+/* the division N(x) = D(x) · Q(x) + R(x): each part one colour, from F(x) = N / D to F(x) = Q + R / D, and on N(x), D(x), Q(x),
+   R(x) in the step's texts (owner, 2026-12-01). HIGHLIGHTED (many fraction bars: underlines would mix with them), in colours far
+   from the highlight of the degrees inside them (accent blue) and from each other: green, yellow, violet, red. */
+.mh-part-N, .mp-stage[data-node="divide"] .mh-fn-N { background: color-mix(in srgb, var(--c-track-x) 30%, transparent); }
+.mh-part-D, .mp-stage[data-node="divide"] .mh-fn-D { background: color-mix(in srgb, var(--c-moment) 34%, transparent); }
+.mh-part-Q, .mp-stage[data-node="divide"] .mh-fn-Q { background: color-mix(in srgb, var(--c-normal) 30%, transparent); }
+.mh-part-R, .mp-stage[data-node="divide"] .mh-fn-R { background: color-mix(in srgb, var(--c-ring-1) 26%, transparent); }
+.mp-stage[data-node="divide"] .mh-fn { border-radius: 0.2em; padding: 0 0.1em; }

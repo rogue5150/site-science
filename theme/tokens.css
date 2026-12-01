@@ -10,6 +10,7 @@
 
 :root {
   /* ---- Typography ---------------------------------------------------- */
+  --font-display: "Inter Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;   /* big titles (welcome page) */
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* Matches Typst's default math font so applets and the book feel like one thing. */
   --font-math: "New Computer Modern Math", "Latin Modern Math", "STIX Two Math",
@@ -57,6 +58,10 @@
   --line-soft: #242a35;
   --text: #ece9e2;
   --text-muted: #9aa3b2;
+  --bg-deep: #050507;       /* welcome page: the near-black behind the neon waves */
+  --bg-card: #0e0e12;
+  --glass: #ffffff0d;        /* translucent panels over the waves */
+  --glass-line: #ffffff22;
   --accent: #58c4dd;        /* links, focus, primary buttons */
   --accent-contrast: #0f1117;
 
@@ -143,6 +148,10 @@
   --line-soft: #ebe7de;
   --text: #1d2230;
   --text-muted: #5d6475;
+  --bg-deep: #f6f4ef;
+  --bg-card: #ffffff;
+  --glass: #0000000a;
+  --glass-line: #00000022;
   --accent: #1f6fb2;
   --accent-contrast: #ffffff;
 

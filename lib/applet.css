@@ -31,6 +31,10 @@ h1, h2, h3 { margin: 0; line-height: 1.25; }
   display: flex; align-items: center; gap: var(--space-2);
   color: var(--text); text-decoration: none; font-weight: 600;
 }
+/* the wordmark "Science [Play]" (lib/applet.js wordmark()); on a phone the initials only */
+.brand .wm-full { font-family: var(--font-display); font-weight: 900; font-size: 18px; letter-spacing: -0.02em; white-space: nowrap; }
+.brand .wm-pill { font-family: var(--font-display); font-weight: 900; color: var(--bg); background: var(--text); padding: 0 6px; margin-left: 5px; border-radius: 4px; }
+.brand .wm-short { display: none; margin-left: 0; font-size: 15px; padding: 2px 6px; }
 .app-title { flex: 1; min-width: 0; }
 .app-tools { display: flex; align-items: center; gap: var(--space-1); }
 .lang-select {
@@ -306,7 +310,8 @@ sub { font-size: 0.7em; }
 /* Phones: keep the header to one line so the diagram is visible straight away. */
 @media (max-width: 600px) {
   .app-header { gap: var(--space-2); padding: var(--space-2) var(--space-3); }
-  .brand span, .app-title p { display: none; }
+  .brand .wm-full, .app-title p { display: none; }
+  .brand .wm-short { display: inline-block; }
   .app-title h1 { font-size: var(--fs-sm); }
   .applet { padding: var(--space-3); }
 }
@@ -600,7 +605,7 @@ sub { font-size: 0.7em; }
 .lesson-link-icon { font-size: 0.8em; margin-left: 0.15em; }
 
 /* the parts of a calculation (lib/mathhtml.js part()): highlighted; a named one has its name small under it */
-.mh-part { display: inline-block; padding: 0 0.05em 2px; position: relative; line-height: 1.15; }
+.mh-part { display: inline-block; padding: 0 0.12em; border-radius: 0.25em; position: relative; }
 .mh-part[data-name]::after { content: attr(data-name); position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 0.15em;
   font-family: var(--font-ui); font-size: 0.6em; font-style: normal; color: var(--text-muted); white-space: nowrap; }
 .mh-row:has(.mh-part[data-name]) { padding-bottom: 1.1em; }

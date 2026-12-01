@@ -1,4 +1,4 @@
-# Science — interactive applets
+# Science Play — interactive science
 
 Open the site: https://rogue5150.github.io/site-science/
 

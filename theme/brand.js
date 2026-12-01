@@ -5,7 +5,7 @@
 // =====================================================================
 
 export const brand = {
-  siteName: "Science",
+  siteName: "Science Play",                // shown as a wordmark (lib/applet.js wordmark(), home.js)
   // Path is relative to this file, so it works wherever the site is hosted.
   logo: new URL("./logo.svg", import.meta.url).href,
   // where clicking the logo goes: the welcome page (index.html), relative to a page or applet (pages/<p>/, applets/<a>/), so it
