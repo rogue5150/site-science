@@ -16,7 +16,7 @@ export const brand = {
   ],
   footerNote: "Free to use for teaching.",
   defaultTheme: "system",            // "dark" | "light" | "system" (owner, 2026-11-25: every applet opens like the device)
-  defaultLang: "en",
+  defaultLang: "fr",                 // owner, 2026-12-01: everything opens in French for now
   defaultUnits: "metric",            // "metric" | "imperial" (display only; physics is SI)
   // Languages offered in the language menu, in this order. An applet without
   // a translation for one of them falls back to defaultLang.

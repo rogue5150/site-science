@@ -1,0 +1,309 @@
+{
+  "title": "F = m · a en ligne droite",
+  "subtitle": "Vitesse, accélération et force : trois choses différentes. MRU et MRUA.",
+  "ui": {
+    "formulas": "Formules"
+  },
+  "scenes": {
+    "newton": {
+      "tab": "F = m · a",
+      "ariaLabel": "Un objet poussé le long d'une route, ses forces, sa vitesse et son accélération.",
+      "labels": {
+        "legendVelocity": "vitesse",
+        "legendAccel": "accélération",
+        "legendForce": "force",
+        "legendSum": "force résultante",
+        "show": "Afficher",
+        "images": "Images",
+        "imagesOff": "Aucune",
+        "imagesPos": "Positions",
+        "graphs": "Graphes",
+        "shown": "Affichés",
+        "hidden": "Cachés",
+        "object": "Objet",
+        "objects": {
+          "block": "Bloc",
+          "car": "Voiture",
+          "bike": "Vélo"
+        },
+        "speed": "Vitesse de lecture",
+        "speeds": [
+          "Normal",
+          "Lent",
+          "Très lent"
+        ],
+        "play": "▶ Lecture",
+        "pause": "⏸ Pause",
+        "sliders": {
+          "t": "Temps t",
+          "m": "Masse m",
+          "F": "Force motrice F_mot",
+          "f": "Frottement F_frott",
+          "c": "Résistance de l'air c",
+          "v0": "Vitesse de départ v₀"
+        },
+        "three": [
+          "{velocity:vec(v)} répond à : <b>à quelle vitesse</b> l'objet avance-t-il ?",
+          "{accel:vec(a)} répond à : <b>de combien la vitesse change</b> chaque seconde ?",
+          "{net:Σvec(F)} répond à : <b>qu'est-ce qui fait changer</b> la vitesse ? {accel:vec(a)} a toujours le sens de {net:Σvec(F)}, pas forcément celui de {velocity:vec(v)}."
+        ],
+        "staticNote": "(à l'arrêt, le frottement s'adapte : il retient l'objet tant que F_mot ≤ F_frott max)",
+        "kinds": {
+          "rest": "Repos : v = 0 et a = 0.",
+          "mru": "a = 0 → MRU : la vitesse ne change pas (ΣF = 0, même si l'objet avance).",
+          "mruaUp": "a constante, de même sens que v → MRUA : la vitesse augmente de {dv} chaque seconde.",
+          "mruaDown": "a constante, de sens opposé à v → MRUA freiné : la vitesse diminue de {dv} chaque seconde.",
+          "varyUp": "a > 0 mais elle diminue (l'air freine de plus en plus) : ni MRU, ni MRUA.",
+          "varyDown": "a < 0 et elle change avec la vitesse (l'air) : ni MRU, ni MRUA."
+        },
+        "defs": [
+          [
+            "vec(v)",
+            "vitesse de l'objet [m/s] ; v sa valeur"
+          ],
+          [
+            "vec(a)",
+            "accélération : de combien la vitesse change chaque seconde [m/s²]"
+          ],
+          [
+            "F_mot",
+            "force motrice : pousse dans le sens du mouvement (bras, moteur, pédales)"
+          ],
+          [
+            "F_frott",
+            "frottement avec le sol : contre le mouvement ; à l'arrêt, il retient l'objet jusqu'à cette valeur"
+          ],
+          [
+            "F_air ; c",
+            "résistance de l'air, contre le mouvement : F_air = c · v²"
+          ],
+          [
+            "ΣF",
+            "force résultante : la somme des forces, le long du mouvement"
+          ],
+          [
+            "m",
+            "masse de l'objet [kg]"
+          ],
+          [
+            "MRU",
+            "mouvement rectiligne uniforme : v constante, a = 0"
+          ],
+          [
+            "MRUA",
+            "mouvement rectiligne uniformément accéléré : a constante ≠ 0"
+          ],
+          [
+            ":",
+            "« a pour valeur » : un vecteur n'est jamais égal à un nombre, vec(v) : 3 [m/s]"
+          ]
+        ],
+        "situations": "Situations",
+        "sitOne": "A seule",
+        "sitTwo": "A et B",
+        "setting": "Je règle",
+        "calcFor": "Calcul pour la situation",
+        "link": "Lier",
+        "copy": "Copier les réglages"
+      },
+      "steps": [
+        {
+          "title": "Pousser un bloc",
+          "text": "<p>On pousse un bloc de 10 [kg] avec une force motrice {force:F_mot} plus grande que le frottement {bending:F_frott}. La force résultante {net:ΣF} = F_mot − F_frott est positive : le bloc accélère.</p><p>Regarde les trois flèches au-dessus et en dessous du bloc : {velocity:vec(v)} grandit, mais {accel:vec(a)} et {net:Σvec(F)} restent les mêmes. C'est un <b>MRUA</b> : la vitesse augmente de la même quantité chaque seconde. Les graphes le montrent : ΣF(t) et a(t) sont plats, v(t) monte en ligne droite.</p>",
+          "goal": "Appuie sur ▶ Lecture et regarde vec(v) grandir pendant que vec(a) ne change pas.",
+          "success": "ΣF constante → a constante → la vitesse augmente régulièrement : MRUA.",
+          "check": {
+            "tFrac": [
+              1,
+              null
+            ]
+          },
+          "setup": {
+            "object": "block",
+            "images": "pos"
+          }
+        },
+        {
+          "title": "Avancer sans force résultante",
+          "text": "<p>Le bloc glisse déjà à 5 [m/s]. Si la force motrice compense exactement le frottement, la force résultante est nulle : {net:ΣF} = 0, donc {accel:vec(a)} = 0.</p><p>Le bloc <b>avance quand même</b>, à vitesse constante : c'est un <b>MRU</b>. Une force n'est pas nécessaire pour avancer, seulement pour <b>changer</b> de vitesse.</p>",
+          "goal": "Règle F_mot pour que le bloc garde sa vitesse de 5 [m/s] (ΣF = 0).",
+          "success": "F_mot = F_frott : ΣF = 0, a = 0, et pourtant v = 5 [m/s]. Vitesse ≠ force !",
+          "check": {
+            "absA0": [
+              null,
+              0.001
+            ],
+            "v0": [
+              1,
+              null
+            ]
+          },
+          "setup": {
+            "object": "block",
+            "params": {
+              "v0": 5,
+              "F": 60
+            },
+            "images": "pos"
+          }
+        },
+        {
+          "title": "Avancer en freinant",
+          "text": "<p>On ne pousse plus : seul le frottement agit, vers l'arrière. {net:Σvec(F)} et {accel:vec(a)} pointent vers l'arrière, alors que {velocity:vec(v)} pointe toujours vers l'avant : le bloc avance, mais de moins en moins vite.</p><p>Le sens de la vitesse et le sens de l'accélération sont deux choses différentes.</p>",
+          "goal": "Amène t juste avant l'arrêt : vec(v) vers l'avant, vec(a) vers l'arrière.",
+          "success": "v > 0 mais a < 0 : l'objet avance en ralentissant (MRUA freiné).",
+          "check": {
+            "v": [
+              0.05,
+              1.5
+            ],
+            "a": [
+              null,
+              -0.1
+            ]
+          },
+          "setup": {
+            "object": "block",
+            "params": {
+              "v0": 8,
+              "F": 0,
+              "f": 30
+            }
+          }
+        },
+        {
+          "title": "Plus de frottement",
+          "text": "<p>Pour voir l'effet d'<b>un</b> paramètre, on compare <b>deux situations</b> : A et B (Situations → A et B). B part d'une copie de A, et les curseurs règlent la situation choisie (Je règle : A | B).</p><p>« Copier les réglages » met tous les réglages d'une situation dans l'autre (A → B ou B → A). Avec « Lier » coché, le curseur que tu bouges règle A et B ensemble : les autres différences restent.</p><p>Les deux routes, les flèches et les graphes ont la <b>même échelle</b>, ajustée aux deux situations : on peut comparer directement.</p><p>Double le frottement de B : {net:Σvec(F)} et {accel:vec(a)} deviennent deux fois plus longues, B s'arrête deux fois plus tôt, à la moitié de la distance.</p>",
+          "goal": "Règle le frottement de B à 60 [N] (A garde 30 [N]), puis lance ▶ et compare les deux arrêts.",
+          "check": {
+            "compare": true,
+            "fB": [
+              60,
+              null
+            ],
+            "f": [
+              null,
+              30
+            ],
+            "t": [
+              2.7,
+              null
+            ]
+          },
+          "setup": {
+            "object": "block",
+            "params": {
+              "v0": 8,
+              "F": 0,
+              "f": 30
+            },
+            "compare": true,
+            "paramsB": {
+              "v0": 8,
+              "F": 0,
+              "f": 30
+            }
+          },
+          "success": "Deux fois plus de frottement : a deux fois plus grande, arrêt deux fois plus tôt et à la moitié de la distance."
+        },
+        {
+          "title": "Pousser sans faire bouger",
+          "text": "<p>On pousse un peu, mais le bloc ne bouge pas. Le frottement <b>s'adapte</b> : tant qu'on pousse moins que sa valeur maximale, il est égal à la poussée. {net:ΣF} = 0, a = 0, v = 0 : le repos.</p>",
+          "goal": "Augmente F_mot jusqu'à ce que le bloc démarre.",
+          "success": "Dès que F_mot dépasse le frottement maximal, ΣF > 0 et le bloc accélère.",
+          "check": {
+            "started": true
+          },
+          "setup": {
+            "object": "block",
+            "params": {
+              "F": 10,
+              "f": 30
+            }
+          }
+        },
+        {
+          "title": "Sans aucune force",
+          "text": "<p>Plus de poussée, plus de frottement, pas d'air (sur une patinoire parfaite). Aucune force : {net:ΣF} = 0.</p><p>Le bloc lancé à 4 [m/s] garde sa vitesse <b>pour toujours</b> : c'est le principe d'inertie (première loi de Newton).</p>",
+          "goal": "Appuie sur ▶ Lecture : la vitesse ne change jamais.",
+          "success": "Sans force, la vitesse ne change pas : MRU.",
+          "check": {
+            "tFrac": [
+              1,
+              null
+            ],
+            "F": 0,
+            "f": 0
+          },
+          "setup": {
+            "object": "block",
+            "params": {
+              "F": 0,
+              "f": 0,
+              "c": 0,
+              "v0": 4
+            },
+            "images": "pos"
+          }
+        },
+        {
+          "title": "La voiture et l'air",
+          "text": "<p>Le moteur pousse toujours avec la même force, mais la résistance de l'air {bending:F_air} = c · v² grandit avec la vitesse. La force résultante diminue, donc l'accélération aussi.</p><p>Quand F_air + F_frott = F_mot, ΣF = 0 : la voiture roule à vitesse constante (vitesse limite), alors que le moteur pousse toujours.</p>",
+          "goal": "Appuie sur ▶ Lecture : la voiture accélère de moins en moins, puis roule à vitesse constante.",
+          "success": "À la fin, a ≈ 0 et ΣF ≈ 0 : le moteur sert à compenser l'air et le frottement, pas à avancer.",
+          "check": {
+            "tFrac": [
+              1,
+              null
+            ],
+            "object": "car"
+          },
+          "setup": {
+            "object": "car"
+          }
+        },
+        {
+          "title": "Le vélo : arrêter de pédaler",
+          "text": "<p>Le cycliste roule à 10 [m/s] et arrête de pédaler : F_mot = 0. L'air et le frottement freinent. Au début l'air freine fort (v est grande), puis de moins en moins.</p>",
+          "goal": "Appuie sur ▶ Lecture et regarde a(t) : elle n'est pas constante.",
+          "success": "La vitesse diminue, d'abord vite puis lentement : un freinage qui n'est pas uniforme.",
+          "check": {
+            "tFrac": [
+              1,
+              null
+            ],
+            "object": "bike"
+          },
+          "setup": {
+            "object": "bike",
+            "params": {
+              "F": 0,
+              "v0": 10
+            }
+          }
+        },
+        {
+          "title": "Exercice",
+          "text": "<p>La voiture roule à 20 [m/s]. Quelle force motrice faut-il pour qu'elle garde exactement cette vitesse ?</p><p>Indice : il faut ΣF = 0, donc F_mot = F_frott + c · v².</p>",
+          "goal": "Trouve F_mot pour que la voiture garde 20 [m/s] (tu peux taper la valeur : double-clic sur le nombre).",
+          "success": "F_mot = 200 + 0,8 · 20² = 520 [N] : ΣF = 0, a = 0, MRU.",
+          "check": {
+            "absA0": [
+              null,
+              0.01
+            ],
+            "object": "car",
+            "v0": 20
+          },
+          "setup": {
+            "object": "car",
+            "params": {
+              "v0": 20,
+              "F": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

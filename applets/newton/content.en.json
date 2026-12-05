@@ -1,0 +1,309 @@
+{
+  "title": "F = m · a in a straight line",
+  "subtitle": "Velocity, acceleration and force: three different things. Uniform and uniformly accelerated motion.",
+  "ui": {
+    "formulas": "Formulas"
+  },
+  "scenes": {
+    "newton": {
+      "tab": "F = m · a",
+      "ariaLabel": "An object pushed along a road, its forces, its velocity and its acceleration.",
+      "labels": {
+        "legendVelocity": "velocity",
+        "legendAccel": "acceleration",
+        "legendForce": "force",
+        "legendSum": "resultant force",
+        "show": "Show",
+        "images": "Images",
+        "imagesOff": "None",
+        "imagesPos": "Positions",
+        "graphs": "Graphs",
+        "shown": "Shown",
+        "hidden": "Hidden",
+        "object": "Object",
+        "objects": {
+          "block": "Block",
+          "car": "Car",
+          "bike": "Bike"
+        },
+        "speed": "Playback speed",
+        "speeds": [
+          "Normal",
+          "Slow",
+          "Very slow"
+        ],
+        "play": "▶ Play",
+        "pause": "⏸ Pause",
+        "sliders": {
+          "t": "Time t",
+          "m": "Mass m",
+          "F": "Driving force F_mot",
+          "f": "Friction F_frott",
+          "c": "Air resistance c",
+          "v0": "Starting speed v₀"
+        },
+        "three": [
+          "{velocity:vec(v)} answers: <b>how fast</b> is the object going?",
+          "{accel:vec(a)} answers: <b>by how much does the speed change</b> every second?",
+          "{net:Σvec(F)} answers: <b>what makes the speed change</b>? {accel:vec(a)} always points like {net:Σvec(F)}, not necessarily like {velocity:vec(v)}."
+        ],
+        "staticNote": "(at rest, friction adapts: it holds the object as long as F_mot ≤ the maximum F_frott)",
+        "kinds": {
+          "rest": "At rest: v = 0 and a = 0.",
+          "mru": "a = 0 → uniform motion: the speed does not change (ΣF = 0, even though the object moves).",
+          "mruaUp": "a constant, same direction as v → uniformly accelerated: the speed grows by {dv} every second.",
+          "mruaDown": "a constant, opposite to v → uniformly decelerated: the speed drops by {dv} every second.",
+          "varyUp": "a > 0 but it shrinks (the air brakes more and more): neither uniform nor uniformly accelerated.",
+          "varyDown": "a < 0 and it changes with the speed (the air): neither uniform nor uniformly accelerated."
+        },
+        "defs": [
+          [
+            "vec(v)",
+            "velocity of the object [m/s] ; v its value"
+          ],
+          [
+            "vec(a)",
+            "acceleration: by how much the velocity changes every second [m/s²]"
+          ],
+          [
+            "F_mot",
+            "driving force: pushes along the motion (arms, engine, pedals)"
+          ],
+          [
+            "F_frott",
+            "friction with the ground: against the motion; at rest it holds the object up to this value"
+          ],
+          [
+            "F_air ; c",
+            "air resistance, against the motion: F_air = c · v²"
+          ],
+          [
+            "ΣF",
+            "resultant force: the sum of the forces, along the motion"
+          ],
+          [
+            "m",
+            "mass of the object [kg]"
+          ],
+          [
+            "MRU",
+            "uniform linear motion: v constant, a = 0"
+          ],
+          [
+            "MRUA",
+            "uniformly accelerated linear motion: a constant ≠ 0"
+          ],
+          [
+            ":",
+            "“has the value”: a vector is never equal to a number, vec(v) : 3 [m/s]"
+          ]
+        ],
+        "situations": "Situations",
+        "sitOne": "A only",
+        "sitTwo": "A and B",
+        "setting": "Setting",
+        "calcFor": "Calculation for situation",
+        "link": "Link",
+        "copy": "Copy the settings"
+      },
+      "steps": [
+        {
+          "title": "Pushing a block",
+          "text": "<p>A 10 [kg] block is pushed with a driving force {force:F_mot} larger than friction {bending:F_frott}. The resultant force {net:ΣF} = F_mot − F_frott is positive: the block speeds up.</p><p>Look at the three arrows above and below the block: {velocity:vec(v)} grows, but {accel:vec(a)} and {net:Σvec(F)} stay the same. It is a <b>uniformly accelerated motion</b> (MRUA): the speed grows by the same amount every second. The graphs show it: ΣF(t) and a(t) are flat, v(t) rises in a straight line.</p>",
+          "goal": "Press ▶ Play and watch vec(v) grow while vec(a) does not change.",
+          "success": "ΣF constant → a constant → the speed grows steadily: MRUA.",
+          "check": {
+            "tFrac": [
+              1,
+              null
+            ]
+          },
+          "setup": {
+            "object": "block",
+            "images": "pos"
+          }
+        },
+        {
+          "title": "Moving with no resultant force",
+          "text": "<p>The block is already sliding at 5 [m/s]. If the driving force exactly balances friction, the resultant force is zero: {net:ΣF} = 0, so {accel:vec(a)} = 0.</p><p>The block <b>still moves</b>, at constant speed: it is a <b>uniform motion</b> (MRU). A force is not needed to move, only to <b>change</b> speed.</p>",
+          "goal": "Set F_mot so that the block keeps its speed of 5 [m/s] (ΣF = 0).",
+          "success": "F_mot = F_frott: ΣF = 0, a = 0, and yet v = 5 [m/s]. Velocity ≠ force!",
+          "check": {
+            "absA0": [
+              null,
+              0.001
+            ],
+            "v0": [
+              1,
+              null
+            ]
+          },
+          "setup": {
+            "object": "block",
+            "params": {
+              "v0": 5,
+              "F": 60
+            },
+            "images": "pos"
+          }
+        },
+        {
+          "title": "Moving while braking",
+          "text": "<p>Nobody pushes any more: only friction acts, backwards. {net:Σvec(F)} and {accel:vec(a)} point backwards, while {velocity:vec(v)} still points forwards: the block moves on, but slower and slower.</p><p>The direction of the velocity and the direction of the acceleration are two different things.</p>",
+          "goal": "Bring t just before the stop: vec(v) forwards, vec(a) backwards.",
+          "success": "v > 0 but a < 0: the object moves on while slowing down.",
+          "check": {
+            "v": [
+              0.05,
+              1.5
+            ],
+            "a": [
+              null,
+              -0.1
+            ]
+          },
+          "setup": {
+            "object": "block",
+            "params": {
+              "v0": 8,
+              "F": 0,
+              "f": 30
+            }
+          }
+        },
+        {
+          "title": "More friction",
+          "text": "<p>To see the effect of <b>one</b> parameter, compare <b>two situations</b>: A and B (Situations → A and B). B starts as a copy of A, and the sliders set the chosen situation (Setting: A | B).</p><p>“Copy the settings” puts every setting of one situation into the other (A → B or B → A). With “Link” ticked, the slider you move sets A and B together: the other differences stay.</p><p>Both roads, the arrows and the graphs share the <b>same scale</b>, fitted to the two situations: they compare directly.</p><p>Double the friction of B: {net:Σvec(F)} and {accel:vec(a)} become twice as long, B stops twice as soon, at half the distance.</p>",
+          "goal": "Set the friction of B to 60 [N] (A keeps 30 [N]), then press ▶ and compare the two stops.",
+          "check": {
+            "compare": true,
+            "fB": [
+              60,
+              null
+            ],
+            "f": [
+              null,
+              30
+            ],
+            "t": [
+              2.7,
+              null
+            ]
+          },
+          "setup": {
+            "object": "block",
+            "params": {
+              "v0": 8,
+              "F": 0,
+              "f": 30
+            },
+            "compare": true,
+            "paramsB": {
+              "v0": 8,
+              "F": 0,
+              "f": 30
+            }
+          },
+          "success": "Twice the friction: a twice as large, the stop twice as soon and at half the distance."
+        },
+        {
+          "title": "Pushing without moving",
+          "text": "<p>We push a little, but the block does not move. Friction <b>adapts</b>: as long as we push less than its maximum value, it equals the push. {net:ΣF} = 0, a = 0, v = 0: rest.</p>",
+          "goal": "Increase F_mot until the block starts moving.",
+          "success": "As soon as F_mot exceeds the maximum friction, ΣF > 0 and the block speeds up.",
+          "check": {
+            "started": true
+          },
+          "setup": {
+            "object": "block",
+            "params": {
+              "F": 10,
+              "f": 30
+            }
+          }
+        },
+        {
+          "title": "With no force at all",
+          "text": "<p>No push, no friction, no air (on a perfect ice rink). No force at all: {net:ΣF} = 0.</p><p>The block launched at 4 [m/s] keeps its speed <b>forever</b>: this is the law of inertia (Newton's first law).</p>",
+          "goal": "Press ▶ Play: the speed never changes.",
+          "success": "With no force, the speed does not change: uniform motion.",
+          "check": {
+            "tFrac": [
+              1,
+              null
+            ],
+            "F": 0,
+            "f": 0
+          },
+          "setup": {
+            "object": "block",
+            "params": {
+              "F": 0,
+              "f": 0,
+              "c": 0,
+              "v0": 4
+            },
+            "images": "pos"
+          }
+        },
+        {
+          "title": "The car and the air",
+          "text": "<p>The engine always pushes with the same force, but the air resistance {bending:F_air} = c · v² grows with the speed. The resultant force shrinks, and so does the acceleration.</p><p>When F_air + F_frott = F_mot, ΣF = 0: the car drives at constant speed (top speed), even though the engine still pushes.</p>",
+          "goal": "Press ▶ Play: the car speeds up less and less, then drives at constant speed.",
+          "success": "At the end, a ≈ 0 and ΣF ≈ 0: the engine balances the air and friction, it is not needed to move.",
+          "check": {
+            "tFrac": [
+              1,
+              null
+            ],
+            "object": "car"
+          },
+          "setup": {
+            "object": "car"
+          }
+        },
+        {
+          "title": "The bike: stop pedalling",
+          "text": "<p>The cyclist rides at 10 [m/s] and stops pedalling: F_mot = 0. The air and friction brake. At first the air brakes hard (v is large), then less and less.</p>",
+          "goal": "Press ▶ Play and look at a(t): it is not constant.",
+          "success": "The speed drops, fast at first then slowly: a braking that is not uniform.",
+          "check": {
+            "tFrac": [
+              1,
+              null
+            ],
+            "object": "bike"
+          },
+          "setup": {
+            "object": "bike",
+            "params": {
+              "F": 0,
+              "v0": 10
+            }
+          }
+        },
+        {
+          "title": "Exercise",
+          "text": "<p>The car drives at 20 [m/s]. Which driving force keeps exactly this speed?</p><p>Hint: ΣF = 0 is needed, so F_mot = F_frott + c · v².</p>",
+          "goal": "Find F_mot so that the car keeps 20 [m/s] (you can type the value: double click on the number).",
+          "success": "F_mot = 200 + 0.8 · 20² = 520 [N]: ΣF = 0, a = 0, uniform motion.",
+          "check": {
+            "absA0": [
+              null,
+              0.01
+            ],
+            "object": "car",
+            "v0": 20
+          },
+          "setup": {
+            "object": "car",
+            "params": {
+              "v0": 20,
+              "F": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

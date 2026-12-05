@@ -238,6 +238,8 @@ sub { font-size: 0.7em; }
 .label.c-shear, span.c-shear { color: var(--c-shear-text, var(--c-shear)); }
 .c-bending  { color: var(--c-bending); }
 .c-velocity { color: var(--c-velocity); }
+.c-accel    { color: var(--c-accel); }
+.c-net      { color: var(--c-net); }
 .c-vx       { color: var(--c-vx); }
 .c-vy       { color: var(--c-vy); }
 .c-weight   { color: var(--c-weight); }
@@ -616,3 +618,18 @@ sub { font-size: 0.7em; }
 .control-row.mp-way { flex-wrap: wrap; row-gap: 0.35em; }
 .control-row.mp-way > label { flex: 1 0 100%; }
 .control-row.mp-way > select { flex: 1 1 100%; width: 100%; }
+
+/* an acceleration beside velocities and forces (rule 10b): two parallel strokes for the shaft, a filled head */
+.arrow.arrow-double .arrow-shaft { stroke-width: calc(var(--stroke-thin) * var(--arrow-k, 1)); }
+/* a resultant (a summary of several forces): outline only (lib/svg.js hollowArrow) */
+.hollow-arrow { fill: var(--bg-stage); fill-opacity: 0.35; stroke: currentColor; stroke-width: calc(1.8px * var(--arrow-k, 1)); stroke-linejoin: round; }
+
+/* scenes with ▶ Play and a row of vector ticks (projectile, energy, dynamics: class "pj" on the scene) */
+.pj-checks { display: flex; gap: var(--space-3); align-items: center; flex: none; }
+.pj-check { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
+.pj-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.pj-play { justify-content: space-between; }
+.pj [data-controls] .segmented button { font-size: var(--fs-xs); padding: var(--space-1) var(--space-2); }
+.pj [data-controls] .control-row { font-size: var(--fs-xs); gap: var(--space-2); }
+.pj-play-btn { min-width: 6.2em; padding-left: var(--space-2); padding-right: var(--space-2); }
+@media (max-width: 420px) { .pj-checks { gap: var(--space-2); } }

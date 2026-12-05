@@ -21,6 +21,7 @@
       "pages": [
         "moments",
         "projectile",
+        "dynamics",
         "energy"
       ]
     },
@@ -62,8 +63,8 @@
     },
     "moments": {
       "title": {
-        "fr": "Le moment d'une force",
-        "en": "Moments: the turning effect of a force"
+        "fr": "Statique",
+        "en": "Statics"
       },
       "published": "https://claude.ai/artifact/3f1QS4EVHyXyZfY1uLLpD5",
       "applets": [
@@ -74,8 +75,8 @@
     },
     "projectile": {
       "title": {
-        "fr": "Le tir parabolique",
-        "en": "Projectile motion"
+        "fr": "Cinématique",
+        "en": "Kinematics"
       },
       "published": "https://claude.ai/artifact/LD6GzWwU2o3WCxKZ1CTCV5",
       "applets": [
@@ -84,8 +85,8 @@
     },
     "energy": {
       "title": {
-        "fr": "La conservation de l'énergie",
-        "en": "Conservation of energy"
+        "fr": "Énergie",
+        "en": "Energy"
       },
       "published": "https://claude.ai/artifact/KVg2jSHy4NUsoNEyQjD4mT",
       "applets": [
@@ -128,6 +129,16 @@
       "published": "https://claude.ai/artifact/DpTPcT1JJjtJf7UYLX3ah7",
       "applets": [
         "partial-fractions"
+      ]
+    },
+    "dynamics": {
+      "title": {
+        "fr": "Dynamique",
+        "en": "Dynamics"
+      },
+      "published": "https://claude.ai/artifact/WKtTDjHAud7vwUbCDC3QQR",
+      "applets": [
+        "newton"
       ]
     }
   },
@@ -290,6 +301,13 @@
       },
       "published": "https://claude.ai/artifact/JuVtSVD7XvaBuJrm15NdkB",
       "topic": "polynomials"
+    },
+    "newton": {
+      "title": {
+        "fr": "F = m · a en ligne droite",
+        "en": "F = m · a in a straight line"
+      },
+      "published": "https://claude.ai/artifact/2m3GdqwZ6rpjmeSD1yN4Ss"
     }
   }
 }

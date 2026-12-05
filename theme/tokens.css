@@ -49,7 +49,7 @@
 /* ---- Dark theme: the "manim" look (default) ------------------------- */
 :root,
 :root[data-theme="dark"] {
-  color-scheme: dark;
+  color-scheme: only dark;   /* "only": a browser's automatic dark mode never repaints the page (rule 37) */
   --bg: #0f1117;            /* page */
   --bg-stage: #161a22;      /* diagram background */
   --bg-panel: #1c212b;      /* side panels, cards */
@@ -62,6 +62,8 @@
   --bg-card: #0e0e12;
   --glass: #ffffff0d;        /* translucent panels over the waves */
   --glass-line: #ffffff22;
+  --glow: 55%;              /* welcome page: how much the title and cards glow */
+  --wave-op: 0.95;          /* welcome page: the neon waves */
   --accent: #58c4dd;        /* links, focus, primary buttons */
   --accent-contrast: #0f1117;
 
@@ -93,6 +95,8 @@
   --c-bending: #ffa726;     /* bending moment M: orange */
   /* projectile: the velocity v⃗ and its components (owner's choice: v blue, v_x green, v_y red) */
   --c-velocity: #5aa9ff;
+  --c-accel: #d29bff;       /* acceleration a⃗ (dynamics): light violet, apart from the blue velocity and the forces */
+  --c-net: #e9e6dd;         /* resultant force ΣF⃗ (dynamics): almost white, a summary of the forces */
   --c-vx: #2fd47f;          /* emerald, apart from the lime of the forces (m·g⃗) */
   --c-vy: #ff5c5c;
   --c-spring: #3fd6c4;      /* energy: elastic energy U_D (a spring), teal */
@@ -139,7 +143,7 @@
 
 /* ---- Light theme ---------------------------------------------------- */
 :root[data-theme="light"] {
-  color-scheme: light;
+  color-scheme: only light;  /* "only": a browser's forced dark mode leaves the light theme alone (rule 37) */
   --bg: #f6f4ef;
   --bg-stage: #ffffff;
   --bg-panel: #ffffff;
@@ -152,6 +156,8 @@
   --bg-card: #ffffff;
   --glass: #0000000a;
   --glass-line: #00000022;
+  --glow: 16%;
+  --wave-op: 0.8;
   --accent: #1f6fb2;
   --accent-contrast: #ffffff;
 
@@ -177,6 +183,8 @@
   --c-shear-text: #09708e;  /* the same blue, darker, for V written as text (labels, formulas): legible on paper */
   --c-bending: #c05600;
   --c-velocity: #1565c0;
+  --c-accel: #7b1fa2;
+  --c-net: #3a3f4b;
   --c-vx: #00805a;
   --c-vy: #d32f2f;
   --c-spring: #00796b;

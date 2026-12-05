@@ -1,9 +1,11 @@
 // The welcome page (index.html): every course, its lessons (pages) and their parts (applets), from courses.json (the only
 // list); texts in home.texts.json. A live projectile simulation in the hero (two real sliders), neon sine waves under the
-// title, a small drawing for each lesson. Colours: the house tokens (theme/tokens.css), always the dark theme (owner,
-// 2026-12-01: the welcome page is always dark; rule 35 exception).
+// title, a small drawing for each lesson. Colours: the house tokens (theme/tokens.css); light or dark like the device (rule 35).
 import { brand } from "./theme/brand.js";
-import { savedLang, rememberLang } from "./lib/applet.js";
+import { savedLang, rememberLang, startTheme, toggleTheme } from "./lib/applet.js";
+
+startTheme();                                                   // first, before anything is drawn (rule 35)
+document.getElementById("theme").addEventListener("click", toggleTheme);
 
 const NS = "http://www.w3.org/2000/svg";
 const c = (t) => `var(--c-${t})`;
@@ -114,7 +116,7 @@ const courses = await (await fetch("courses.json")).json();
 const texts = await (await fetch("home.texts.json")).json();
 const params = new URLSearchParams(location.search);
 const codes = brand.languages.map((l) => l.code);
-let lang = [params.get("lang"), savedLang(), (navigator.language || "").slice(0, 2), brand.defaultLang].find((l) => codes.includes(l));
+let lang = [params.get("lang"), savedLang(), brand.defaultLang].find((l) => codes.includes(l));
 
 const select = document.getElementById("lang");
 select.innerHTML = brand.languages.map((l) => `<option value="${l.code}">${l.label}</option>`).join("");
@@ -140,7 +142,7 @@ function render() {
   $("try").textContent = `${t.try} →`; $("try").href = lessonUrl("projectile");
   $("see").textContent = `${t.courses} ↓`;
   $("lessons-title").innerHTML = `${t.lessonsA} <span>${t.lessonsB}</span>`;
-  simulation($("sim"), { ...t, sim: tr(courses.pages.projectile?.title) });
+  simulation($("sim"), { ...t, sim: tr(courses.applets.throw?.title) });
   $("courses").innerHTML = courses.courses.map((co) => `
     <section class="course">
       <div class="course-head"><h3>${tr(co.title)}</h3><small>${plural(co.pages.length, t.lesson, t.lessons)}</small></div>

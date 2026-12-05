@@ -1,0 +1,18 @@
+/* Styles specific to the newton applet (F = m · a). Tokens only — no raw colours. */
+.nw-ghost { fill: none; stroke: var(--c-object); stroke-width: 1.2px; stroke-dasharray: 4 3; opacity: 0.6; }
+.nw-wheel { fill: var(--c-object); stroke: var(--c-object); }
+.nw-tyre { fill: none; stroke: var(--c-object); stroke-width: 3px; }
+.nw-frame { stroke: var(--c-object); stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.nw-plot { fill: none; stroke: var(--line-soft); stroke-width: 1px; }
+.nw-curve { stroke: currentColor; stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; }
+.nw-why { margin-bottom: var(--space-2); }
+.nw-why p { margin: 0 0 var(--space-1); }
+.nw-kind { margin: var(--space-2) 0 0; font-weight: 600; }
+.pj-checks span { font-family: var(--font-math); font-style: italic; font-size: var(--fs-md); }
+.nw .stage svg { --text-base: 1.3; }
+/* comparing two situations: the letter of each road */
+.nw .nw-lane { font-weight: 700; font-size: calc(18px * var(--text-k, 1)); fill: var(--text-muted); }
+.nw .nw-compare { margin-top: var(--space-2); }
+.nw .nw-link { margin-left: var(--space-3); }
+.nw .nw-copy-btns { display: flex; gap: var(--space-2); }
+.nw .nw-copy-btns .btn { padding: 2px var(--space-3); white-space: nowrap; }
